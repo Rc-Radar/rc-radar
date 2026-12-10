@@ -1,0 +1,3933 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <title>RC Radar — Comparateur Modélisme RC (Terre · Air · Eau)</title>
+  <meta name="description" content="Comparez les offres de voitures, drones, avions, bateaux et autres modèles radiocommandés chez des boutiques spécialisées." />
+  <meta property="og:title" content="RC Radar — Comparateur Modélisme RC" />
+  <meta property="og:description" content="Comparez les offres de modélisme radiocommandé chez des boutiques spécialisées." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+
+  <!-- Polices éditoriales : Barlow Condensed (titres) & Inter (corps 15 px) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            display: ["Barlow Condensed", "Impact", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       RC RADAR — CHARTE ÉDITORIALE SOBRE (CLAIR #FAFAF8)
+       ========================================================================== */
+    :root {
+      --bg-page: #FAFAF8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2F2EE;
+      --border: #E2E2DE;
+      --border-strong: #C9C9C2;
+      --text-primary: #16171A;
+      --text-secondary: #4E5157;
+      --text-muted: #5E6168;
+      --accent-red: #FFB854;
+      --accent-red-hover: #F0A53A;
+      --cobalt: #0047AB;
+      --cobalt-hover: #003580;
+      --stock-ok-bg: var(--cobalt);
+      --stock-ok-text: #FFFFFF;
+      --stock-out-bg: #F3F3F0;
+      --stock-out-text: #666970;
+    }
+
+    html {
+      font-size: 15px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      margin: 0;
+      min-height: 100vh;
+      padding-bottom: 5.5rem;
+    }
+
+    body.ed-has-demo-banner {
+      padding-top: 2.5rem;
+    }
+
+    .ed-demo-fixed-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background-color: #C81E1E;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .ed-stale-cache-banner {
+      background-color: #FFF7E6;
+      border: 1px solid #F0B454;
+      border-radius: 8px;
+      color: #5C3D00;
+    }
+
+    .ed-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .ed-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .ed-muted { color: var(--text-secondary); }
+    .ed-dim { color: var(--text-muted); }
+
+    .ed-control {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease;
+    }
+
+    .ed-control:hover,
+    .ed-control:focus {
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    select.ed-control {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 2.6rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%234E5157' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+    }
+
+    .ed-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ed-btn:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-subtle);
+    }
+
+    .ed-btn-active {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-page);
+    }
+
+    .ed-btn-cobalt {
+      background-color: var(--cobalt);
+      border: 1px solid var(--cobalt);
+      color: #FFFFFF;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ed-btn-cobalt:hover {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .ed-btn-offer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.625rem 0.875rem;
+      background-color: #FF7A1A;
+      border: none;
+      border-radius: 8px;
+      color: #0A2463;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      line-height: 1.25;
+      transition: background-color 0.15s ease;
+    }
+
+    .ed-btn-offer:hover {
+      background-color: #FF9340;
+      color: #0A2463;
+      text-decoration: none;
+    }
+
+    .ed-btn-offer-disabled,
+    .ed-btn-offer-disabled:hover {
+      background-color: #FF7A1A;
+      color: #0A2463;
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    a.ed-btn-offer:focus-visible,
+    .ed-btn-offer:focus-visible {
+      outline: 3px solid #0A2463;
+      outline-offset: 2px;
+    }
+
+    .ed-btn-offer-compact {
+      width: auto;
+      min-height: 40px;
+      padding: 0.5rem 0.875rem;
+    }
+
+    .ed-btn-petrol {
+      background-color: #1B4965;
+      border: 1px solid #1B4965;
+      border-radius: 8px;
+      color: #FFFFFF;
+      font-weight: 500;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ed-btn-petrol:hover {
+      background-color: #143A52;
+      border-color: #143A52;
+    }
+
+    .ed-btn-catalog {
+      background-color: var(--cobalt);
+      border: 1px solid var(--cobalt);
+      border-radius: 8px;
+      color: #FFFFFF;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ed-btn-catalog:hover {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .ed-stock-badge {
+      background-color: var(--stock-ok-bg);
+      color: var(--stock-ok-text);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+    }
+
+    .ed-stock-out {
+      background-color: var(--stock-out-bg);
+      color: var(--stock-out-text);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+    }
+
+    .ed-promo-badge {
+      background-color: #FFB854;
+      color: #16171A;
+      border-radius: 7px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 6px 12px;
+      line-height: 1.15;
+    }
+
+    /* Rectangle jaune (#FFB854) et écriture foncée pour "BON PLAN DU JOUR" */
+    .ed-deal-pill-red {
+      display: inline-block;
+      background-color: #FFB854;
+      color: #16171A;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-family: "Barlow Condensed", Impact, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    /* Bandeau d'en-tête collé en haut de page avec damier ton sur ton bleu pétrole & bleu ardoise */
+    .ed-racing-hero {
+      background-color: #1B4965;
+      color: #FFFFFF;
+      border-radius: 0;
+      position: relative;
+      overflow: hidden;
+      border: none;
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(8, 20, 32, 0.46) 0%,
+          rgba(10, 26, 38, 0.28) 25%,
+          rgba(12, 32, 46, 0.12) 55%,
+          rgba(12, 32, 46, 0.06) 100%
+        ),
+        repeating-conic-gradient(#1B4965 0% 25%, #2B5F7E 0% 50%);
+      background-size: 100% 100%, 32px 32px;
+    }
+
+    .ed-racing-hero-text {
+      text-shadow: 0 2px 8px rgba(8, 20, 32, 0.55), 0 1px 2px rgba(8, 20, 32, 0.45);
+    }
+
+    /* Cartes de catégories en accès direct depuis l'accueil */
+    .ed-category-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1B4965 0%, #245775 55%, #163A50 100%);
+      border: 1px solid rgba(27, 73, 101, 0.35);
+      border-radius: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ed-category-card:hover {
+      border-color: var(--text-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(22, 23, 26, 0.12);
+    }
+
+    .ed-category-card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.45s ease;
+    }
+
+    .ed-category-card:hover .ed-category-card-img {
+      transform: scale(1.03);
+    }
+
+    .ed-category-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.14) 42%, rgba(0, 0, 0, 0.78) 100%);
+      pointer-events: none;
+    }
+
+    .ed-category-card-title {
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .ed-category-count {
+      background-color: rgba(22, 23, 26, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      backdrop-filter: blur(4px);
+    }
+
+    .ed-category-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .ed-category-card:hover .ed-category-icon-wrap {
+      transform: scale(1.06);
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
+    .ed-racing-hero button:focus-visible,
+    .ed-racing-hero a:focus-visible {
+      outline-color: #FFFFFF;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ed-compare-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(18, 19, 22, 0.14);
+    }
+
+    .ed-drawer-panel {
+      background-color: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -12px 0 36px rgba(18, 19, 22, 0.18);
+      animation: edSlideInRight 0.2s ease-out;
+    }
+
+    @keyframes edSlideInRight {
+      from { transform: translateX(24px); opacity: 0.6; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .ed-equip-yes {
+      background-color: #D2F4DD;
+      color: #0B6B31;
+      border: 1px solid #86E0A6;
+    }
+
+    .ed-equip-no {
+      background-color: #FDF2F2;
+      color: #991B1B;
+      border: 1px solid #F4CCCC;
+    }
+
+    .ed-equip-unknown {
+      background-color: #F4F5F7;
+      color: #555860;
+      border: 1px solid var(--border);
+    }
+
+    /* Disposition latérale des filtres + pastilles actives + pagination */
+    .ed-filter-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1B4965;
+      margin-bottom: 0.5rem;
+    }
+
+    .ed-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      background-color: #EEF4FA;
+      color: #1B4965;
+      border: 1px solid #D5E4F2;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ed-filter-chip:hover {
+      background-color: #E0ECF7;
+      border-color: #B4CFE8;
+    }
+
+    .ed-page-btn {
+      min-width: 2.25rem;
+      height: 2.25rem;
+      padding: 0 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ed-page-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background-color: var(--bg-subtle);
+    }
+
+    .ed-page-btn-active {
+      background-color: #1B4965;
+      border-color: #1B4965;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .ed-page-btn-active:hover {
+      background-color: #143A52;
+      border-color: #143A52;
+    }
+
+    /* Défilement indépendant de la colonne des filtres sur ordinateur */
+    @media (min-width: 768px) {
+      .ed-filters-scroll {
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #C9C9C2 transparent;
+      }
+
+      .ed-filters-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .ed-filters-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .ed-filters-scroll::-webkit-scrollbar-thumb {
+        background-color: #C9C9C2;
+        border-radius: 9999px;
+      }
+
+      .ed-filters-scroll::-webkit-scrollbar-thumb:hover {
+        background-color: #9E9E96;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BANDEAU ROUGE FIXE NON FERMABLE EN MODE APERÇU DÉMO -->
+  <div id="demo-fixed-banner" role="alert" class="hidden ed-demo-fixed-banner">
+    DONNÉES FICTIVES : aperçu de développement, ne pas publier
+  </div>
+
+  <!-- BANDEAU EN-TÊTE COLLÉ AU PLUS HAUT DE LA PAGE -->
+  <header class="ed-racing-hero w-full" aria-label="En-tête RC Radar">
+    <div class="ed-racing-hero-text w-full px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a href="./" class="shrink-0 inline-flex items-center bg-white rounded-[8px] px-2.5 py-1 shadow-sm" aria-label="RC Radar, retour à l'accueil">
+          <img src="images/logo.png" alt="RC Radar" width="179" height="40" class="block h-8 sm:h-10 w-auto" />
+        </a>
+        <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-none">
+          COMPARATEUR MODÉLISME RC
+        </h1>
+        <span class="font-display text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-white/95 leading-none inline-flex items-center gap-2">
+          <span aria-hidden="true">·</span>
+          <span id="header-shop-count">BOUTIQUES FRANÇAISES</span>
+          <svg class="w-[22px] h-[15px] rounded-[2px] shadow-sm ring-1 ring-white/30 shrink-0" viewBox="0 0 3 2" role="img" aria-label="Drapeau français">
+            <rect width="1" height="2" x="0" fill="#002654" />
+            <rect width="1" height="2" x="1" fill="#FFFFFF" />
+            <rect width="1" height="2" x="2" fill="#ED2939" />
+          </svg>
+        </span>
+      </div>
+      <button
+        id="header-about-btn"
+        type="button"
+        class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-[8px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-base sm:text-lg font-semibold whitespace-nowrap transition-colors shrink-0"
+      >
+        À propos
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main id="main-content" class="w-full px-4 sm:px-6 lg:px-8 pt-5 pb-14">
+
+    <!-- Bandeau cache périmé si l'API échoue et MODE_APERCU_DEMO est false -->
+    <div id="stale-cache-banner" role="status" class="hidden ed-stale-cache-banner mb-5 px-4 py-3 flex items-center justify-between gap-4 flex-wrap text-xs sm:text-sm">
+      <span id="stale-cache-banner-text" class="font-medium"></span>
+      <button id="stale-cache-retry-btn" type="button" class="ed-btn px-3.5 py-1.5 text-xs sm:text-sm font-semibold shrink-0">
+        Réessayer
+      </button>
+    </div>
+
+    <!-- Écran d'indisponibilité si l'API échoue, MODE_APERCU_DEMO est false et aucun cache n'existe -->
+    <section id="catalog-unavailable-screen" aria-live="polite" class="hidden ed-surface max-w-xl mx-auto my-12 px-6 py-12 text-center space-y-4">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        Le catalogue est momentanément indisponible
+      </h2>
+      <p class="text-sm ed-muted">
+        Connexion au serveur impossible pour le moment. Veuillez réessayer dans quelques instants.
+      </p>
+      <div class="pt-2">
+        <button id="unavailable-retry-btn" type="button" class="ed-btn-catalog px-6 py-2.5 text-sm font-semibold">
+          Réessayer
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VUE 1 : ACCUEIL
+         ====================================================================== -->
+    <section id="view-home" aria-label="Accueil RC Radar">
+      <!-- Barre de recherche globale + accès tout le catalogue -->
+      <div class="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <form id="home-search-form" role="search" aria-label="Rechercher un modèle RC" class="flex-1 min-w-0">
+          <div class="relative w-full">
+            <svg class="w-5 h-5 ed-dim absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="M20.5 20.5L16.2 16.2" stroke-linecap="round" />
+            </svg>
+            <input
+              id="home-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Rechercher un modèle, une marque ou une référence..."
+              aria-label="Rechercher un modèle RC"
+              class="ed-control w-full h-14 pl-12 pr-11 text-base"
+            />
+            <button
+              id="home-clear-search-btn"
+              type="button"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center rounded-md ed-muted hover:opacity-80 text-base"
+              aria-label="Effacer la recherche"
+            >✕</button>
+          </div>
+        </form>
+
+        <button id="home-browse-all-btn" type="button" class="ed-btn-catalog h-14 px-6 text-base font-semibold rounded-[8px] shrink-0 inline-flex items-center justify-center gap-2">
+          <span>Comparer tout le catalogue</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- Résultats de recherche directe sur l'accueil -->
+      <div id="home-search-results-section" class="hidden mt-6">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <div class="flex items-baseline gap-3 flex-wrap">
+            <h2 id="home-search-results-title" class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Résultats de recherche</h2>
+            <span id="home-search-results-count" class="text-sm ed-dim" aria-live="polite"></span>
+          </div>
+          <button id="home-results-reset-btn" type="button" class="ed-btn px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1.5">
+            <span aria-hidden="true">✕</span>
+            <span>Revenir aux catégories</span>
+          </button>
+        </div>
+
+        <div id="home-search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-stretch"></div>
+
+        <div id="home-search-empty" class="hidden ed-surface py-10 px-6 text-center">
+          <p class="font-medium text-base mb-1.5">Aucun modèle trouvé pour cette recherche</p>
+          <p class="text-sm ed-muted max-w-md mx-auto mb-5">Essayez avec un autre nom de marque, une référence ou un mot-clé plus court.</p>
+          <button id="home-empty-reset-btn" type="button" class="ed-btn px-4 py-2 text-sm font-medium">Effacer la recherche</button>
+        </div>
+      </div>
+
+      <!-- 8 catégories en accès direct (2 lignes de 4 cartes compactes) -->
+      <div id="home-categories-grid" aria-label="Choisir une catégorie" class="mt-5 w-full grid grid-cols-2 sm:grid-cols-4 gap-[0.6rem]">
+        <!-- Ligne 1 : 1. Voitures -->
+        <button type="button" data-open-category="voiture" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+          <img
+            src="images/voiture.jpg"
+            alt="Voitures RC"
+            loading="eager"
+            referrerpolicy="no-referrer"
+            class="ed-category-card-img"
+            onerror="this.style.display='none';"
+          />
+          <div class="ed-category-card-scrim" aria-hidden="true"></div>
+          <div class="relative z-10 flex justify-end">
+            <span id="home-count-voiture" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+          </div>
+          <div class="relative z-10">
+            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Voitures</h2>
+          </div>
+        </button>
+
+        <!-- Ligne 1 : 2. Motos -->
+        <button type="button" data-open-category="moto" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+          <img
+            src="images/moto.jpg"
+            alt="Motos RC"
+            loading="eager"
+            referrerpolicy="no-referrer"
+            class="ed-category-card-img"
+            onerror="this.style.display='none';"
+          />
+          <div class="ed-category-card-scrim" aria-hidden="true"></div>
+          <div class="relative z-10 flex justify-end">
+            <span id="home-count-moto" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+          </div>
+          <div class="relative z-10">
+            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Motos</h2>
+          </div>
+        </button>
+
+        <!-- Ligne 1 : 3. Camions -->
+        <button type="button" data-open-category="camion" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+          <img
+            src="images/camion.jpg"
+            alt="Camions RC"
+            loading="eager"
+            referrerpolicy="no-referrer"
+            class="ed-category-card-img"
+            onerror="this.style.display='none';"
+          />
+          <div class="ed-category-card-scrim" aria-hidden="true"></div>
+          <div class="relative z-10 flex justify-end">
+            <span id="home-count-camion" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+          </div>
+          <div class="relative z-10">
+            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Camions</h2>
+          </div>
+        </button>
+
+        <!-- Ligne 1 : 4. Avions -->
+        <button type="button" data-open-category="avion" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+          <img
+            src="images/avion.jpg"
+            alt="Avions RC"
+            loading="eager"
+            referrerpolicy="no-referrer"
+            class="ed-category-card-img"
+            onerror="this.style.display='none';"
+          />
+          <div class="ed-category-card-scrim" aria-hidden="true"></div>
+          <div class="relative z-10 flex justify-end">
+            <span id="home-count-avion" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+          </div>
+          <div class="relative z-10">
+            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Avions</h2>
+          </div>
+        </button>
+
+        <!-- Ligne 2 : 5. Drones / Drones FPV -->
+        <button type="button" data-open-category="drone" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+          <img
+            src="images/drone.jpg"
+            alt="Drones / Drones FPV"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            class="ed-category-card-img"
+            onerror="this.style.display='none';"
+          />
+          <div class="ed-category-card-scrim" aria-hidden="true"></div>
+          <div class="relative z-10 flex justify-end">
+            <span id="home-count-drone" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+          </div>
+          <div class="relative z-10">
+            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Drones / Drones FPV</h2>
+          </div>
+        </button>
+
+        <!-- Ligne 2 : 6. Bateaux -->
+        <button type="button" data-open-category="bateau" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+          <img
+            src="images/bateau.jpg"
+            alt="Bateaux RC"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            class="ed-category-card-img"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://placehold.co/800x450/163A50/FFFFFF?text=Bateaux+RC';}else{this.style.display='none';}"
+          />
+          <div class="ed-category-card-scrim" aria-hidden="true"></div>
+          <div class="relative z-10 flex justify-end">
+            <span id="home-count-bateau" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+          </div>
+          <div class="relative z-10">
+            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Bateaux</h2>
+          </div>
+        </button>
+
+        <!-- Ligne 2 : 7. Hélicoptères -->
+        <button type="button" data-open-category="helicoptere" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+          <img
+            src="images/helicoptere.jpg"
+            alt="Hélicoptères RC"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            class="ed-category-card-img"
+            onerror="this.style.display='none';"
+          />
+          <div class="ed-category-card-scrim" aria-hidden="true"></div>
+          <div class="relative z-10 flex justify-end">
+            <span id="home-count-helicoptere" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+          </div>
+          <div class="relative z-10">
+            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Hélicoptères</h2>
+          </div>
+        </button>
+
+        <!-- Ligne 2 : 8. Engins de chantier -->
+        <button type="button" data-open-category="chantier" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+          <img
+            src="images/chantier.jpg"
+            alt="Engins de chantier RC"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            class="ed-category-card-img"
+            onerror="this.style.display='none';"
+          />
+          <div class="ed-category-card-scrim" aria-hidden="true"></div>
+          <div class="relative z-10 flex justify-end">
+            <span id="home-count-chantier" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+          </div>
+          <div class="relative z-10">
+            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Engins de chantier</h2>
+          </div>
+        </button>
+      </div>
+
+      <!-- ====================================================================
+           BON PLAN DU JOUR — Barre réduite au seul rectangle jaune
+           (Modèles complets uniquement, pièces détachées exclues d'office)
+           ==================================================================== -->
+      <section id="home-daily-deals-section" class="mt-8" aria-labelledby="home-deals-title">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <h2 id="home-deals-title" class="ed-deal-pill-red">Bon plan du jour</h2>
+          <button id="home-all-deals-btn" type="button" class="font-display text-[18px] font-bold uppercase tracking-[0.04em] leading-[1.1] text-[#16171A] hover:text-[#0047AB] hover:underline underline-offset-4 inline-flex items-center gap-1.5 transition-colors bg-transparent border-0 p-1">
+            <span>Toutes les promos</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div id="home-daily-deals-grid" class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-stretch"></div>
+
+        <div id="home-daily-deals-empty" class="hidden ed-surface mt-4 p-6 text-center space-y-2">
+          <p class="font-medium text-sm">Aucune promotion sur un modèle complet pour le moment.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ======================================================================
+         VUE CATALOGUE DE CATÉGORIE
+         ====================================================================== -->
+    <section id="view-universe" class="hidden" aria-label="Catalogue de la catégorie">
+      <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
+        <div class="flex items-baseline gap-3 flex-wrap">
+          <h1 id="results-title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Voitures</h1>
+          <span id="results-count" class="text-sm ed-dim" aria-live="polite">Chargement...</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button id="mobile-filters-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-sidebar" class="md:hidden ed-btn h-10 px-3.5 text-sm font-medium inline-flex items-center gap-1.5">
+            <span>Filtres</span>
+            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1B4965] text-white rounded-full font-semibold leading-none">0</span>
+          </button>
+          <button id="favorites-toggle-btn" type="button" class="ed-btn h-10 px-3 text-sm font-medium inline-flex items-center gap-1.5" aria-pressed="false">
+            <span>Favoris</span>
+            <span id="favorites-count" class="hidden text-xs font-semibold">0</span>
+          </button>
+          <button id="quick-reset-btn" type="button" class="hidden text-sm ed-muted underline underline-offset-4">
+            Effacer les filtres
+          </button>
+        </div>
+      </div>
+
+      <!-- Recherche rapide dans la catégorie -->
+      <div class="relative mb-5">
+        <svg class="w-4 h-4 ed-dim absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5" />
+          <path d="M20.5 20.5L16.2 16.2" stroke-linecap="round" />
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Rechercher un modèle, une marque, une référence dans cette catégorie..."
+          aria-label="Rechercher un modèle RC"
+          class="ed-control w-full h-11 pl-10 pr-9 text-sm"
+        />
+        <button
+          id="clear-search-btn"
+          type="button"
+          class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 items-center justify-center rounded-md ed-muted hover:opacity-80 text-sm"
+          aria-label="Effacer la recherche"
+        >✕</button>
+      </div>
+
+      <!-- Disposition 2 colonnes : Colonne gauche (Bouton Accueil + Filtres) + Produits à droite -->
+      <div class="flex flex-col md:flex-row gap-6 items-start">
+        <!-- Colonne gauche : Bouton Accueil agrandi + Panneau Filtres (suit le défilement) -->
+        <div id="universe-left-column" class="w-full md:w-[250px] lg:w-[275px] shrink-0 md:sticky md:top-4 flex flex-col gap-3">
+          <button id="back-home-btn" type="button" class="ed-btn w-full h-12 px-4 text-base font-semibold inline-flex items-center justify-center gap-2 shadow-sm">
+            <span aria-hidden="true" class="text-lg leading-none">←</span>
+            <span id="back-home-label">Accueil</span>
+          </button>
+
+          <aside id="filters-sidebar" aria-label="Filtres de recherche" class="hidden md:block w-full md:max-h-[calc(100vh-6rem)] md:overflow-y-auto md:overscroll-contain ed-filters-scroll md:pr-1">
+            <div class="ed-surface p-4 sm:p-5 space-y-5">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+                <h2 class="text-base font-bold text-[var(--text-primary)]">Filtres</h2>
+                <button id="reset-filters-btn" type="button" class="text-xs font-semibold text-[#1B4965] hover:underline underline-offset-4">
+                  Réinitialiser
+                </button>
+              </div>
+
+              <!-- Type / Style (masqué automatiquement s'il n'y a qu'un seul style dans la famille) -->
+              <div id="wrap-filter-style">
+                <label for="filter-style" class="block ed-filter-section-title">Type / Style</label>
+                <select id="filter-style" class="ed-control w-full h-11 px-3 text-sm font-medium">
+                  <option value="ALL">Style : tous</option>
+                </select>
+              </div>
+
+              <!-- Marque -->
+              <div>
+                <label for="filter-brand" class="block ed-filter-section-title">Marque</label>
+                <select id="filter-brand" class="ed-control w-full h-11 px-3 text-sm font-medium">
+                  <option value="ALL">Marque : toutes</option>
+                </select>
+              </div>
+
+              <!-- Prix / Budget -->
+              <div>
+                <label for="filter-budget" class="block ed-filter-section-title">Prix</label>
+                <select id="filter-budget" class="ed-control w-full h-11 px-3 text-sm font-medium">
+                  <option value="ALL">Budget : tous</option>
+                  <option value="UNDER_100">Moins de 100 €</option>
+                  <option value="100_200">100 € à 199,99 €</option>
+                  <option value="200_400">200 € à 399,99 €</option>
+                  <option value="400_600">400 € à 599,99 €</option>
+                  <option value="600_800">600 € à 799,99 €</option>
+                  <option value="800_1000">800 € à 999,99 €</option>
+                  <option value="1000_1300">1 000 € à 1 299,99 €</option>
+                  <option value="OVER_1300">1 300 € et plus</option>
+                  <option value="UNKNOWN">Prix non communiqué</option>
+                </select>
+              </div>
+
+              <!-- Échelle (placée entre Prix et Boutique) -->
+              <div id="wrap-filter-scale">
+                <label for="filter-scale" class="block ed-filter-section-title">Échelle</label>
+                <select id="filter-scale" class="ed-control w-full h-11 px-3 text-sm font-medium">
+                  <option value="ALL">Toutes échelles</option>
+                </select>
+              </div>
+
+              <!-- Boutique -->
+              <div>
+                <label for="filter-shop" class="block ed-filter-section-title">Boutique</label>
+                <select id="filter-shop" class="ed-control w-full h-11 px-3 text-sm font-medium">
+                  <option value="ALL">Toutes les boutiques</option>
+                </select>
+              </div>
+
+              <!-- Disponibilité & Équipements inclus -->
+              <div class="pt-4 border-t border-[var(--border)]">
+                <div class="ed-filter-section-title">Disponibilité &amp; Inclus</div>
+                <div class="space-y-2.5 text-sm">
+                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="filter-stock" type="checkbox" class="w-4 h-4 rounded accent-[#1B4965]" />
+                    <span>En stock uniquement</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="filter-battery" type="checkbox" class="w-4 h-4 rounded accent-[#1B4965]" />
+                    <span>Batterie incluse</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded accent-[#1B4965]" />
+                    <span>Chargeur inclus</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Caractéristiques techniques -->
+              <div class="pt-4 border-t border-[var(--border)] space-y-3.5">
+                <div class="ed-filter-section-title !mb-1">Caractéristiques</div>
+
+                <div>
+                  <label for="filter-motor" class="block text-xs font-medium ed-muted mb-1">Motorisation</label>
+                  <select id="filter-motor" class="ed-control w-full h-10 px-3 text-sm font-medium">
+                    <option value="ALL">Toutes</option>
+                    <option value="Brushless">Brushless</option>
+                    <option value="Brushed">Brushed</option>
+                  </select>
+                </div>
+
+                <div id="wrap-filter-speed">
+                  <label for="filter-speed" class="block text-xs font-medium ed-muted mb-1">Vitesse minimale</label>
+                  <select id="filter-speed" class="ed-control w-full h-10 px-3 text-sm font-medium">
+                    <option value="0">Toutes vitesses</option>
+                    <option value="30">30 km/h et +</option>
+                    <option value="50">50 km/h et +</option>
+                    <option value="70">70 km/h et +</option>
+                    <option value="90">90 km/h et +</option>
+                  </select>
+                </div>
+
+                <div id="wrap-filter-fpv" class="hidden">
+                  <label for="filter-fpv" class="block text-xs font-medium ed-muted mb-1">Retour vidéo FPV</label>
+                  <select id="filter-fpv" class="ed-control w-full h-10 px-3 text-sm font-medium">
+                    <option value="ALL">Tous</option>
+                    <option value="YES">FPV uniquement</option>
+                    <option value="NO">Sans FPV</option>
+                  </select>
+                </div>
+
+                <div id="wrap-filter-autonomy" class="hidden">
+                  <label for="filter-autonomy" class="block text-xs font-medium ed-muted mb-1">Autonomie minimale</label>
+                  <select id="filter-autonomy" class="ed-control w-full h-10 px-3 text-sm font-medium">
+                    <option value="0">Toutes autonomies</option>
+                    <option value="5">5 min et +</option>
+                    <option value="10">10 min et +</option>
+                    <option value="15">15 min et +</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Colonne droite : Pastilles de filtres actifs + Tri + Grille 3 colonnes + Pagination -->
+        <div class="flex-1 min-w-0 w-full">
+          <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+            <div id="active-filters-bar" class="flex items-center gap-2 flex-wrap min-h-[2rem]"></div>
+
+            <div class="flex items-center gap-2 shrink-0 ml-auto">
+              <label for="sort-select" class="text-xs font-medium ed-muted whitespace-nowrap">Trier par</label>
+              <select id="sort-select" class="ed-control h-10 px-3 text-sm font-medium">
+                <option value="relevance">Pertinence</option>
+                <option value="price_asc">Prix croissant</option>
+                <option value="price_desc">Prix décroissant</option>
+                <option value="shops_desc">Plus de boutiques</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch" aria-hidden="true"></div>
+          <div id="models-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"></div>
+
+          <nav id="pagination-wrap" aria-label="Pagination" class="hidden mt-8 flex items-center justify-center gap-2 flex-wrap"></nav>
+
+          <div id="empty-state" class="hidden ed-surface py-12 px-6 text-center">
+            <p class="font-medium text-base mb-1.5">Aucun modèle ne correspond à ces critères</p>
+            <p class="text-sm ed-muted max-w-md mx-auto mb-5">Essayez d'élargir le budget, de changer de marque ou de réinitialiser vos filtres.</p>
+            <button id="empty-reset-btn" type="button" class="ed-btn px-4 py-2 text-sm font-medium">Réinitialiser les filtres</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="border-t border-[var(--border)] mt-10">
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4 flex-wrap text-xs ed-dim">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-1">
+        <span>RC Radar — Comparateur de modélisme RC prêt à rouler (RTR) et prêt à voler (RTF) · <span id="footer-shop-count">boutiques françaises</span>.</span>
+      </div>
+      <div class="flex flex-col items-start sm:items-end gap-2">
+        <div class="flex items-center gap-4 flex-wrap">
+          <button type="button" id="footer-shops-btn" class="hover:underline">Boutiques FR</button>
+          <button type="button" data-legal="mentions" class="hover:underline">Mentions légales</button>
+          <button type="button" data-legal="privacy" class="hover:underline">Confidentialité</button>
+          <button type="button" data-legal="transparency" class="hover:underline">Transparence</button>
+        </div>
+        <span id="footer-catalog-date" class="hidden font-medium text-[var(--text-secondary)]"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BANDE FLOTTANTE COMPARATEUR -->
+  <aside id="compare-floating-bar" aria-label="Barre de comparaison" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[94vw]">
+    <div class="ed-compare-bar px-5 sm:px-6 py-3 flex items-center justify-between gap-4 sm:gap-6 min-w-[260px] sm:min-w-[460px]">
+      <div id="compare-bar-items" class="hidden sm:flex items-center gap-2.5 flex-1"></div>
+      <div class="flex items-center gap-3.5 shrink-0 ml-auto">
+        <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-full inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
+          <span>Comparer</span>
+          <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-full font-bold leading-none">0</span>
+        </button>
+        <button id="compare-bar-clear-btn" type="button" class="hidden text-xs sm:text-sm ed-muted hover:text-[var(--text-primary)] underline underline-offset-4 whitespace-nowrap pr-1">Vider</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BOUTON FLOTTANT RETOUR ACCUEIL MOBILE (visible à gauche uniquement au défilement sur mobile) -->
+  <button
+    id="floating-back-home-btn"
+    type="button"
+    aria-label="Retourner à l'accueil"
+    class="hidden md:hidden fixed top-3 left-4 z-40 bg-white/95 backdrop-blur-sm border border-[var(--border-strong)] shadow-md hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] h-11 px-4 rounded-[8px] text-base font-semibold inline-flex items-center gap-2 transition-all duration-150"
+  >
+    <span aria-hidden="true" class="text-lg leading-none">←</span>
+    <span>Accueil</span>
+  </button>
+
+  <!-- TIROIR LATÉRAL DROIT : FICHE DÉTAILLÉE -->
+  <div id="detail-drawer-modal" class="fixed inset-0 z-50 hidden bg-black/40 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="detail-drawer-title" tabindex="-1">
+    <div id="detail-drawer-panel" class="ed-drawer-panel w-full max-w-2xl h-full flex flex-col">
+      <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-start justify-between gap-3 shrink-0 bg-[var(--bg-surface)]">
+        <div class="min-w-0">
+          <div id="detail-drawer-badges" class="flex items-center gap-2 mb-1"></div>
+          <h2 id="detail-drawer-title" class="font-display text-2xl font-bold leading-snug"></h2>
+          <p id="detail-drawer-subtitle" class="text-xs ed-dim mt-0.5"></p>
+        </div>
+        <button id="detail-drawer-close-btn" type="button" class="ed-btn px-3 py-1.5 text-xs shrink-0" aria-label="Fermer la fiche">Fermer ✕</button>
+      </div>
+      <div id="detail-drawer-body" class="p-4 overflow-y-auto flex-1 space-y-2.5 bg-[var(--bg-page)]"></div>
+    </div>
+  </div>
+
+  <!-- MODALE COMPARATEUR CÔTE À CÔTE -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" tabindex="-1">
+    <div class="ed-surface max-w-4xl mx-auto my-8 p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+        <h2 id="compare-modal-title" class="font-display text-2xl font-bold">Comparaison côte à côte</h2>
+        <div class="flex items-center gap-3">
+          <button id="compare-clear-btn" type="button" class="text-xs ed-muted underline">Vider la sélection</button>
+          <button id="compare-close-btn" type="button" class="ed-btn w-8 h-8 inline-flex items-center justify-center text-sm" aria-label="Fermer">✕</button>
+        </div>
+      </div>
+      <div id="compare-modal-body" class="mt-4 overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- MODALE BOUTIQUES FR -->
+  <div id="shops-modal" class="hidden fixed inset-0 z-50 bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="shops-modal-title" tabindex="-1">
+    <div class="ed-surface max-w-2xl mx-auto my-8 p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+        <h2 id="shops-modal-title" class="font-display text-2xl font-bold">Boutiques françaises suivies</h2>
+        <button id="shops-close-btn" type="button" class="ed-btn w-8 h-8 inline-flex items-center justify-center text-sm" aria-label="Fermer">✕</button>
+      </div>
+      <p class="text-sm ed-muted mt-3 mb-4">
+        Les offres sont relevées automatiquement chaque nuit auprès de boutiques spécialisées en France, uniquement sur les modèles prêts à rouler (RTR) ou prêts à voler (RTF).
+      </p>
+      <div id="shops-modal-list" class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]"></div>
+    </div>
+  </div>
+
+  <!-- MODALE INFORMATIONS LÉGALES & À PROPOS -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" tabindex="-1">
+    <div class="ed-surface max-w-2xl mx-auto my-8 sm:my-12 p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-4 pb-3 border-b border-[var(--border)]">
+        <h2 id="info-modal-title" class="font-display text-2xl font-bold">À propos &amp; Informations légales</h2>
+        <button id="info-close-btn" type="button" class="ed-btn w-8 h-8 inline-flex items-center justify-center text-sm" aria-label="Fermer">✕</button>
+      </div>
+      <div id="info-modal-tabs" role="tablist" aria-label="Sections d'information" class="flex flex-wrap gap-2 mt-4 pb-3 border-b border-[var(--border)]">
+        <button type="button" role="tab" data-info-tab="mentions" class="ed-btn px-3 py-1.5 text-xs sm:text-sm font-medium">Mentions légales</button>
+        <button type="button" role="tab" data-info-tab="privacy" class="ed-btn px-3 py-1.5 text-xs sm:text-sm font-medium">Confidentialité</button>
+        <button type="button" role="tab" data-info-tab="transparency" class="ed-btn px-3 py-1.5 text-xs sm:text-sm font-medium">Transparence &amp; méthodologie</button>
+      </div>
+      <div id="info-modal-body" class="mt-4 text-sm ed-muted space-y-4 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION DISCRÈTE -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 ed-surface px-4 py-2.5 text-sm font-medium"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // SI true, AFFICHE UN CATALOGUE FICTIF DE DÉMONSTRATION LORSQUE L'API NE RÉPOND PAS (APERÇU CANVAS).
+      // SI false, N'AFFICHE JAMAIS DE FAUSSES DONNÉES AUX VISITEURS (UTILISE LE CACHE INDEXEDDB OU UN ÉCRAN D'INDISPONIBILITÉ).
+      const MODE_APERCU_DEMO = false; // true UNIQUEMENT pour prévisualiser dans le Canvas ; doit rester false en ligne
+
+      /* ======================================================================
+         1. DONNÉES DE DÉMONSTRATION (utilisées uniquement si MODE_APERCU_DEMO = true)
+         ====================================================================== */
+      function buildPreviewCatalog() {
+        const nowIso = new Date().toISOString();
+        return [
+          {
+            id: "traxxas-68154-4", category: "Terre", brand: "Traxxas",
+            model: "Slash 4x4 BL-2s Brushless 1/10 RTR", sku: "68154-4", kit_type: "RTR",
+            style: "Short Course", scale: "1/10", motor: "Brushless", drive: "4WD",
+            battery_type: "LiPo", speed_claim_kmh: 55, speed_condition: "2S", waterproof: true, level: "Débutant",
+            offers: [
+              { shop: "RC Team", price_eur: 359.90, price_30d_ref: 419.90, ref_age_days: 15, promo_source: "Il y a 2 sem.", shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://www.rcteam.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Traxxas+Slash+4x4+BL-2s", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso },
+              { shop: "Breizh Modélisme", price_eur: 364.90, shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://breizh-modelisme.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Traxxas+Slash+4x4+BL-2s", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso },
+              { shop: "JMR Modélisme", price_eur: 369.00, shipping_eur: 6.90, shipping_note: "Expédition France ou retrait Angers", in_stock: true, url: "https://angersjmr.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Traxxas+Slash+4x4+BL-2s", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "arrma-ara8608v6", category: "Terre", brand: "Arrma",
+            model: "Kraton 6S BLX V6 4WD 1/8 RTR", sku: "ARA8608V6", kit_type: "RTR",
+            style: "Truggy", scale: "1/8", motor: "Brushless", drive: "4WD",
+            battery_type: "LiPo", speed_claim_kmh: 105, speed_condition: "6S", waterproof: true, level: "Expert",
+            offers: [
+              { shop: "Breizh Modélisme", price_eur: 649.90, price_30d_ref: 739.90, ref_age_days: 29, promo_source: "Il y a 1 mois", shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://breizh-modelisme.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Arrma+Kraton+6S+BLX", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso },
+              { shop: "RC Team", price_eur: 659.90, shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://www.rcteam.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Arrma+Kraton+6S+BLX", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "kamikaze-rdx-conversion", category: "Terre", brand: "Kamikaze factory",
+            model: "Conversion graphite Type-K-SUKE pour RDX", sku: "K-SUKE-RDX", kit_type: "Option",
+            style: "Drift", scale: "1/10",
+            offers: [
+              { shop: "DriftParadiZ", price_eur: 79.90, old_price_eur: 144.90, promo_source: "Promo boutique", shipping_eur: 4.90, in_stock: true, url: "https://driftparadiz.fr", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Conversion+RDX+(Piece)", scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "axial-axi03027", category: "Terre", brand: "Axial",
+            model: "SCX10 III Base Camp 4WD 1/10 Crawler RTR", sku: "AXI03027", kit_type: "RTR",
+            style: "Crawler", scale: "1/10", motor: "Brushed", drive: "4WD",
+            battery_type: "LiPo", speed_claim_kmh: 20, waterproof: true, level: "Intermédiaire",
+            offers: [
+              { shop: "MyModelisme", price_eur: 399.00, shipping_eur: 0, shipping_note: "Expédition France", in_stock: true, url: "https://www.mymodelisme.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Axial+SCX10+III+Crawler", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso },
+              { shop: "RC Alpha Models", price_eur: 414.90, shipping_eur: 5.90, shipping_note: "Expédition France", in_stock: false, url: "https://rc-alpha-models.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Axial+SCX10+III+Crawler", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "mst-rmx25-rtr", category: "Terre", brand: "MST",
+            model: "RMX 2.5 Brushless 2WD Drift 1/10 RTR", sku: "533901", kit_type: "RTR",
+            style: "Drift", scale: "1/10", motor: "Brushless", drive: "2WD",
+            battery_type: "LiPo", waterproof: false, level: "Intermédiaire",
+            offers: [
+              { shop: "DriftParadiZ", price_eur: 389.00, old_price_eur: 414.00, shipping_eur: 0, shipping_note: "Expédition France (spécialiste RC Drift)", in_stock: true, url: "https://driftparadiz.fr", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=MST+RMX+2.5+Drift+RTR", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "mjx-16208", category: "Terre", brand: "MJX",
+            model: "Hyper Go 16208 Monster Truck Brushless 1/16 RTR", sku: "16208", kit_type: "RTR",
+            style: "Monster Truck", scale: "1/16", motor: "Brushless", drive: "4WD",
+            battery_type: "LiPo", speed_claim_kmh: 65, speed_condition: "3S", waterproof: true, level: "Débutant",
+            offers: [
+              { shop: "Pro RC Modélisme", price_eur: 139.90, price_30d_ref: 179.90, ref_age_days: 21, promo_source: "Il y a 3 sem.", shipping_eur: 4.90, shipping_note: "Expédition France", in_stock: true, url: "https://skyrungis.myshopify.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=MJX+Hyper+Go+16208", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "losi-los06000", category: "Terre", brand: "Losi",
+            model: "Promoto-MX 1/4 FXR Motocross Brushless RTR + Batterie", sku: "LOS06000", kit_type: "RTR",
+            style: "Moto", scale: "1/4", motor: "Brushless", drive: "2WD",
+            battery_type: "LiPo", speed_claim_kmh: 65, speed_condition: "2S", waterproof: true, level: "Intermédiaire",
+            offers: [
+              { shop: "RC Team", price_eur: 599.90, price_30d_ref: 679.90, ref_age_days: 22, promo_source: "Il y a 3 sem.", shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://www.rcteam.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Losi+Promoto-MX+1%2F4+RTR", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso },
+              { shop: "Breizh Modélisme", price_eur: 609.90, shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://breizh-modelisme.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Losi+Promoto-MX+1%2F4+RTR", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "amewi-scania-6x4", category: "Terre", brand: "Amewi",
+            model: "Camion Tracteur Routier 6x4 1/14 RTR", sku: "AMW22540", kit_type: "RTR",
+            style: "Camion", scale: "1/14", motor: "Brushed", drive: "2WD",
+            battery_type: "Li-ion", waterproof: false, level: "Débutant",
+            offers: [
+              { shop: "RC Team", price_eur: 229.90, price_30d_ref: 254.90, ref_age_days: 14, promo_source: "Il y a 2 sem.", shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://www.rcteam.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Camion+Tracteur+1%2F14+RTR", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "tamiya-man-tgs-race", category: "Terre", brand: "Tamiya",
+            model: "Camion de Course MAN TGS Team Hahn Racing 1/14 RTR", sku: "58632-RTR", kit_type: "RTR",
+            style: "Camion de course", scale: "1/14", motor: "Brushed", drive: "4WD",
+            battery_type: "NiMH", waterproof: false, level: "Débutant",
+            offers: [
+              { shop: "Breizh Modélisme", price_eur: 249.90, shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://breizh-modelisme.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Camion+de+Course+MAN+TGS", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "t2m-t806-volvo-a40g", category: "Terre", brand: "T2M",
+            model: "Camion Benne articulé Volvo A40G T806", sku: "T806", kit_type: "RTR",
+            style: "Camion benne", scale: "1/16", motor: "Brushed", drive: "6WD",
+            battery_type: "Li-ion", waterproof: false, level: "Débutant",
+            offers: [
+              { shop: "RC Team", price_eur: 178.90, shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://www.rcteam.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=T2M+Camion+Benne+Volvo+A40G", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "t2m-t805-benne-pro", category: "Terre", brand: "T2M",
+            model: "Camion Benne Pro T805", sku: "T805", kit_type: "RTR",
+            style: "Camion benne", scale: "1/16", motor: "Brushed", drive: "4WD",
+            battery_type: "Li-ion", waterproof: false, level: "Débutant",
+            offers: [
+              { shop: "RC Team", price_eur: 179.90, shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://www.rcteam.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=T2M+Camion+Benne+Pro+T805", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "huina-1593", category: "Terre", brand: "Huina",
+            model: "Pelleteuse Excavatrice 1593 Métal 22 Voies 1/14 RTR", sku: "CY1593", kit_type: "RTR",
+            style: "Engin de chantier", scale: "1/14", motor: "Brushed",
+            battery_type: "Li-ion", waterproof: false, level: "Débutant",
+            offers: [
+              { shop: "Breizh Modélisme", price_eur: 119.90, price_30d_ref: 159.90, ref_age_days: 30, promo_source: "Il y a 1 mois", shipping_eur: 4.90, shipping_note: "Offerte dès 149 €", in_stock: true, url: "https://breizh-modelisme.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Huina+1593+Pelleteuse+1%2F14", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso },
+              { shop: "Miniplanes", price_eur: 124.90, shipping_eur: 5.90, shipping_note: "Expédition France", in_stock: true, url: "https://www.miniplanes.fr", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Huina+1593+Pelleteuse+1%2F14", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "eflite-hbz310001", category: "Air", brand: "HobbyZone",
+            model: "Apprentice STOL S 700mm SAFE RTF", sku: "HBZ310001", kit_type: "RTF",
+            style: "Avion Débutant", size_mm: 700, motor: "Brushless", battery_type: "LiPo",
+            level: "Débutant", fpv: false, autonomy_min: 12, range_m: 400,
+            offers: [
+              { shop: "Flash RC", price_eur: 219.90, price_30d_ref: 269.90, ref_age_days: 28, promo_source: "Il y a 1 mois", shipping_eur: 0, shipping_note: "Expédition France (spécialiste aéro)", in_stock: true, url: "https://www.flashrc.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Apprentice+STOL+S+RTF", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso },
+              { shop: "Miniplanes", price_eur: 224.90, shipping_eur: 0, shipping_note: "Expédition France", in_stock: true, url: "https://www.miniplanes.fr", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Apprentice+STOL+S+RTF", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "goosky-s1-rtf", category: "Air", brand: "Goosky",
+            model: "S1 Hélicoptère Brushless 3D Mode 2 RTF", sku: "GSK-S1-RTF", kit_type: "RTF",
+            style: "Hélicoptère", size_mm: 278, motor: "Brushless", battery_type: "LiPo",
+            level: "Intermédiaire", fpv: false, autonomy_min: 8, range_m: 300,
+            offers: [
+              { shop: "Flash RC", price_eur: 289.00, shipping_eur: 0, shipping_note: "Expédition France", in_stock: true, url: "https://www.flashrc.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Goosky+S1+Helico+RTF", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "betafpv-cetus-pro-rtf", category: "Air", brand: "BetaFPV",
+            model: "Cetus Pro FPV Kit Complet (Drone + Radio + Masque VR) RTF", sku: "CETUS-PRO-RTF", kit_type: "RTF",
+            style: "Drone / FPV", size_mm: 75, motor: "Brushless", battery_type: "LiPo",
+            level: "Débutant", fpv: true, autonomy_min: 5, range_m: 150, video_quality: "Analogique",
+            offers: [
+              { shop: "Drone-FPV-Racer (DFR)", price_eur: 239.90, old_price_eur: 299.90, promo_source: "Promo boutique", shipping_eur: 0, shipping_note: "Expédition France (Strasbourg)", in_stock: true, url: "https://www.drone-fpv-racer.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=BetaFPV+Cetus+Pro+FPV+Kit", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso },
+              { shop: "La Caméra Embarquée", price_eur: 244.90, shipping_eur: 0, shipping_note: "Offerte dès 49 €", in_stock: true, url: "https://www.lacameraembarquee.fr", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=BetaFPV+Cetus+Pro+FPV+Kit", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso },
+              { shop: "All Drones Racers", price_eur: 249.00, shipping_eur: 4.90, shipping_note: "Expédition France (Nantes)", in_stock: false, url: "https://all-drones-racers.fr", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=BetaFPV+Cetus+Pro+FPV+Kit", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "proboat-prb08032v2", category: "Eau", brand: "Pro Boat",
+            model: "Sonicwake 36 V2 Deep-V Auto-redressable Brushless RTR", sku: "PRB08032V2", kit_type: "RTR",
+            style: "Offshore / Vitesse", size_mm: 914, motor: "Brushless", battery_type: "LiPo",
+            speed_claim_kmh: 80, speed_condition: "6S", waterproof: true, level: "Intermédiaire",
+            offers: [
+              { shop: "RC Team", price_eur: 499.90, price_30d_ref: 589.90, ref_age_days: 20, promo_source: "Il y a 3 sem.", shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://www.rcteam.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Pro+Boat+Sonicwake+36+V2", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso },
+              { shop: "Breizh Modélisme", price_eur: 509.90, shipping_eur: 0, shipping_note: "Offerte en relais (≥ 149 €)", in_stock: true, url: "https://breizh-modelisme.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Pro+Boat+Sonicwake+36+V2", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "traxxas-57046-4", category: "Eau", brand: "Traxxas",
+            model: "DCB M41 Widebody Catamaran Brushless 6S RTR", sku: "57046-4", kit_type: "RTR",
+            style: "Catamaran / Hydro", size_mm: 1030, motor: "Brushless", battery_type: "LiPo",
+            speed_claim_kmh: 80, speed_condition: "6S", waterproof: true, level: "Expert",
+            offers: [
+              { shop: "JMR Modélisme", price_eur: 549.00, shipping_eur: 0, shipping_note: "Expédition France ou retrait Angers", in_stock: true, url: "https://angersjmr.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Traxxas+DCB+M41+Catamaran", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso }
+            ]
+          },
+          {
+            id: "joysway-df65-v6", category: "Eau", brand: "Joysway",
+            model: "DragonForce 65 V6 Voilier Compétition RTR", sku: "JW8815V6", kit_type: "RTR",
+            style: "Voilier", size_mm: 650, waterproof: true, level: "Débutant",
+            offers: [
+              { shop: "Miniplanes", price_eur: 259.00, shipping_eur: 0, shipping_note: "Expédition France", in_stock: true, url: "https://www.miniplanes.fr", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Joysway+DragonForce+65+V6", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso }
+            ]
+          }
+        ];
+      }
+
+      /* ======================================================================
+         2. CONFIGURATION & STOCKAGE LOCAL
+         ====================================================================== */
+      const ConfigStore = {
+        DEFAULT_API_URL: "https://script.google.com/macros/s/AKfycbzj4okhBow25eT4DW-9rPXWiAYyUK_348-WFBu66wl2tTh9uPVfYAANbOpT3R4tiqxZ/exec",
+        ALERT_EMAIL: "",
+        FETCH_TIMEOUT_MS: MODE_APERCU_DEMO ? 3000 : 20000,
+        FETCH_MAX_ATTEMPTS: MODE_APERCU_DEMO ? 1 : 3,
+        FETCH_RETRY_DELAYS_MS: [2000, 4000],
+        KEYS: {
+          FAVORITES: "rc_radar_favorites_v2",
+          COMPARE: "rc_radar_compare_v2"
+        },
+        AFFILIATE: {
+          "RC Team": { param: "", value: "" },
+          "Breizh Modélisme": { param: "", value: "" },
+          "JMR Modélisme": { param: "", value: "" },
+          "MyModelisme": { param: "", value: "" },
+          "DriftParadiZ": { param: "", value: "" },
+          "RC Alpha Models": { param: "", value: "" },
+          "Pro RC Modélisme": { param: "", value: "" },
+          "Drone-FPV-Racer (DFR)": { param: "", value: "" },
+          "La Caméra Embarquée": { param: "", value: "" },
+          "All Drones Racers": { param: "", value: "" },
+          "Flash RC": { param: "", value: "" },
+          "Miniplanes": { param: "", value: "" }
+        },
+        FRENCH_SHOPS: [
+          { name: "RC Team", specialty: "Voitures, Avions, Bateaux RC", url: "https://www.rcteam.com" },
+          { name: "Breizh Modélisme", specialty: "Voitures, Aéromodélisme, Bateaux RC", url: "https://breizh-modelisme.com" },
+          { name: "JMR Modélisme", specialty: "Boutique RC Angers / Cholet", url: "https://angersjmr.com" },
+          { name: "MyModelisme", specialty: "Voitures & Modélisme RC France", url: "https://www.mymodelisme.com" },
+          { name: "DriftParadiZ", specialty: "Spécialiste RC Drift France", url: "https://driftparadiz.fr" },
+          { name: "RC Alpha Models", specialty: "Modélisme RC France", url: "https://rc-alpha-models.com" },
+          { name: "Pro RC Modélisme", specialty: "Multi-univers RC France", url: "https://skyrungis.myshopify.com" },
+          { name: "Drone-FPV-Racer (DFR)", specialty: "Spécialiste Drone FPV Strasbourg", url: "https://www.drone-fpv-racer.com" },
+          { name: "La Caméra Embarquée", specialty: "Drones FPV & Caméras embarquées", url: "https://www.lacameraembarquee.fr" },
+          { name: "All Drones Racers", specialty: "Spécialiste Drone FPV Nantes", url: "https://all-drones-racers.fr" },
+          { name: "Flash RC", specialty: "Aéromodélisme, Drones & RC", url: "https://www.flashrc.com" },
+          { name: "Miniplanes", specialty: "Avions, Drones, Voitures & Bateaux RC", url: "https://www.miniplanes.fr" }
+        ],
+        safeHttpUrl(url) {
+          if (!url || typeof url !== "string") return null;
+          let raw = url.trim();
+          if (raw.startsWith("//")) raw = "https:" + raw;
+          if (/^http:\/\//i.test(raw)) raw = raw.replace(/^http:\/\//i, "https://");
+          try {
+            const parsed = new URL(raw, window.location.origin);
+            if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.port) return null;
+            if (!parsed.hostname || parsed.hostname === "localhost" || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(parsed.hostname)) return null;
+            return parsed.href;
+          } catch (_e) { return null; }
+        },
+        normalizedHost(host) {
+          return String(host || "").toLowerCase().replace(/^www\./, "");
+        },
+        isAllowedStoreUrl(url, shop) {
+          const safe = this.safeHttpUrl(url);
+          if (!safe) return null;
+          try {
+            const candidate = new URL(safe);
+            const store = this.FRENCH_SHOPS.find((item) => item.name.toLowerCase() === String(shop || "").trim().toLowerCase());
+            if (!store) return null;
+            const expected = new URL(store.url);
+            return this.normalizedHost(candidate.hostname) === this.normalizedHost(expected.hostname) ? safe : null;
+          } catch (_e) { return null; }
+        },
+        isAllowedImageUrl(url, productUrl) {
+          const safe = this.safeHttpUrl(url);
+          if (!safe) return null;
+          try {
+            const image = new URL(safe);
+            const product = this.safeHttpUrl(productUrl);
+            if (product && this.normalizedHost(image.hostname) === this.normalizedHost(new URL(product).hostname)) return safe;
+            return ["cdn.shopify.com", "placehold.co"].includes(image.hostname.toLowerCase()) ? safe : null;
+          } catch (_e) { return null; }
+        },
+        loadJson(key, fallback) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (_e) { return fallback; }
+        },
+        saveJson(key, value) {
+          try { localStorage.setItem(key, JSON.stringify(value)); } catch (_e) {}
+        }
+      };
+
+      /* ======================================================================
+         2A. LIENS SORTANTS (AFFILIATION & SUIVI ANONYME)
+         ====================================================================== */
+      function buildOutboundLink(offer, context) {
+        const rawUrl = offer && offer.url;
+        const baseUrl = ConfigStore.isAllowedStoreUrl(rawUrl, offer && (offer.shop || offer.name));
+        if (!baseUrl) return "";
+
+        const shopName = offer && (offer.shop || offer.name) ? String(offer.shop || offer.name).trim() : "";
+        const cfg = shopName && ConfigStore.AFFILIATE ? ConfigStore.AFFILIATE[shopName] : null;
+        const paramName = cfg && cfg.param ? String(cfg.param).trim() : "";
+        const paramValue = cfg && cfg.value !== undefined && cfg.value !== null ? String(cfg.value).trim() : "";
+
+        if (paramName !== "" && paramValue !== "") {
+          try {
+            const parsedUrl = new URL(baseUrl);
+            parsedUrl.searchParams.set(paramName, paramValue);
+            return parsedUrl.toString();
+          } catch (_e) {
+            return baseUrl;
+          }
+        }
+        return baseUrl;
+      }
+
+      function trackOutboundClick({ shop, modelId, category, price, source }) {
+        if (typeof window.plausible === "function") {
+          window.plausible("Clic marchand", {
+            props: {
+              shop: shop || "",
+              modelId: modelId || "",
+              category: category || "",
+              price: typeof price === "number" && Number.isFinite(price) ? price : null,
+              source: source || ""
+            }
+          });
+        }
+      }
+
+      /* ======================================================================
+         2B. CACHE INDEXEDDB DU DERNIER BON CATALOGUE
+         ====================================================================== */
+      const CatalogCache = {
+        DB_NAME: "rc_radar_catalog_db",
+        STORE_NAME: "catalog_store",
+        CACHE_KEY: "rc_radar_catalog_cache_v1",
+        DB_TIMEOUT_MS: 2000,
+
+        isAvailable() {
+          try {
+            return typeof window !== "undefined" && typeof window.indexedDB !== "undefined" && window.indexedDB !== null;
+          } catch (_e) {
+            return false;
+          }
+        },
+
+        openDb() {
+          return new Promise((resolve) => {
+            if (!this.isAvailable()) {
+              resolve(null);
+              return;
+            }
+            let settled = false;
+            const done = (db) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              resolve(db);
+            };
+            const timer = setTimeout(() => done(null), this.DB_TIMEOUT_MS);
+            try {
+              const req = window.indexedDB.open(this.DB_NAME, 1);
+              req.onupgradeneeded = () => {
+                try {
+                  const db = req.result;
+                  if (!db.objectStoreNames.contains(this.STORE_NAME)) {
+                    db.createObjectStore(this.STORE_NAME);
+                  }
+                } catch (_e) {}
+              };
+              req.onsuccess = () => done(req.result);
+              req.onerror = () => done(null);
+              req.onblocked = () => done(null);
+            } catch (_e) {
+              done(null);
+            }
+          });
+        },
+
+        async load() {
+          const db = await this.openDb();
+          if (!db) return null;
+          return new Promise((resolve) => {
+            let settled = false;
+            const done = (val) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              try { db.close(); } catch (_e) {}
+              resolve(val);
+            };
+            const timer = setTimeout(() => done(null), this.DB_TIMEOUT_MS);
+            try {
+              const tx = db.transaction(this.STORE_NAME, "readonly");
+              const store = tx.objectStore(this.STORE_NAME);
+              const req = store.get(this.CACHE_KEY);
+              req.onsuccess = () => done(req.result || null);
+              req.onerror = () => done(null);
+              tx.onerror = () => done(null);
+              tx.onabort = () => done(null);
+            } catch (_e) {
+              done(null);
+            }
+          });
+        },
+
+        async save(rawModels, updatedAt) {
+          if (!Array.isArray(rawModels) || rawModels.length === 0) return;
+          const db = await this.openDb();
+          if (!db) return;
+          return new Promise((resolve) => {
+            let settled = false;
+            const done = () => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              try { db.close(); } catch (_e) {}
+              resolve();
+            };
+            const timer = setTimeout(done, this.DB_TIMEOUT_MS);
+            try {
+              const tx = db.transaction(this.STORE_NAME, "readwrite");
+              const store = tx.objectStore(this.STORE_NAME);
+              const nowIso = new Date().toISOString();
+              store.put(
+                {
+                  rawModels,
+                  savedAt: nowIso,
+                  updatedAt: updatedAt || nowIso
+                },
+                this.CACHE_KEY
+              );
+              tx.oncomplete = done;
+              tx.onerror = done;
+              tx.onabort = done;
+            } catch (_e) {
+              done();
+            }
+          });
+        }
+      };
+
+      /* ======================================================================
+         3. NORMALISATION DU CATALOGUE & CHARGEMENT API + SECOURS
+         ====================================================================== */
+      const CatalogService = {
+        normalizeText(str) {
+          return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+        },
+        isMerchOrNonRcProduct(m) {
+          const title = this.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+          const meta = this.normalizeText(`${m.style || ""} ${m.kit_type || ""}`);
+
+          if (/\b(merch|merchandising|vetement|vetements|textile|apparel|clothing|goodies|lifestyle|wear)\b/.test(meta)) {
+            return true;
+          }
+
+          const strictMerchPattern = new RegExp(
+            "\\b(" +
+              "pull|pulls|hoodie|hoodies|sweat|sweatshirt|a capuche|capuche|" +
+              "t-shirt|tshirt|tee-shirt|tee shirt|polo|polos|chemise|veste|blouson|parka|doudoune|coupe-vent|gilet|" +
+              "pantalon|jogging|casquette|casquettes|snapback|trucker|beanie|bonnet|bonnets|chapeau|" +
+              "chaussette|chaussettes|chaussure|chaussures|basket|baskets|gant|gants|" +
+              "vetement|vetements|textile|apparel|clothing|merch|merchandising|goodies|" +
+              "porte-cle|porte-cles|porte cle|porte cles|keychain|lanyard|tour de cou|" +
+              "mug|mugs|tasse|gourde|gobelet|poster|affiche|drapeau|parapluie|serviette|" +
+              "tapis de stand|pit mat|carte cadeau|bon d'achat|cheque cadeau|gift card|calendrier|lunettes de soleil" +
+            ")\\b"
+          );
+          if (strictMerchPattern.test(title)) {
+            return true;
+          }
+
+          const hasCompleteRcMarker = /\b(rtr|rtf|bnf|pnp|artr|kit complet)\b/.test(`${title} ${meta}`);
+          if (!hasCompleteRcMarker) {
+            const softMerchPattern = /\b(sticker|stickers|autocollant|autocollants|decal|decals|ecusson|banniere|banner|taille\s+(xs|s|m|l|xl|xxl|xxxl)|xs|xxl|xxxl)\b/;
+            if (softMerchPattern.test(title)) {
+              return true;
+            }
+          }
+
+          return false;
+        },
+        isPartOrAccessory(model) {
+          if (CatalogService.isMerchOrNonRcProduct(model)) {
+            return true;
+          }
+          const rawModelName = CatalogService.normalizeText(model.model || "");
+          const title = CatalogService.normalizeText(`${model.brand || ""} ${model.model || ""}`);
+          const kit = CatalogService.normalizeText(model.kit_type || "");
+          const style = CatalogService.normalizeText(model.style || "");
+
+          if (/\b(piece|pieces|accessoire|option|upgrade|conversion|chassis|carrosserie|spare|part|parts)\b/.test(kit)) {
+            return true;
+          }
+          if (/\b(piece|pieces|accessoire|carrosserie|pneu|electronique|batterie|chargeur|radio|conversion|option)\b/.test(style)) {
+            return true;
+          }
+
+          if (/\b(pour|for|compatible)\s+[a-z0-9]/i.test(title)) {
+            return true;
+          }
+
+          const partPattern = new RegExp(
+            "\\b(" +
+              "station de recharge|hub de charge|charging hub|chargeur|chargeurs|" +
+              "aio|4en1|4-en-1|4in1|controleur de vol|flight controller|stack|pdb|bec|ubec|osd|gps|" +
+              "conversion|graphite|upper deck|lower deck|main deck|chassis nu|kit chassis|" +
+              "carrosserie|body shell|lexan|pneu|pneus|jante|jantes|roue|roues|wheel|tires?|" +
+              "amortisseur|amortisseurs|ressort|ressorts|triangle|triangles|bras de suspension|" +
+              "fusee|porte-fusee|cardan|cardans|noix de cardan|axe de roue|hexagone|" +
+              "pignon|couronne|differentiel|cellule|boite de vitesse|transmission seule|" +
+              "aileron|pare-choc|pare choc|bumper|support moteur|support amortisseur|tour d'amortisseur|" +
+              "biellette|palonnier|sauve-servo|courroie|roulement|roulements|visserie|kit vis|" +
+              "echappement|resonateur|bougie|filtre a air|reservoir|" +
+              "piece|pieces|spare|spares|upgrade|option parts|platine|bulkhead|spur gear|" +
+              "helice|helices|pales|canopy|bulle|fuselage seul|aile de rechange|train d'atterrissage|" +
+              "gouvernail|safran|arbre d'helice|coque nue|peinture|bombe|huile|graisse|outil|tournevis|sac|valise|mallette|etui" +
+            ")\\b"
+          );
+          if (partPattern.test(title)) {
+            return true;
+          }
+
+          const hasCompleteKitMarker = /\b(rtr|rtf|bnf|pnp|artr|rr|kit complet)\b/.test(`${title} ${kit}`);
+          const startsWithComponent = /^(moteur|variateur|esc|servo|servomoteur|batterie|accu|lipo|lihv|nimh|chargeur|station|radiocommande|radio|recepteur|emetteur|combo|gyro|gyroscope|controleur|camera|vtx|lunettes|masque|antenne|frame|chassis)\b/.test(
+            rawModelName
+          );
+          if (startsWithComponent && !hasCompleteKitMarker) {
+            return true;
+          }
+
+          return false;
+        },
+
+        getCompletenessRank(model) {
+          if (this.isPartOrAccessory(model)) return 2;
+          const kit = CatalogService.normalizeText(model.kit_type || "");
+          const title = CatalogService.normalizeText(`${model.brand || ""} ${model.model || ""}`);
+          if (
+            kit === "rtr" ||
+            kit === "rtf" ||
+            /\b(rtr|rtf|ready to run|ready to fly|pret a rouler|pret a voler|kit complet)\b/.test(title)
+          ) {
+            return 0;
+          }
+          return 1;
+        },
+        compareOffers(a, b) {
+          if (a.stockRank !== b.stockRank) return a.stockRank - b.stockRank;
+          if (a.deliveredPrice !== b.deliveredPrice) return a.deliveredPrice - b.deliveredPrice;
+          return a.catalogPrice - b.catalogPrice;
+        },
+        sanitizeModels(rawList) {
+          if (!Array.isArray(rawList)) return [];
+          return rawList
+            .filter((m) => m && typeof m === "object" && Array.isArray(m.offers) && m.offers.length > 0)
+            .filter((m) => !this.isMerchOrNonRcProduct(m))
+            .map((m) => {
+              const offers = m.offers
+                .filter((o) => o && ConfigStore.isAllowedStoreUrl(o.url, o.shop))
+                .map((o) => {
+                  const priceEur = typeof o.price_eur === "number" && o.price_eur > 0 ? o.price_eur : null;
+                  const shippingEur = typeof o.shipping_eur === "number" && o.shipping_eur >= 0 ? o.shipping_eur : null;
+                  const priceKnown = priceEur !== null;
+                  const deliveredPrice = priceKnown ? priceEur + (shippingEur || 0) : Infinity;
+                  const inStock = typeof o.in_stock === "boolean" ? o.in_stock : null;
+                  const stockRank = inStock === true ? 0 : inStock === null ? 1 : 2;
+                  const refPrice = Number(o.price_30d_ref || o.old_price_eur || o.compare_at_price || 0);
+                  const hasDiscount = priceKnown && refPrice > priceEur + 1;
+                  const discountRatio = hasDiscount ? (refPrice - priceEur) / refPrice : 0;
+                  const discountPct = hasDiscount ? Math.max(1, Math.round(discountRatio * 100)) : 0;
+                  const savingsEur = hasDiscount ? refPrice - priceEur : 0;
+
+                  return {
+                    shop: String(o.shop || "Boutique").trim(),
+                    price_eur: priceEur,
+                    old_price_eur: hasDiscount ? refPrice : null,
+                    promoOriginLabel: o.promo_source || (hasDiscount ? "Promo boutique" : ""),
+                    hasDiscount,
+                    discountRatio,
+                    discountPct,
+                    savingsEur,
+                    shipping_eur: shippingEur,
+                    shipping_note: o.shipping_note || null,
+                    in_stock: inStock,
+                    url: ConfigStore.isAllowedStoreUrl(o.url, o.shop),
+                    image_url: ConfigStore.isAllowedImageUrl(o.image_url, o.url),
+                    battery_included: typeof o.battery_included === "boolean" ? o.battery_included : null,
+                    charger_included: typeof o.charger_included === "boolean" ? o.charger_included : null,
+                    remote_included: typeof o.remote_included === "boolean" ? o.remote_included : null,
+                    priceKnown,
+                    catalogPrice: priceKnown ? priceEur : Infinity,
+                    deliveredPrice,
+                    stockRank
+                  };
+                })
+                .sort((a, b) => this.compareOffers(a, b));
+
+              if (offers.length === 0) return null;
+              const allImages = Array.from(new Set(offers.map((o) => o.image_url).filter(Boolean)));
+              const primaryImg = allImages[0] || null;
+              const searchIndex = this.normalizeText([
+                m.brand, m.model, m.sku, m.style, m.motor, m.scale, m.category,
+                offers.map((o) => o.shop).join(" ")
+              ].filter(Boolean).join(" "));
+
+              const rawRange = m.range_m ?? m.radio_range_m ?? m.portee_m ?? m.portee_radio ?? null;
+              let parsedRangeM = null;
+              if (typeof rawRange === "number" && Number.isFinite(rawRange) && rawRange > 0) {
+                parsedRangeM = Math.round(rawRange);
+              } else if (typeof rawRange === "string" && rawRange.trim()) {
+                const kmMatch = rawRange.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
+                const mMatch = rawRange.match(/(\d+(?:[.,]\d+)?)\s*m?\b/i);
+                if (kmMatch) parsedRangeM = Math.round(parseFloat(kmMatch[1].replace(",", ".")) * 1000);
+                else if (mMatch) parsedRangeM = Math.round(parseFloat(mMatch[1].replace(",", ".")));
+              }
+
+              const rawVideoQuality = m.video_quality || m.video_resolution || m.qualite_video || null;
+              let parsedVideoQuality = rawVideoQuality ? String(rawVideoQuality).trim() : null;
+              if (!parsedVideoQuality && m.model) {
+                const vMatch = String(m.model).match(/\b(4K|2\.7K|1080p|720p|HDZero|Walksnail|DJI\s*O[34]|O[34]\s*Air\s*Unit|Analogique)\b/i);
+                if (vMatch) parsedVideoQuality = vMatch[1];
+              }
+
+              return {
+                id: String(m.id || Math.random().toString(36).slice(2)),
+                category: m.category === "Air" || m.category === "Eau" ? m.category : "Terre",
+                brand: m.brand || null,
+                model: m.model || "Modèle RC",
+                sku: m.sku || null,
+                kit_type: m.kit_type || null,
+                style: m.style || null,
+                scale: m.scale || null,
+                size_mm: typeof m.size_mm === "number" ? m.size_mm : null,
+                motor: m.motor || null,
+                drive: m.drive || null,
+                battery_type: m.battery_type || null,
+                speed_claim_kmh: typeof m.speed_claim_kmh === "number" ? m.speed_claim_kmh : null,
+                speed_condition: m.speed_condition || null,
+                waterproof: typeof m.waterproof === "boolean" ? m.waterproof : null,
+                level: m.level || null,
+                fpv: typeof m.fpv === "boolean" ? m.fpv : null,
+                range_m: parsedRangeM,
+                autonomy_min: typeof m.autonomy_min === "number" ? m.autonomy_min : null,
+                video_quality: parsedVideoQuality,
+                offers,
+                _primaryImg: primaryImg,
+                _allImages: allImages,
+                _searchIndex: searchIndex
+              };
+            })
+            .filter(Boolean);
+        },
+
+        extractCatalogDate(data, rawModels) {
+          if (data && typeof data === "object") {
+            const topKeys = ["updated_at", "updatedAt", "generated_at", "generatedAt", "last_updated", "lastUpdated", "scraped_at", "scrapedAt", "date", "timestamp"];
+            for (const key of topKeys) {
+              if (!data[key]) continue;
+              const parsed = new Date(data[key]);
+              if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+            }
+          }
+          if (Array.isArray(rawModels)) {
+            let latestMs = 0;
+            for (const m of rawModels) {
+              if (!m || !Array.isArray(m.offers)) continue;
+              for (const o of m.offers) {
+                const rawDate = o && (o.scraped_at || o.updated_at);
+                if (!rawDate) continue;
+                const ms = new Date(rawDate).getTime();
+                if (!Number.isNaN(ms) && ms > latestMs) latestMs = ms;
+              }
+            }
+            if (latestMs > 0) return new Date(latestMs).toISOString();
+          }
+          return new Date().toISOString();
+        },
+
+        reportFetchFailure(errorReason, attempts) {
+          try {
+            const params = new URLSearchParams({
+              action: "report_error",
+              reason: "catalog_fetch_failed",
+              attempts: String(attempts || ConfigStore.FETCH_MAX_ATTEMPTS),
+              page_url: window.location.origin + window.location.pathname
+            });
+            const reportUrl = `${ConfigStore.DEFAULT_API_URL}?${params.toString()}`;
+            fetch(reportUrl, { mode: "no-cors", keepalive: true }).catch(() => {});
+          } catch (_e) {}
+        },
+
+        async fetchLiveOrFallback(onResult, onProgress) {
+          const maxAttempts = ConfigStore.FETCH_MAX_ATTEMPTS;
+          const timeoutMs = ConfigStore.FETCH_TIMEOUT_MS;
+          const retryDelays = ConfigStore.FETCH_RETRY_DELAYS_MS;
+          let lastError = `Délai d'attente dépassé (${timeoutMs / 1000} s)`;
+
+          for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            if (typeof onProgress === "function") {
+              onProgress({ attempt, maxAttempts, phase: "fetching" });
+            }
+
+            const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+            const timer = setTimeout(() => {
+              if (controller) {
+                try { controller.abort(); } catch (_e) {}
+              }
+            }, timeoutMs);
+
+            try {
+              const url = `${ConfigStore.DEFAULT_API_URL}?action=catalog`;
+              const res = await fetch(url, controller ? { signal: controller.signal } : {});
+              clearTimeout(timer);
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              const contentType = (res.headers.get("content-type") || "").toLowerCase();
+              if (contentType.indexOf("json") === -1) {
+                throw new Error("Réponse non JSON (déploiement Apps Script non public ?)");
+              }
+              const data = await res.json();
+              const rawModels = data && Array.isArray(data.models) ? data.models : [];
+              const cleaned = this.sanitizeModels(rawModels);
+              if (cleaned.length > 0) {
+                const updatedAt = this.extractCatalogDate(data, rawModels);
+                CatalogCache.save(rawModels, updatedAt);
+                onResult({
+                  models: cleaned,
+                  isPreviewDemo: false,
+                  failed: false,
+                  updatedAt,
+                  attempts: attempt
+                });
+                return;
+              }
+              throw new Error("Catalogue vide");
+            } catch (err) {
+              clearTimeout(timer);
+              lastError = err && err.name === "AbortError"
+                ? `Délai d'attente dépassé (${timeoutMs / 1000} s)`
+                : (err && err.message ? err.message : "Erreur réseau");
+
+              if (attempt < maxAttempts) {
+                const delayMs = Array.isArray(retryDelays) && typeof retryDelays[attempt - 1] === "number"
+                  ? retryDelays[attempt - 1]
+                  : 2000;
+                if (typeof onProgress === "function") {
+                  onProgress({ attempt, maxAttempts, phase: "retrying", error: lastError, delayMs });
+                }
+                await new Promise((resolve) => setTimeout(resolve, delayMs));
+              }
+            }
+          }
+
+          if (!MODE_APERCU_DEMO) {
+            this.reportFetchFailure(lastError, maxAttempts);
+          }
+
+          if (MODE_APERCU_DEMO) {
+            const demoRaw = buildPreviewCatalog();
+            onResult({
+              models: this.sanitizeModels(demoRaw),
+              isPreviewDemo: true,
+              failed: true,
+              updatedAt: this.extractCatalogDate(null, demoRaw),
+              errorReason: lastError,
+              attempts: maxAttempts
+            });
+            return;
+          }
+
+          onResult({
+            models: null,
+            isPreviewDemo: false,
+            failed: true,
+            updatedAt: null,
+            errorReason: lastError,
+            attempts: maxAttempts
+          });
+        }
+      };
+
+      /* ======================================================================
+         4. MOTEUR DE RECHERCHE, FILTRAGE & EXCLUSION PIÈCES DÉTACHÉES
+         ====================================================================== */
+      const CATEGORY_META = {
+        all: { slug: "all", category: "ALL", terreSub: "ALL", airSub: "ALL", dealsOnly: false, title: "Tout le catalogue RC" },
+        deals: { slug: "deals", category: "ALL", terreSub: "ALL", airSub: "ALL", dealsOnly: true, title: "Tous les bons plans du jour" },
+        voiture: { slug: "voiture", category: "Terre", terreSub: "voiture", airSub: "ALL", dealsOnly: false, title: "Voitures" },
+        camion: { slug: "camion", category: "Terre", terreSub: "camion", airSub: "ALL", dealsOnly: false, title: "Camions" },
+        chantier: { slug: "chantier", category: "Terre", terreSub: "chantier", airSub: "ALL", dealsOnly: false, title: "Engins de chantier" },
+        moto: { slug: "moto", category: "Terre", terreSub: "moto", airSub: "ALL", dealsOnly: false, title: "Motos" },
+        avion: { slug: "avion", category: "Air", terreSub: "ALL", airSub: "avion", dealsOnly: false, title: "Avions" },
+        helicoptere: { slug: "helicoptere", category: "Air", terreSub: "ALL", airSub: "helicoptere", dealsOnly: false, title: "Hélicoptères" },
+        drone: { slug: "drone", category: "Air", terreSub: "ALL", airSub: "drone", dealsOnly: false, title: "Drones / Drones FPV" },
+        bateau: { slug: "bateau", category: "Eau", terreSub: "ALL", airSub: "ALL", dealsOnly: false, title: "Bateaux" }
+      };
+
+      const SearchEngine = {
+        isPartOrAccessory(model) {
+          return CatalogService.isPartOrAccessory(model);
+        },
+
+        getCompletenessRank(model) {
+          return CatalogService.getCompletenessRank(model);
+        },
+
+        classifyTerreSub(m) {
+          const styleNorm = CatalogService.normalizeText(m.style || "");
+          const txt = CatalogService.normalizeText(`${m.style || ""} ${m.brand || ""} ${m.model || ""}`);
+          if (/\b(moto|motocross|supermoto|promoto|dirt bike|superbike)\b/.test(txt)) return "moto";
+
+          const isCarOrOffroadStyle = /\b(crawler|crawlers|truggy|truggies|buggy|buggies|monster truck|stadium truck|short course|desert truck|drift|touring|piste|rallye|rally|basher|voiture)\b/.test(styleNorm);
+          const isCarOrOffroadModel = /\b(crawler|crawlers|truggy|truggies|buggy|buggies|monster truck|stadium truck|short course|desert truck|trx-4|trx4|trx-6|trx6|scx10|scx24|capra|kraton|talion|sledge|maxx|x-maxx|e-revo|rustler)\b/.test(txt);
+          if (isCarOrOffroadStyle || isCarOrOffroadModel) {
+            return "voiture";
+          }
+
+          const isConstructionOrDump = /\b(chantier|camion benne|camions bennes|benne|bennes|tombereau|tombereaux|dumper|dump truck|articule|a40g|a60h|toupie|betonniere|camion grue|camion-grue|grue|crane|pelleteuse|excavatrice|excavator|chargeuse|wheel loader|bulldozer|bouteur|tractopelle|niveleuse|compacteur|rouleau compresseur|chariot elevateur|forklift|chenillard|foreuse|huina)\b/.test(txt);
+          const hasTractorWord = /\btracteur(s)?\b/.test(txt);
+          const isRoadTractor = /\btracteur(s)? routier(s)?\b/.test(txt);
+          if (isConstructionOrDump || (hasTractorWord && !isRoadTractor)) {
+            return "chantier";
+          }
+
+          if (/\b(camion|camions|semi-remorque|tracteur routier|tracteurs routiers|poids lourd|race truck|hauler|scania|man tgx|man tgs|actros|volvo fh|peterbilt|kenworth|freightliner|buggyra)\b/.test(txt)) {
+            return "camion";
+          }
+
+          return "voiture";
+        },
+        classifyAirSub(m) {
+          const txt = CatalogService.normalizeText(`${m.style || ""} ${m.brand || ""} ${m.model || ""}`);
+          if (/\b(helicoptere|helico|goosky|omphobby|flywing)\b/.test(txt)) return "helicoptere";
+          if (/\b(drone|fpv|whoop|betafpv|dji)\b/.test(txt) || m.fpv === true) return "drone";
+          return "avion";
+        },
+        matchesBudget(offer, budget) {
+          if (budget === "ALL") return true;
+          if (budget === "UNKNOWN") return !offer.priceKnown;
+          if (!offer.priceKnown) return false;
+          const p = offer.price_eur;
+          if (budget === "UNDER_100") return p < 100;
+          if (budget === "100_200") return p >= 100 && p < 200;
+          if (budget === "200_400") return p >= 200 && p < 400;
+          if (budget === "400_600") return p >= 400 && p < 600;
+          if (budget === "600_800") return p >= 600 && p < 800;
+          if (budget === "800_1000") return p >= 800 && p < 1000;
+          if (budget === "1000_1300") return p >= 1000 && p < 1300;
+          if (budget === "OVER_1300") return p >= 1300;
+          return true;
+        },
+        filterAndSort(models, c) {
+          const tokens = CatalogService.normalizeText(c.search).split(" ").filter(Boolean);
+          const favSet = c.favoritesOnly ? new Set(c.favorites) : null;
+          const entries = [];
+
+          for (const m of models) {
+            if (c.dealsOnly && this.isPartOrAccessory(m)) continue;
+            if (c.category !== "ALL" && m.category !== c.category) continue;
+            if (c.category === "Terre" && c.terreSub !== "ALL" && this.classifyTerreSub(m) !== c.terreSub) continue;
+            if (c.category === "Air" && c.airSub !== "ALL" && this.classifyAirSub(m) !== c.airSub) continue;
+            if (favSet && !favSet.has(m.id)) continue;
+            if (c.style !== "ALL" && m.style !== c.style) continue;
+            if (c.brand !== "ALL" && m.brand !== c.brand) continue;
+            if (c.motor !== "ALL" && m.motor !== c.motor) continue;
+
+            if (c.category !== "Air") {
+              if (c.speedMin > 0 && (typeof m.speed_claim_kmh !== "number" || m.speed_claim_kmh < c.speedMin)) continue;
+              if ((c.category === "Terre" || c.category === "ALL") && c.drive !== "ALL" && m.drive !== c.drive) continue;
+              if (c.scale !== "ALL" && m.scale !== c.scale) continue;
+              if (c.waterproofOnly && m.waterproof !== true) continue;
+            }
+            if (c.category === "Air" || c.category === "ALL") {
+              if (c.fpv === "YES" && m.fpv !== true) continue;
+              if (c.fpv === "NO" && m.fpv !== false) continue;
+              if (c.autonomyMin > 0 && (typeof m.autonomy_min !== "number" || m.autonomy_min < c.autonomyMin)) continue;
+            }
+            if (tokens.length > 0 && !tokens.every((t) => m._searchIndex.includes(t))) continue;
+
+            const matchingOffers = m.offers.filter((o) => {
+              if (c.dealsOnly && (!o.hasDiscount || o.in_stock === false)) return false;
+              if (c.shop !== "ALL" && o.shop !== c.shop) return false;
+              if (c.inStockOnly && o.in_stock !== true) return false;
+              if (c.batteryIncluded && o.battery_included !== true) return false;
+              if (c.chargerIncluded && o.charger_included !== true) return false;
+              if (!this.matchesBudget(o, c.budget)) return false;
+              return true;
+            });
+
+            if (matchingOffers.length === 0) continue;
+            const bestOffer = c.dealsOnly
+              ? matchingOffers.slice().sort((a, b) => b.discountRatio - a.discountRatio)[0]
+              : matchingOffers[0];
+            entries.push({
+              model: m,
+              matchingOffers,
+              bestOffer,
+              completenessRank: this.getCompletenessRank(m)
+            });
+          }
+
+          entries.sort((a, b) => {
+            if (c.sort === "price_asc") return a.bestOffer.deliveredPrice - b.bestOffer.deliveredPrice;
+            if (c.sort === "price_desc") return (b.bestOffer.priceKnown ? b.bestOffer.deliveredPrice : -1) - (a.bestOffer.priceKnown ? a.bestOffer.deliveredPrice : -1);
+            if (c.sort === "shops_desc") return b.matchingOffers.length - a.matchingOffers.length;
+            if (c.dealsOnly) return b.bestOffer.discountRatio - a.bestOffer.discountRatio;
+            if (a.completenessRank !== b.completenessRank) return a.completenessRank - b.completenessRank;
+            if (a.bestOffer.stockRank !== b.bestOffer.stockRank) return a.bestOffer.stockRank - b.bestOffer.stockRank;
+            if (b.matchingOffers.length !== a.matchingOffers.length) return b.matchingOffers.length - a.matchingOffers.length;
+            return a.bestOffer.deliveredPrice - b.bestOffer.deliveredPrice;
+          });
+
+          return entries;
+        },
+
+        getTopDailyDeals(models, limit = 8) {
+          const deals = [];
+          for (const m of models) {
+            if (this.isPartOrAccessory(m)) continue;
+            const best = m.offers
+              .filter((o) => o.hasDiscount && o.in_stock !== false)
+              .sort((a, b) => b.discountRatio - a.discountRatio)[0];
+            if (best) deals.push({ model: m, bestOffer: best });
+          }
+          return deals.sort((a, b) => b.bestOffer.discountRatio - a.bestOffer.discountRatio).slice(0, limit);
+        }
+      };
+
+      /* ======================================================================
+         5. ÉTAT APPLICATIF & UTILITAIRES D'AFFICHAGE
+         ====================================================================== */
+      const state = {
+        view: "home",
+        categorySlug: "voiture",
+        category: "Terre",
+        terreSub: "ALL",
+        airSub: "ALL",
+        dealsOnly: false,
+        models: [],
+        isLoading: true,
+        loadingStatusText: "Chargement...",
+        isPreviewDemo: false,
+        hasCache: false,
+        cacheDate: null,
+        catalogUpdatedAt: null,
+        isStaleCache: false,
+        isUnavailable: false,
+        isRetrying: false,
+        lastFetchError: null,
+        homeSearch: "",
+        search: "",
+        style: "ALL",
+        brand: "ALL",
+        budget: "ALL",
+        shop: "ALL",
+        motor: "ALL",
+        speedMin: 0,
+        drive: "ALL",
+        scale: "ALL",
+        fpv: "ALL",
+        autonomyMin: 0,
+        inStockOnly: false,
+        batteryIncluded: false,
+        chargerIncluded: false,
+        waterproofOnly: false,
+        favoritesOnly: false,
+        sort: "relevance",
+        currentPage: 1,
+        pageSize: 12,
+        activeDetailModelId: null,
+        favorites: ConfigStore.loadJson(ConfigStore.KEYS.FAVORITES, []),
+        compareIds: ConfigStore.loadJson(ConfigStore.KEYS.COMPARE, [])
+      };
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function formatPrice(val) {
+        if (typeof val !== "number" || !Number.isFinite(val)) return "Prix non communiqué";
+        return val.toFixed(2).replace(".", ",") + " €";
+      }
+
+      function formatDateTimeFr(value) {
+        if (!value) return "";
+        const d = value instanceof Date ? value : new Date(value);
+        if (Number.isNaN(d.getTime())) return String(value);
+        const datePart = d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+        const timePart = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+        return `${datePart} à ${timePart}`;
+      }
+
+      function getCatalogShopNames() {
+        const names = new Set();
+        (state.models || []).forEach((m) => {
+          (m.offers || []).forEach((o) => {
+            if (o && o.shop) names.add(String(o.shop).trim());
+          });
+        });
+        return names;
+      }
+
+      function shopCountPhrase() {
+        const n = getCatalogShopNames().size;
+        return n > 0 ? `${n} boutique${n > 1 ? "s" : ""} française${n > 1 ? "s" : ""}` : "boutiques françaises";
+      }
+
+      function refreshShopCountLabels() {
+        const phrase = shopCountPhrase();
+        const cap = phrase.charAt(0).toUpperCase() + phrase.slice(1);
+        const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setText("header-shop-count", phrase.toUpperCase());
+        setText("footer-shop-count", phrase);
+        setText("footer-shops-btn", cap);
+        setText("shops-modal-title", `${cap} suivies`);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast-banner");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add("hidden"), 2800);
+      }
+
+      function getDisplayTitle(m) {
+        return m.brand && m.model.toLowerCase().indexOf(m.brand.toLowerCase()) !== 0
+          ? `${m.brand} ${m.model}`
+          : m.model;
+      }
+
+      window.__rcHandleImgError = function (imgEl) {
+        if (!imgEl) return;
+        let fallbacks = [];
+        try {
+          fallbacks = imgEl.dataset.fallbacks ? JSON.parse(imgEl.dataset.fallbacks) : [];
+        } catch (_e) {
+          fallbacks = [];
+        }
+        if (Array.isArray(fallbacks) && fallbacks.length > 0) {
+          const nextUrl = fallbacks.shift();
+          imgEl.dataset.fallbacks = JSON.stringify(fallbacks);
+          if (nextUrl && nextUrl !== imgEl.src) {
+            imgEl.src = nextUrl;
+            return;
+          }
+        }
+        imgEl.style.display = "none";
+        if (imgEl.nextElementSibling) {
+          imgEl.nextElementSibling.classList.remove("hidden");
+        }
+      };
+
+      function buildProductImgHtml(model, altText, imgClass, placeholderClass) {
+        const images = Array.isArray(model._allImages) && model._allImages.length > 0
+          ? model._allImages
+          : (model._primaryImg ? [model._primaryImg] : []);
+        if (images.length === 0) {
+          return `<div class="${placeholderClass || "text-xs ed-dim"}">Photo produit</div>`;
+        }
+        const firstImg = images[0];
+        const remaining = images.slice(1);
+        return `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(altText)}" loading="lazy" referrerpolicy="no-referrer" data-fallbacks="${escapeHtml(JSON.stringify(remaining))}" class="${imgClass}" onerror="window.__rcHandleImgError(this)" />
+                <div class="hidden ${placeholderClass || "text-xs ed-dim"}">Photo produit</div>`;
+      }
+
+      function renderCardOfferCta(best, model, source) {
+        const modelId = model ? model.id : null;
+        const category = model ? model.category : null;
+        const href = buildOutboundLink(best, {
+          modelId,
+          category,
+          price: best.price_eur,
+          source
+        });
+        if (!href) {
+          return `
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              class="ed-btn-offer ed-btn-offer-disabled text-xs sm:text-sm"
+            >
+              <span class="truncate">Voir chez ${escapeHtml(best.shop)}${best.priceKnown ? ` · ${escapeHtml(formatPrice(best.price_eur))}` : ""}</span>
+              <span class="shrink-0" aria-hidden="true">↗</span>
+            </button>
+          `;
+        }
+        return `
+          <a
+            href="${escapeHtml(href)}"
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            data-outbound-link="true"
+            data-outbound-shop="${escapeHtml(best.shop)}"
+            data-outbound-model-id="${escapeHtml(modelId || "")}"
+            data-outbound-category="${escapeHtml(category || "")}"
+            data-outbound-price="${best.priceKnown ? escapeHtml(String(best.price_eur)) : ""}"
+            data-outbound-source="${escapeHtml(source || "")}"
+            class="ed-btn-offer text-xs sm:text-sm"
+          >
+            <span class="truncate">Voir chez ${escapeHtml(best.shop)}${best.priceKnown ? ` · ${escapeHtml(formatPrice(best.price_eur))}` : ""}</span>
+            <span class="shrink-0" aria-hidden="true">↗</span>
+          </a>
+        `;
+      }
+
+      /* ======================================================================
+         6. RENDU DES CARTES, TIROIR ET MODALES
+         ====================================================================== */
+      function renderModelCard(entry) {
+        const m = entry.model;
+        const best = entry.bestOffer;
+        const isFav = state.favorites.includes(m.id);
+        const isComp = state.compareIds.includes(m.id);
+        const isDetailsOpen = state.activeDetailModelId === m.id;
+        const title = getDisplayTitle(m);
+
+        const stockBadge = best.in_stock === true
+          ? `<span class="ed-stock-badge">En stock</span>`
+          : best.in_stock === false
+            ? `<span class="ed-stock-out">Rupture</span>`
+            : `<span class="ed-stock-out">Stock à vérifier</span>`;
+
+        const subInfoText = best.hasDiscount
+          ? `Économie : ${formatPrice(best.savingsEur)} · ${best.shop}`
+          : m.offers.length > 1
+            ? `${m.offers.length} boutiques comparées`
+            : best.shop;
+
+        return `
+          <article class="ed-surface h-full overflow-hidden flex flex-col cursor-pointer transition-all hover:border-[var(--border-strong)] hover:shadow-md ${isDetailsOpen ? "ring-2 ring-[var(--text-primary)]" : ""}" data-model-id="${escapeHtml(m.id)}">
+            <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
+              ${buildProductImgHtml(m, title, "max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply", "text-xs ed-dim")}
+              ${best.hasDiscount ? `<div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>` : ""}
+              <div class="absolute top-3 right-3">
+                ${stockBadge}
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2.5 flex-1">
+              <h3 class="font-display text-xl font-bold leading-tight text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-sm" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+
+              <div class="space-y-1">
+                <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none ${best.hasDiscount ? "text-[#FFB854]" : "text-[#16171A]"}">
+                  ${escapeHtml(formatPrice(best.price_eur))}
+                </div>
+                ${best.hasDiscount ? `<div class="text-sm ed-dim line-through leading-tight">${escapeHtml(formatPrice(best.old_price_eur))}</div>` : ""}
+                <div class="text-xs ed-muted leading-snug truncate pt-0.5">${escapeHtml(subInfoText)}</div>
+              </div>
+
+              <div class="pt-3 mt-auto border-t border-[var(--border)] flex flex-col gap-1">
+                ${renderCardOfferCta(best, m, "carte")}
+                <div class="flex items-center justify-between gap-2 ed-muted">
+                  <button type="button" data-action="toggle-compare" data-id="${escapeHtml(m.id)}" aria-pressed="${isComp}" class="min-h-[44px] px-1 inline-flex items-center text-sm font-medium hover:text-[var(--text-primary)] hover:underline ${isComp ? "font-semibold text-[var(--text-primary)]" : ""}">
+                    ${isComp ? "Comparé ✓" : "+ Comparer"}
+                  </button>
+                  <button type="button" data-action="toggle-fav" data-id="${escapeHtml(m.id)}" aria-pressed="${isFav}" aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-2xl leading-none transition-transform hover:scale-110 ${isFav ? "font-bold text-[#C81E2D]" : ""}">
+                    ${isFav ? "♥" : "♡"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderDealCard(entry) {
+        const m = entry.model;
+        const best = entry.bestOffer;
+        const isFav = state.favorites.includes(m.id);
+        const isComp = state.compareIds.includes(m.id);
+        const isDetailsOpen = state.activeDetailModelId === m.id;
+        const title = getDisplayTitle(m);
+
+        return `
+          <article class="ed-surface h-full overflow-hidden flex flex-col cursor-pointer transition-all hover:border-[var(--border-strong)] hover:shadow-md ${isDetailsOpen ? "ring-2 ring-[var(--text-primary)]" : ""}" data-model-id="${escapeHtml(m.id)}">
+            <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
+              ${buildProductImgHtml(m, title, "max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply", "text-xs ed-dim")}
+              <div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>
+              <div class="absolute top-3 right-3"><span class="ed-stock-badge">En stock</span></div>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2.5 flex-1">
+              <h3 class="font-display text-xl font-bold leading-tight text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-sm" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+
+              <div class="space-y-1">
+                <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none text-[#FFB854]">
+                  ${escapeHtml(formatPrice(best.price_eur))}
+                </div>
+                <div class="text-sm ed-dim line-through leading-tight">${escapeHtml(formatPrice(best.old_price_eur))}</div>
+                <div class="text-xs font-medium leading-snug truncate pt-0.5" style="color:#1E5631;">Économie : ${escapeHtml(formatPrice(best.savingsEur))} · ${escapeHtml(best.shop)}</div>
+              </div>
+
+              <div class="pt-3 mt-auto border-t border-[var(--border)] flex flex-col gap-1">
+                ${renderCardOfferCta(best, m, "bon-plan")}
+                <div class="flex items-center justify-between gap-2 ed-muted">
+                  <button type="button" data-action="toggle-compare" data-id="${escapeHtml(m.id)}" aria-pressed="${isComp}" class="min-h-[44px] px-1 inline-flex items-center text-sm font-medium hover:text-[var(--text-primary)] hover:underline ${isComp ? "font-semibold text-[var(--text-primary)]" : ""}">${isComp ? "Comparé ✓" : "+ Comparer"}</button>
+                  <button type="button" data-action="toggle-fav" data-id="${escapeHtml(m.id)}" aria-pressed="${isFav}" aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-2xl leading-none transition-transform hover:scale-110 ${isFav ? "font-bold text-[#C81E2D]" : ""}">${isFav ? "♥" : "♡"}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function openDetailDrawer(modelId) {
+        const m = state.models.find((x) => x.id === modelId);
+        if (!m) return;
+        state.activeDetailModelId = modelId;
+
+        const badgesEl = document.getElementById("detail-drawer-badges");
+        const titleEl = document.getElementById("detail-drawer-title");
+        const subEl = document.getElementById("detail-drawer-subtitle");
+        const bodyEl = document.getElementById("detail-drawer-body");
+
+        badgesEl.innerHTML = `
+          <span class="text-[11px] font-medium px-2 py-0.5 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-[5px] ed-muted">${escapeHtml(m.category)}</span>
+          ${m.style ? `<span class="text-[11px] font-medium px-2 py-0.5 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-[5px] ed-muted">${escapeHtml(m.style)}</span>` : ""}
+          ${m.kit_type ? `<span class="text-[11px] font-semibold px-2 py-0.5 bg-[#16171A] text-white rounded-[5px]">${escapeHtml(m.kit_type)}</span>` : ""}
+        `;
+        titleEl.textContent = getDisplayTitle(m);
+        subEl.textContent = [m.sku ? `Réf. ${m.sku}` : null, `${m.offers.length} offre(s) comparée(s)`].filter(Boolean).join(" · ");
+
+        const equipBadge = (val, label) => {
+          if (val === true) return `<span class="ed-equip-yes text-xs px-2.5 py-1 rounded-[6px] font-medium">✓ ${label} incluse</span>`;
+          if (val === false) return `<span class="ed-equip-no text-xs px-2.5 py-1 rounded-[6px] font-medium">✕ ${label} non incluse</span>`;
+          return `<span class="ed-equip-unknown text-xs px-2.5 py-1 rounded-[6px]">${label} : à vérifier</span>`;
+        };
+
+        const best = m.offers[0];
+        const isDrone = m.category === "Air" && SearchEngine.classifyAirSub(m) === "drone";
+        const isFpvDrone = isDrone && (m.fpv === true || /\bfpv\b/i.test(`${m.style || ""} ${m.model || ""} ${m.video_quality || ""}`));
+
+        const formatRangeDisplay = (meters) => {
+          if (typeof meters !== "number" || !Number.isFinite(meters) || meters <= 0) {
+            return "Non renseignée";
+          }
+          if (meters >= 1000) {
+            const km = (meters / 1000).toFixed(meters % 1000 === 0 ? 0 : 1).replace(".", ",");
+            return `${km} km (${meters} m)`;
+          }
+          return `${meters} m`;
+        };
+
+        const specsRows = [
+          ["Marque", m.brand],
+          ["Échelle", m.scale],
+          ["Taille", m.size_mm ? `${m.size_mm} mm` : null],
+          ["Motorisation", m.motor],
+          ["Transmission", m.drive],
+          ["Vitesse annoncée", m.speed_claim_kmh ? `${m.speed_claim_kmh} km/h${m.speed_condition ? " (" + m.speed_condition + ")" : ""}` : null],
+          ["Autonomie", m.autonomy_min ? `${m.autonomy_min} min` : null],
+          ...(isDrone ? [["Portée radio", formatRangeDisplay(m.range_m)]] : []),
+          ...(isFpvDrone ? [["Qualité vidéo annoncée", m.video_quality || "Non renseignée"]] : []),
+          ["Batterie compatible", m.battery_type],
+          ["Étanche", m.waterproof === true ? "Oui (Waterproof)" : m.waterproof === false ? "Non" : null],
+          ["Niveau conseillé", m.level]
+        ].filter((r) => r[1]);
+
+        const allPhotos = Array.isArray(m._allImages) && m._allImages.length > 0
+          ? m._allImages
+          : (m._primaryImg ? [m._primaryImg] : []);
+        const extraPhotos = allPhotos.slice(1);
+
+        const photoGalleryHtml = allPhotos.length > 0 ? `
+          <div id="detail-img-card" class="ed-surface p-2.5 flex flex-col items-center justify-center bg-white overflow-hidden gap-2.5">
+            <div id="detail-img-stage" data-img-src="${escapeHtml(allPhotos[0])}" class="relative flex items-center justify-center w-full overflow-hidden">
+              <img
+                id="detail-drawer-img"
+                src="${escapeHtml(allPhotos[0])}"
+                alt="${escapeHtml(getDisplayTitle(m))}"
+                referrerpolicy="no-referrer"
+                data-fallbacks="${escapeHtml(JSON.stringify(extraPhotos))}"
+                onerror="window.__rcHandleImgError(this)"
+                class="max-h-[195px] max-w-full w-auto h-auto object-contain"
+              />
+              <div class="hidden text-xs ed-dim py-8">Photo produit non disponible</div>
+            </div>
+            ${allPhotos.length > 1 ? `
+              <div class="w-full pt-2 border-t border-[var(--border)] flex items-center gap-2 overflow-x-auto" aria-label="Toutes les photos disponibles">
+                ${allPhotos.map((imgUrl, idx) => {
+                  const matchingOffer = m.offers.find((o) => o.image_url === imgUrl);
+                  const shopTitle = matchingOffer ? matchingOffer.shop : `Photo ${idx + 1}`;
+                  return `
+                    <button
+                      type="button"
+                      data-detail-thumb="${escapeHtml(imgUrl)}"
+                      title="${escapeHtml(shopTitle)}"
+                      class="w-14 h-14 p-1 rounded-[6px] border ${idx === 0 ? "border-[#1B4965] ring-1 ring-[#1B4965]" : "border-[var(--border)] hover:border-[var(--border-strong)]"} bg-[#F4F7FB] shrink-0 flex items-center justify-center overflow-hidden"
+                    >
+                      <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(shopTitle)}" loading="lazy" referrerpolicy="no-referrer" class="max-h-full max-w-full object-contain mix-blend-multiply" onerror="this.closest('button').style.display='none'" />
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            ` : ""}
+          </div>
+        ` : "";
+
+        bodyEl.innerHTML = `
+          ${photoGalleryHtml}
+
+          <div class="ed-surface p-3.5 space-y-2">
+            <h3 class="font-display text-lg font-bold tracking-tight">OFFRES DES BOUTIQUES FRANÇAISES</h3>
+            <div class="divide-y divide-[var(--border)]">
+              ${m.offers.map((o, i) => `
+                <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3 flex-wrap">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      ${i === 0 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#1B4965] text-white">Meilleure offre</span>` : ""}
+                      ${o.in_stock === true ? `<span class="ed-stock-badge">En stock</span>` : `<span class="ed-stock-out">Rupture</span>`}
+                    </div>
+                    <div class="text-xs ed-dim mt-1">
+                      ${o.shipping_eur === 0 ? "Livraison offerte" : o.shipping_eur ? `Livraison : ${formatPrice(o.shipping_eur)}` : "Frais de port à vérifier"}
+                      ${o.shipping_note ? ` · ${escapeHtml(o.shipping_note)}` : ""}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 ml-auto">
+                    <div class="text-right">
+                      <div class="text-lg font-bold ${o.hasDiscount ? "text-[#FFB854]" : "text-[#16171A]"}">${escapeHtml(formatPrice(o.price_eur))}</div>
+                      ${o.hasDiscount ? `<div class="text-xs ed-dim line-through">${escapeHtml(formatPrice(o.old_price_eur))}</div>` : ""}
+                    </div>
+                    ${(() => {
+                      const detailHref = buildOutboundLink(o, { modelId: m.id, category: m.category, price: o.price_eur, source: "detail" });
+                      if (!detailHref) {
+                        return `
+                          <button type="button" disabled aria-disabled="true" class="ed-btn-offer ed-btn-offer-compact ed-btn-offer-disabled text-sm whitespace-nowrap">
+                            <span>Voir l'offre chez ${escapeHtml(o.shop)}</span>
+                            <span class="shrink-0" aria-hidden="true">↗</span>
+                          </button>
+                        `;
+                      }
+                      return `
+                        <a
+                          href="${escapeHtml(detailHref)}"
+                          target="_blank"
+                          rel="sponsored nofollow noopener noreferrer"
+                          data-outbound-link="true"
+                          data-outbound-shop="${escapeHtml(o.shop)}"
+                          data-outbound-model-id="${escapeHtml(m.id)}"
+                          data-outbound-category="${escapeHtml(m.category)}"
+                          data-outbound-price="${o.priceKnown ? escapeHtml(String(o.price_eur)) : ""}"
+                          data-outbound-source="detail"
+                          class="ed-btn-offer ed-btn-offer-compact text-sm whitespace-nowrap"
+                        >
+                          <span>Voir l'offre chez ${escapeHtml(o.shop)}</span>
+                          <span class="shrink-0" aria-hidden="true">↗</span>
+                        </a>
+                      `;
+                    })()}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="ed-surface p-3.5 space-y-2">
+            <h3 class="font-display text-lg font-bold tracking-tight">CONTENU DU COFFRET</h3>
+            <div class="flex flex-wrap gap-2">
+              ${equipBadge(best.battery_included, "Batterie")}
+              ${equipBadge(best.charger_included, "Chargeur")}
+              ${equipBadge(best.remote_included, "Télécommande")}
+            </div>
+          </div>
+
+          ${specsRows.length ? `
+            <div class="ed-surface p-3.5 space-y-2">
+              <h3 class="font-display text-lg font-bold tracking-tight">CARACTÉRISTIQUES TECHNIQUES</h3>
+              <dl class="divide-y divide-[var(--border)] text-sm">
+                ${specsRows.map(([k, v]) => `
+                  <div class="py-1.5 flex items-center justify-between gap-4">
+                    <dt class="ed-dim">${escapeHtml(k)}</dt>
+                    <dd class="font-medium text-right">${escapeHtml(v)}</dd>
+                  </div>
+                `).join("")}
+              </dl>
+            </div>
+          ` : ""}
+        `;
+
+        showModalDialog("detail-drawer-modal", "button");
+        if (allPhotos.length > 0) {
+          smartFitDetailImage(allPhotos[0]);
+        }
+      }
+
+      function switchDetailDrawerImage(imgUrl, activeBtn) {
+        const cardEl = document.getElementById("detail-img-card");
+        const stageEl = document.getElementById("detail-img-stage");
+        if (!cardEl || !stageEl || !imgUrl) return;
+
+        stageEl.style.width = "";
+        stageEl.style.height = "";
+        stageEl.dataset.imgSrc = imgUrl;
+        stageEl.innerHTML = `
+          <img
+            id="detail-drawer-img"
+            src="${escapeHtml(imgUrl)}"
+            alt="Photo produit"
+            referrerpolicy="no-referrer"
+            class="max-h-[195px] max-w-full w-auto h-auto object-contain"
+          />
+        `;
+
+        cardEl.querySelectorAll("[data-detail-thumb]").forEach((btn) => {
+          const isCurrent = btn === activeBtn;
+          btn.classList.toggle("border-[#1B4965]", isCurrent);
+          btn.classList.toggle("ring-1", isCurrent);
+          btn.classList.toggle("ring-[#1B4965]", isCurrent);
+          btn.classList.toggle("border-[var(--border)]", !isCurrent);
+        });
+
+        smartFitDetailImage(imgUrl);
+      }
+
+      function smartFitDetailImage(imgUrl) {
+        const stageEl = document.getElementById("detail-img-stage");
+        const imgEl = document.getElementById("detail-drawer-img");
+        if (!stageEl || !imgEl) return;
+
+        const applyNaturalRatioCap = (natW, natH) => {
+          if (!natW || !natH) return;
+          const ratio = natW / natH;
+          if (ratio >= 2.1) imgEl.style.maxHeight = "120px";
+          else if (ratio >= 1.6) imgEl.style.maxHeight = "145px";
+        };
+
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          applyNaturalRatioCap(imgEl.naturalWidth, imgEl.naturalHeight);
+        } else {
+          imgEl.addEventListener("load", () => applyNaturalRatioCap(imgEl.naturalWidth, imgEl.naturalHeight), { once: true });
+        }
+
+        const probe = new Image();
+        probe.referrerPolicy = "no-referrer";
+        probe.crossOrigin = "anonymous";
+        probe.onload = function () {
+          if (!document.body.contains(stageEl) || stageEl.dataset.imgSrc !== imgUrl) return;
+          const natW = probe.naturalWidth;
+          const natH = probe.naturalHeight;
+          if (!natW || !natH) return;
+
+          try {
+            const maxDim = 180;
+            const scale = Math.min(1, maxDim / Math.max(natW, natH));
+            const cw = Math.max(1, Math.round(natW * scale));
+            const ch = Math.max(1, Math.round(natH * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = cw;
+            canvas.height = ch;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(probe, 0, 0, cw, ch);
+
+            const data = ctx.getImageData(0, 0, cw, ch).data;
+            const px = (x, y) => {
+              const i = (y * cw + x) * 4;
+              return [data[i], data[i + 1], data[i + 2], data[i + 3]];
+            };
+
+            const corners = [px(0, 0), px(cw - 1, 0), px(0, ch - 1), px(cw - 1, ch - 1)];
+            const nearWhiteCorners = corners.filter(([r, g, b, a]) => a < 20 || (r >= 238 && g >= 238 && b >= 238));
+            if (nearWhiteCorners.length < 3) return;
+
+            const bgR = nearWhiteCorners.reduce((s, c) => s + c[0], 0) / nearWhiteCorners.length;
+            const bgG = nearWhiteCorners.reduce((s, c) => s + c[1], 0) / nearWhiteCorners.length;
+            const bgB = nearWhiteCorners.reduce((s, c) => s + c[2], 0) / nearWhiteCorners.length;
+
+            let minX = cw, minY = ch, maxX = -1, maxY = -1;
+            for (let y = 0; y < ch; y++) {
+              for (let x = 0; x < cw; x++) {
+                const i = (y * cw + x) * 4;
+                const a = data[i + 3];
+                if (a < 25) continue;
+                const diff = Math.abs(data[i] - bgR) + Math.abs(data[i + 1] - bgG) + Math.abs(data[i + 2] - bgB);
+                if (diff > 28) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                }
+              }
+            }
+
+            if (maxX <= minX || maxY <= minY) return;
+
+            const rawWFrac = (maxX - minX + 1) / cw;
+            const rawHFrac = (maxY - minY + 1) / ch;
+
+            if (rawWFrac >= 0.84 && rawHFrac >= 0.84) return;
+            if (rawWFrac < 0.08 || rawHFrac < 0.08) return;
+
+            const padX = rawWFrac * 0.07;
+            const padY = rawHFrac * 0.07;
+            const x0 = Math.max(0, minX / cw - padX);
+            const x1 = Math.min(1, (maxX + 1) / cw + padX);
+            const y0 = Math.max(0, minY / ch - padY);
+            const y1 = Math.min(1, (maxY + 1) / ch + padY);
+
+            const wFrac = x1 - x0;
+            const hFrac = y1 - y0;
+            const cropAspect = (wFrac * natW) / (hFrac * natH);
+
+            const availW = Math.max(stageEl.clientWidth || 0, 280);
+            const maxH = cropAspect >= 1.8 ? 135 : 185;
+            const minH = 84;
+
+            let dispW = availW;
+            let dispH = dispW / cropAspect;
+            if (dispH > maxH) {
+              dispH = maxH;
+              dispW = dispH * cropAspect;
+            }
+            if (dispH < minH) {
+              dispH = minH;
+              dispW = Math.min(availW, dispH * cropAspect);
+            }
+
+            const fullW = dispW / wFrac;
+            const fullH = dispH / hFrac;
+
+            stageEl.style.width = `${Math.round(dispW)}px`;
+            stageEl.style.height = `${Math.round(dispH)}px`;
+
+            imgEl.style.position = "absolute";
+            imgEl.style.maxWidth = "none";
+            imgEl.style.maxHeight = "none";
+            imgEl.style.width = `${Math.round(fullW)}px`;
+            imgEl.style.height = `${Math.round(fullH)}px`;
+            imgEl.style.left = `${Math.round(-x0 * fullW)}px`;
+            imgEl.style.top = `${Math.round(-y0 * fullH)}px`;
+          } catch (_err) {}
+        };
+        probe.src = imgUrl;
+      }
+
+      const modalReturnFocus = new Map();
+
+      function showModalDialog(id, initialFocusSelector, returnFocusEl) {
+        const modal = document.getElementById(id);
+        if (!modal || !modal.classList.contains("hidden")) return;
+        const opener = returnFocusEl || document.activeElement;
+        const card = opener && opener.closest ? opener.closest("[data-model-id]") : null;
+        modalReturnFocus.set(id, {
+          element: opener,
+          modelId: card ? card.getAttribute("data-model-id") : ""
+        });
+        modal.classList.remove("hidden");
+        const target = (initialFocusSelector && modal.querySelector(initialFocusSelector)) || modal;
+        requestAnimationFrame(() => { if (target && typeof target.focus === "function") target.focus(); });
+      }
+
+      function closeModal(id, restoreFocus) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+        if (id === "detail-drawer-modal") {
+          state.activeDetailModelId = null;
+          renderAll();
+        }
+        if (restoreFocus === false) return;
+        const record = modalReturnFocus.get(id);
+        modalReturnFocus.delete(id);
+        let target = record && record.element;
+        if ((!target || !target.isConnected) && record && record.modelId) {
+          target = Array.from(document.querySelectorAll('[data-action="open-details"]'))
+            .find((button) => button.getAttribute("data-id") === record.modelId);
+        }
+        if (target && target.isConnected && typeof target.focus === "function") target.focus();
+      }
+
+      function populateFilters() {
+        const scoped = state.models.filter((m) => {
+          if (state.dealsOnly && (SearchEngine.isPartOrAccessory(m) || !m.offers.some((o) => o.hasDiscount && o.in_stock !== false))) return false;
+          if (state.category !== "ALL" && m.category !== state.category) return false;
+          if (state.category === "Terre" && state.terreSub !== "ALL" && SearchEngine.classifyTerreSub(m) !== state.terreSub) return false;
+          if (state.category === "Air" && state.airSub !== "ALL" && SearchEngine.classifyAirSub(m) !== state.airSub) return false;
+          return true;
+        });
+
+        const fillSelect = (id, label, values, currentVal) => {
+          const sel = document.getElementById(id);
+          if (!sel) return currentVal;
+          const uniq = Array.from(new Set(values.filter(Boolean))).sort((a, b) => a.localeCompare(b, "fr"));
+          sel.innerHTML = `<option value="ALL">${label}</option>` + uniq.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+          const next = uniq.includes(currentVal) ? currentVal : "ALL";
+          sel.value = next;
+          return next;
+        };
+
+        const uniqueStyles = Array.from(new Set(scoped.map((m) => m.style).filter(Boolean)));
+        state.style = fillSelect("filter-style", "Style : tous", uniqueStyles, state.style);
+        state.brand = fillSelect("filter-brand", "Marque : toutes", scoped.map((m) => m.brand), state.brand);
+        state.shop = fillSelect("filter-shop", "Toutes les boutiques", scoped.flatMap((m) => m.offers.map((o) => o.shop)), state.shop);
+        state.scale = fillSelect("filter-scale", "Toutes échelles", scoped.map((m) => m.scale), state.scale);
+
+        const isAir = state.category === "Air";
+        const isAll = state.category === "ALL";
+        const isDrone = state.categorySlug === "drone" || state.airSub === "drone";
+        const hasSingleOrNoStyle = uniqueStyles.length <= 1;
+        const toggle = (id, hide) => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", hide); };
+
+        toggle("wrap-filter-style", hasSingleOrNoStyle);
+        if (hasSingleOrNoStyle) {
+          state.style = "ALL";
+          const styleSel = document.getElementById("filter-style");
+          if (styleSel) styleSel.value = "ALL";
+        }
+
+        toggle("wrap-filter-speed", isAir);
+        toggle("wrap-filter-scale", isAir);
+
+        toggle("wrap-filter-fpv", !isDrone);
+        if (!isDrone) {
+          state.fpv = "ALL";
+          const fpvSel = document.getElementById("filter-fpv");
+          if (fpvSel) fpvSel.value = "ALL";
+        }
+
+        toggle("wrap-filter-autonomy", !isAir && !isAll);
+      }
+
+      function renderCompareBar() {
+        const bar = document.getElementById("compare-floating-bar");
+        const countEl = document.getElementById("compare-count");
+        const itemsEl = document.getElementById("compare-bar-items");
+        const clearBtn = document.getElementById("compare-bar-clear-btn");
+        if (!bar || !countEl || !itemsEl || !clearBtn) return;
+
+        const selected = state.compareIds.map((id) => state.models.find((m) => m.id === id)).filter(Boolean);
+
+        bar.classList.toggle("hidden", state.view !== "universe" && selected.length === 0);
+        countEl.textContent = String(selected.length);
+        countEl.classList.toggle("hidden", selected.length === 0);
+        clearBtn.classList.toggle("hidden", selected.length === 0);
+
+        if (selected.length === 0) {
+          itemsEl.innerHTML = `<span class="text-sm ed-dim pl-1">Sélectionnez jusqu'à 3 modèles</span>`;
+          return;
+        }
+        itemsEl.innerHTML = selected.map((m) => `
+          <div class="flex items-center gap-2 bg-[var(--bg-page)] border border-[var(--border)] rounded-full pl-3.5 pr-2.5 py-1 max-w-[185px]">
+            <span class="text-xs font-medium truncate">${escapeHtml(m.model)}</span>
+            <button type="button" data-compare-remove="${escapeHtml(m.id)}" class="text-xs ed-dim hover:text-[var(--text-primary)]">✕</button>
+          </div>
+        `).join("");
+      }
+
+      function openCompareModal() {
+        const body = document.getElementById("compare-modal-body");
+        if (!body) return;
+        const selected = state.compareIds.map((id) => state.models.find((m) => m.id === id)).filter(Boolean);
+        if (selected.length === 0) {
+          body.innerHTML = `<p class="text-sm ed-muted py-6 text-center">Cliquez sur « + Comparer » sur 2 ou 3 modèles pour les comparer côte à côte.</p>`;
+        } else {
+          const rows = [
+            ["Meilleur prix", (m) => `${formatPrice(m.offers[0].price_eur)} (${m.offers[0].shop})`],
+            ["Boutiques", (m) => String(m.offers.length)],
+            ["Marque", (m) => m.brand || "—"],
+            ["Style", (m) => m.style || "—"],
+            ["Échelle / Taille", (m) => m.scale || (m.size_mm ? `${m.size_mm} mm` : "—")],
+            ["Motorisation", (m) => m.motor || "—"],
+            ["Transmission", (m) => m.drive || "—"],
+            ["Vitesse", (m) => m.speed_claim_kmh ? `${m.speed_claim_kmh} km/h` : "—"],
+            ["Étanche", (m) => m.waterproof === true ? "Oui" : m.waterproof === false ? "Non" : "—"]
+          ];
+          body.innerHTML = `
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-[var(--border)]">
+                  <th class="py-2 pr-4 text-xs ed-dim w-40 align-bottom">Critère</th>
+                  ${selected.map((m) => {
+                    const title = getDisplayTitle(m);
+                    return `
+                      <th class="py-2.5 px-3 align-top min-w-[200px]">
+                        <div data-compare-img-stage data-img-src="${escapeHtml(m._primaryImg || "")}" class="relative w-full h-32 sm:h-36 bg-[#F4F7FB] border border-[var(--border)] rounded-[8px] flex items-center justify-center mb-2.5 overflow-hidden">
+                          ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply scale-[1.55] transition-transform duration-150", "text-[11px] font-normal ed-dim")}
+                        </div>
+                        <div class="font-display text-lg font-bold leading-snug">${escapeHtml(title)}</div>
+                        <button type="button" data-remove-compare="${escapeHtml(m.id)}" class="text-xs font-normal ed-dim underline mt-1">Retirer</button>
+                      </th>
+                    `;
+                  }).join("")}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                ${rows.map(([label, fn]) => `
+                  <tr>
+                    <td class="py-2.5 pr-4 text-xs ed-dim">${escapeHtml(label)}</td>
+                    ${selected.map((m) => `<td class="py-2.5 px-3 font-medium">${escapeHtml(fn(m))}</td>`).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `;
+        }
+        showModalDialog("compare-modal", "button");
+        if (selected.length > 0) {
+          requestAnimationFrame(() => fitAllCompareImages());
+        }
+      }
+
+      function fitAllCompareImages() {
+        document.querySelectorAll("[data-compare-img-stage]").forEach((stageEl) => {
+          const imgUrl = stageEl.getAttribute("data-img-src");
+          const imgEl = stageEl.querySelector("img");
+          if (!imgUrl || !imgEl) return;
+
+          const probe = new Image();
+          probe.referrerPolicy = "no-referrer";
+          probe.crossOrigin = "anonymous";
+          probe.onload = function () {
+            if (!document.body.contains(stageEl) || stageEl.getAttribute("data-img-src") !== imgUrl) return;
+            const natW = probe.naturalWidth;
+            const natH = probe.naturalHeight;
+            if (!natW || !natH) return;
+
+            try {
+              const maxDim = 160;
+              const scale = Math.min(1, maxDim / Math.max(natW, natH));
+              const cw = Math.max(1, Math.round(natW * scale));
+              const ch = Math.max(1, Math.round(natH * scale));
+              const canvas = document.createElement("canvas");
+              canvas.width = cw;
+              canvas.height = ch;
+              const ctx = canvas.getContext("2d", { willReadFrequently: true });
+              ctx.drawImage(probe, 0, 0, cw, ch);
+
+              const data = ctx.getImageData(0, 0, cw, ch).data;
+              const px = (x, y) => {
+                const i = (y * cw + x) * 4;
+                return [data[i], data[i + 1], data[i + 2], data[i + 3]];
+              };
+
+              const corners = [px(0, 0), px(cw - 1, 0), px(0, ch - 1), px(cw - 1, ch - 1)];
+              const nearWhiteCorners = corners.filter(([r, g, b, a]) => a < 20 || (r >= 238 && g >= 238 && b >= 238));
+              if (nearWhiteCorners.length < 3) {
+                imgEl.style.transform = "scale(1.05)";
+                return;
+              }
+
+              const bgR = nearWhiteCorners.reduce((s, c) => s + c[0], 0) / nearWhiteCorners.length;
+              const bgG = nearWhiteCorners.reduce((s, c) => s + c[1], 0) / nearWhiteCorners.length;
+              const bgB = nearWhiteCorners.reduce((s, c) => s + c[2], 0) / nearWhiteCorners.length;
+
+              let minX = cw, minY = ch, maxX = -1, maxY = -1;
+              for (let y = 0; y < ch; y++) {
+                for (let x = 0; x < cw; x++) {
+                  const i = (y * cw + x) * 4;
+                  if (data[i + 3] < 25) continue;
+                  const diff = Math.abs(data[i] - bgR) + Math.abs(data[i + 1] - bgG) + Math.abs(data[i + 2] - bgB);
+                  if (diff > 28) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                  }
+                }
+              }
+
+              if (maxX <= minX || maxY <= minY) return;
+
+              const rawWFrac = (maxX - minX + 1) / cw;
+              const rawHFrac = (maxY - minY + 1) / ch;
+
+              if (rawWFrac >= 0.84 && rawHFrac >= 0.84) {
+                imgEl.style.transform = "scale(1)";
+                return;
+              }
+              if (rawWFrac < 0.08 || rawHFrac < 0.08) return;
+
+              const padX = rawWFrac * 0.06;
+              const padY = rawHFrac * 0.06;
+              const x0 = Math.max(0, minX / cw - padX);
+              const x1 = Math.min(1, (maxX + 1) / cw + padX);
+              const y0 = Math.max(0, minY / ch - padY);
+              const y1 = Math.min(1, (maxY + 1) / ch + padY);
+
+              const wFrac = x1 - x0;
+              const hFrac = y1 - y0;
+              const cropAspect = (wFrac * natW) / (hFrac * natH);
+
+              const availW = stageEl.clientWidth || 220;
+              const availH = stageEl.clientHeight || 136;
+              const targetW = Math.max(availW - 10, 160);
+              const targetH = Math.max(availH - 10, 110);
+
+              let dispW = targetW;
+              let dispH = dispW / cropAspect;
+              if (dispH > targetH) {
+                dispH = targetH;
+                dispW = dispH * cropAspect;
+              }
+
+              const fullW = dispW / wFrac;
+              const fullH = dispH / hFrac;
+              const offsetX = (availW - dispW) / 2 - x0 * fullW;
+              const offsetY = (availH - dispH) / 2 - y0 * fullH;
+
+              imgEl.style.position = "absolute";
+              imgEl.style.maxWidth = "none";
+              imgEl.style.maxHeight = "none";
+              imgEl.style.width = `${Math.round(fullW)}px`;
+              imgEl.style.height = `${Math.round(fullH)}px`;
+              imgEl.style.left = `${Math.round(offsetX)}px`;
+              imgEl.style.top = `${Math.round(offsetY)}px`;
+              imgEl.style.transform = "none";
+            } catch (_err) {}
+          };
+          probe.src = imgUrl;
+        });
+      }
+
+      function openShopsModal() {
+        const listEl = document.getElementById("shops-modal-list");
+        if (!listEl) return;
+        const activeShops = getCatalogShopNames();
+        const shopsToShow = activeShops.size > 0
+          ? ConfigStore.FRENCH_SHOPS.filter((s) => activeShops.has(s.name))
+          : ConfigStore.FRENCH_SHOPS;
+        refreshShopCountLabels();
+        listEl.innerHTML = shopsToShow.map((s) => `
+          <div class="py-3 flex items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold text-sm">${escapeHtml(s.name)}</div>
+              <div class="text-xs ed-dim">${escapeHtml(s.specialty)}</div>
+            </div>
+            <a
+              href="${escapeHtml(buildOutboundLink({ shop: s.name, url: s.url }, { modelId: null, category: null, price: null, source: "boutiques" }))}"
+              target="_blank"
+              rel="sponsored nofollow noopener noreferrer"
+              data-outbound-link="true"
+              data-outbound-shop="${escapeHtml(s.name)}"
+              data-outbound-model-id=""
+              data-outbound-category=""
+              data-outbound-price=""
+              data-outbound-source="boutiques"
+              class="ed-btn-offer w-auto px-4 text-sm shrink-0"
+            >
+              <span>Visiter</span>
+              <span class="shrink-0" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        `).join("");
+        showModalDialog("shops-modal", "button");
+      }
+
+      function openInfoModal(type) {
+        const titleEl = document.getElementById("info-modal-title");
+        const bodyEl = document.getElementById("info-modal-body");
+        if (!titleEl || !bodyEl) return;
+
+        const activeTab = type === "privacy" || type === "transparency" ? type : "mentions";
+
+        document.querySelectorAll("[data-info-tab]").forEach((btn) => {
+          const isCurrent = btn.getAttribute("data-info-tab") === activeTab;
+          btn.classList.toggle("ed-btn-active", isCurrent);
+          btn.setAttribute("aria-selected", String(isCurrent));
+        });
+
+        if (activeTab === "mentions") {
+          titleEl.textContent = "Mentions légales";
+          bodyEl.innerHTML = `
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Éditeur du site</h3>
+              <p>RC Radar est édité à titre non professionnel, sans activité commerciale, par une personne physique qui a choisi de ne pas rendre publique son identité.</p>
+              <p>
+                Contact : <a href="mailto:rcradar.pro@gmail.com" class="text-[#0047AB] underline underline-offset-2">rcradar.pro@gmail.com</a>
+              </p>
+            </section>
+
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Hébergement</h3>
+              <p>Le site est hébergé par Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis (<a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer" class="text-[#0047AB] underline underline-offset-2">www.cloudflare.com</a>).</p>
+              <p>Les données de catalogue sont servies via Google Apps Script, service de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande.</p>
+            </section>
+
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Nature du service</h3>
+              <p>RC Radar est un comparateur d'offres de modélisme radiocommandé (voitures, avions, hélicoptères, drones, bateaux) proposées par des boutiques françaises indépendantes. RC Radar ne vend aucun produit. La vente, le paiement, la livraison et le service après-vente relèvent uniquement de la boutique choisie.</p>
+            </section>
+
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Responsabilité</h3>
+              <p>Les prix, disponibilités et caractéristiques sont relevés automatiquement sur les sites marchands et peuvent avoir changé depuis. Seuls les prix et conditions affichés sur le site du marchand au moment de la commande font foi.</p>
+            </section>
+          `;
+        } else if (activeTab === "privacy") {
+          titleEl.textContent = "Politique de confidentialité";
+          bodyEl.innerHTML = `
+            <section class="space-y-1">
+              <p><strong class="text-[var(--text-primary)]">Responsable de traitement :</strong> l'éditeur du site (voir « Mentions légales »), contact : <a href="mailto:rcradar.pro@gmail.com" class="text-[#0047AB] underline underline-offset-2">rcradar.pro@gmail.com</a></p>
+            </section>
+
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Données que nous ne collectons pas</h3>
+              <p>RC Radar n'exige ni compte ni formulaire. Nous ne vous demandons pas de données personnelles pour utiliser le comparateur.</p>
+            </section>
+
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Stockage local sur votre appareil</h3>
+              <p>Vos favoris, votre liste de comparaison et une copie du catalogue sont enregistrés dans votre navigateur (<code>localStorage</code>, <code>IndexedDB</code>) pour faire fonctionner le service. Ces données restent sur votre appareil et ne nous sont pas transmises.</p>
+            </section>
+
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Vos droits</h3>
+              <p>Vous disposez des droits d'accès, de rectification, d'effacement, d'opposition et de limitation (RGPD). Écrivez à <a href="mailto:rcradar.pro@gmail.com" class="text-[#0047AB] underline underline-offset-2">rcradar.pro@gmail.com</a>.</p>
+            </section>
+          `;
+        } else {
+          titleEl.textContent = "Transparence et méthodologie";
+          bodyEl.innerHTML = `
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Ce que couvre RC Radar</h3>
+              <p>RC Radar compare les offres de <button type="button" data-open-shops-from-info="true" class="font-semibold text-[#0047AB] underline underline-offset-2">${shopCountPhrase()} sélectionnées</button>. Il ne couvre pas l'ensemble du marché français.</p>
+            </section>
+
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Origine et fréquence des données</h3>
+              <p>Les offres sont relevées automatiquement sur les sites marchands, une fois par nuit vers 3 h. La date du dernier relevé est affichée en pied de page.</p>
+            </section>
+
+            <section class="space-y-1">
+              <h3 class="font-semibold text-[var(--text-primary)]">Classement des offres</h3>
+              <p>Pour chaque modèle, les offres sont classées par disponibilité en stock puis par prix livré croissant. Par défaut, les produits prêts à l'emploi (RTR/RTF) sont présentés en priorité.</p>
+            </section>
+          `;
+        }
+        showModalDialog("info-modal", "button");
+      }
+
+      function getActiveFilterChips() {
+        const chips = [];
+        if (state.favoritesOnly) chips.push({ key: "favoritesOnly", label: "Favoris uniquement" });
+        if (state.search.trim()) chips.push({ key: "search", label: `Recherche : "${state.search.trim()}"` });
+        if (state.style !== "ALL") chips.push({ key: "style", label: `Style : ${state.style}` });
+        if (state.brand !== "ALL") chips.push({ key: "brand", label: `Marque : ${state.brand}` });
+        if (state.budget !== "ALL") {
+          const sel = document.getElementById("filter-budget");
+          const txt = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : state.budget;
+          chips.push({ key: "budget", label: `Budget : ${txt}` });
+        }
+        if (state.scale !== "ALL") chips.push({ key: "scale", label: `Échelle : ${state.scale}` });
+        if (state.shop !== "ALL") chips.push({ key: "shop", label: `Boutique : ${state.shop}` });
+        if (state.inStockOnly) chips.push({ key: "inStockOnly", label: "En stock uniquement" });
+        if (state.batteryIncluded) chips.push({ key: "batteryIncluded", label: "Batterie incluse" });
+        if (state.chargerIncluded) chips.push({ key: "chargerIncluded", label: "Chargeur inclus" });
+        if (state.motor !== "ALL") chips.push({ key: "motor", label: `Motorisation : ${state.motor}` });
+        if (state.speedMin > 0) chips.push({ key: "speedMin", label: `Vitesse ≥ ${state.speedMin} km/h` });
+        if (state.fpv === "YES") chips.push({ key: "fpv", label: "FPV uniquement" });
+        if (state.fpv === "NO") chips.push({ key: "fpv", label: "Sans FPV" });
+        if (state.autonomyMin > 0) chips.push({ key: "autonomyMin", label: `Autonomie ≥ ${state.autonomyMin} min` });
+        return chips;
+      }
+
+      function clearSingleFilter(key) {
+        if (key === "favoritesOnly") state.favoritesOnly = false;
+        else if (key === "search") state.search = "";
+        else if (key === "style") state.style = "ALL";
+        else if (key === "brand") state.brand = "ALL";
+        else if (key === "budget") state.budget = "ALL";
+        else if (key === "scale") state.scale = "ALL";
+        else if (key === "shop") state.shop = "ALL";
+        else if (key === "inStockOnly") state.inStockOnly = false;
+        else if (key === "batteryIncluded") state.batteryIncluded = false;
+        else if (key === "chargerIncluded") state.chargerIncluded = false;
+        else if (key === "motor") state.motor = "ALL";
+        else if (key === "speedMin") state.speedMin = 0;
+        else if (key === "fpv") state.fpv = "ALL";
+        else if (key === "autonomyMin") state.autonomyMin = 0;
+
+        syncFilterControlsFromState();
+        state.currentPage = 1;
+        renderAll();
+      }
+
+      function renderActiveFilterChips() {
+        const bar = document.getElementById("active-filters-bar");
+        const quickResetBtn = document.getElementById("quick-reset-btn");
+        const mobileCountEl = document.getElementById("mobile-filters-count");
+        const chips = getActiveFilterChips();
+
+        if (quickResetBtn) quickResetBtn.classList.toggle("hidden", chips.length === 0);
+        if (mobileCountEl) {
+          mobileCountEl.textContent = String(chips.length);
+          mobileCountEl.classList.toggle("hidden", chips.length === 0);
+        }
+        if (!bar) return;
+
+        bar.innerHTML = chips.map((c) => `
+          <button type="button" data-clear-filter="${escapeHtml(c.key)}" class="ed-filter-chip">
+            <span>${escapeHtml(c.label)}</span>
+            <span aria-hidden="true" class="font-bold">✕</span>
+          </button>
+        `).join("");
+      }
+
+      function renderPagination(totalItems) {
+        const wrap = document.getElementById("pagination-wrap");
+        if (!wrap) return;
+        const totalPages = Math.ceil(totalItems / state.pageSize);
+        if (totalPages <= 1) {
+          wrap.classList.add("hidden");
+          wrap.innerHTML = "";
+          return;
+        }
+        wrap.classList.remove("hidden");
+
+        const pages = [];
+        for (let p = 1; p <= totalPages; p++) {
+          if (p === 1 || p === totalPages || Math.abs(p - state.currentPage) <= 1) {
+            pages.push(p);
+          } else if (pages[pages.length - 1] !== "...") {
+            pages.push("...");
+          }
+        }
+
+        wrap.innerHTML = `
+          <button type="button" data-page="${state.currentPage - 1}" ${state.currentPage <= 1 ? "disabled" : ""} class="ed-page-btn disabled:opacity-40">Précédent</button>
+          ${pages.map((p) => p === "..."
+            ? `<span class="px-2 text-xs ed-dim">…</span>`
+            : `<button type="button" data-page="${p}" class="ed-page-btn ${p === state.currentPage ? "ed-page-btn-active" : ""}">${p}</button>`
+          ).join("")}
+          <button type="button" data-page="${state.currentPage + 1}" ${state.currentPage >= totalPages ? "disabled" : ""} class="ed-page-btn disabled:opacity-40">Suivant</button>
+        `;
+      }
+
+      function updateFloatingBackHomeButton() {
+        const btn = document.getElementById("floating-back-home-btn");
+        if (!btn) return;
+        const shouldShow = state.view === "universe" && window.scrollY > 140;
+        btn.classList.toggle("hidden", !shouldShow);
+      }
+
+      function syncFilterControlsFromState() {
+        const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = String(val); };
+        const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = Boolean(val); };
+
+        setVal("search-input", state.search);
+        const clearSearchBtn = document.getElementById("clear-search-btn");
+        if (clearSearchBtn) {
+          clearSearchBtn.classList.toggle("hidden", !state.search.trim());
+          clearSearchBtn.classList.toggle("flex", Boolean(state.search.trim()));
+        }
+
+        setVal("filter-style", state.style);
+        setVal("filter-brand", state.brand);
+        setVal("filter-budget", state.budget);
+        setVal("filter-scale", state.scale);
+        setVal("filter-shop", state.shop);
+        setVal("filter-motor", state.motor);
+        setVal("filter-speed", state.speedMin);
+        setVal("filter-fpv", state.fpv);
+        setVal("filter-autonomy", state.autonomyMin);
+        setVal("sort-select", state.sort);
+
+        setChk("filter-stock", state.inStockOnly);
+        setChk("filter-battery", state.batteryIncluded);
+        setChk("filter-charger", state.chargerIncluded);
+      }
+
+      function renderHome() {
+        const catSlugs = ["voiture", "moto", "camion", "avion", "bateau", "drone", "helicoptere", "chantier"];
+        for (const slug of catSlugs) {
+          const el = document.getElementById(`home-count-${slug}`);
+          if (!el) continue;
+          if (state.isLoading) {
+            el.textContent = state.loadingStatusText || "Chargement...";
+            continue;
+          }
+          const meta = CATEGORY_META[slug];
+          const count = state.models.filter((m) => {
+            if (meta.category !== "ALL" && m.category !== meta.category) return false;
+            if (meta.category === "Terre" && meta.terreSub !== "ALL" && SearchEngine.classifyTerreSub(m) !== meta.terreSub) return false;
+            if (meta.category === "Air" && meta.airSub !== "ALL" && SearchEngine.classifyAirSub(m) !== meta.airSub) return false;
+            return true;
+          }).length;
+          el.textContent = `${count} modèle${count > 1 ? "s" : ""}`;
+        }
+
+        const homeClearBtn = document.getElementById("home-clear-search-btn");
+        if (homeClearBtn) {
+          const hasQuery = Boolean(state.homeSearch.trim());
+          homeClearBtn.classList.toggle("hidden", !hasQuery);
+          homeClearBtn.classList.toggle("flex", hasQuery);
+        }
+
+        const resultsSection = document.getElementById("home-search-results-section");
+        const categoriesGrid = document.getElementById("home-categories-grid");
+        const dealsSection = document.getElementById("home-daily-deals-section");
+
+        if (state.homeSearch.trim()) {
+          if (resultsSection) resultsSection.classList.remove("hidden");
+          if (categoriesGrid) categoriesGrid.classList.add("hidden");
+          if (dealsSection) dealsSection.classList.add("hidden");
+
+          const matches = SearchEngine.filterAndSort(state.models, {
+            category: "ALL",
+            terreSub: "ALL",
+            airSub: "ALL",
+            dealsOnly: false,
+            favoritesOnly: false,
+            favorites: [],
+            search: state.homeSearch,
+            style: "ALL",
+            brand: "ALL",
+            budget: "ALL",
+            shop: "ALL",
+            motor: "ALL",
+            speedMin: 0,
+            drive: "ALL",
+            scale: "ALL",
+            fpv: "ALL",
+            autonomyMin: 0,
+            inStockOnly: false,
+            batteryIncluded: false,
+            chargerIncluded: false,
+            waterproofOnly: false,
+            sort: "relevance"
+          });
+
+          const countEl = document.getElementById("home-search-results-count");
+          const gridEl = document.getElementById("home-search-results-grid");
+          const emptyEl = document.getElementById("home-search-empty");
+          if (countEl) countEl.textContent = `${matches.length} modèle${matches.length > 1 ? "s" : ""}`;
+
+          if (matches.length === 0) {
+            if (gridEl) gridEl.innerHTML = "";
+            if (emptyEl) emptyEl.classList.remove("hidden");
+          } else {
+            if (emptyEl) emptyEl.classList.add("hidden");
+            if (gridEl) gridEl.innerHTML = matches.slice(0, 24).map(renderModelCard).join("");
+          }
+        } else {
+          if (resultsSection) resultsSection.classList.add("hidden");
+          if (categoriesGrid) categoriesGrid.classList.remove("hidden");
+          if (dealsSection) dealsSection.classList.remove("hidden");
+        }
+
+        const dealsGrid = document.getElementById("home-daily-deals-grid");
+        const dealsEmpty = document.getElementById("home-daily-deals-empty");
+        if (dealsGrid && dealsEmpty) {
+          if (state.isLoading) {
+            dealsGrid.innerHTML = Array.from({ length: 4 }).map(() => `
+              <div class="ed-surface h-80 p-4 animate-pulse space-y-3">
+                <div class="w-full h-40 bg-[var(--bg-subtle)] rounded"></div>
+                <div class="h-5 bg-[var(--bg-subtle)] rounded w-3/4"></div>
+                <div class="h-6 bg-[var(--bg-subtle)] rounded w-1/3"></div>
+              </div>
+            `).join("");
+            dealsEmpty.classList.add("hidden");
+          } else {
+            const topDeals = SearchEngine.getTopDailyDeals(state.models, 8);
+            if (topDeals.length === 0) {
+              dealsGrid.innerHTML = "";
+              dealsEmpty.classList.remove("hidden");
+            } else {
+              dealsEmpty.classList.add("hidden");
+              dealsGrid.innerHTML = topDeals.map(renderDealCard).join("");
+            }
+          }
+        }
+      }
+
+      function renderUniverse() {
+        const favBtn = document.getElementById("favorites-toggle-btn");
+        const favCountEl = document.getElementById("favorites-count");
+        if (favBtn) {
+          favBtn.classList.toggle("ed-btn-active", state.favoritesOnly);
+          favBtn.setAttribute("aria-pressed", String(state.favoritesOnly));
+        }
+        if (favCountEl) {
+          favCountEl.textContent = String(state.favorites.length);
+          favCountEl.classList.toggle("hidden", state.favorites.length === 0);
+        }
+
+        const loadingEl = document.getElementById("loading-state");
+        const gridEl = document.getElementById("models-grid");
+        const emptyEl = document.getElementById("empty-state");
+        const countEl = document.getElementById("results-count");
+
+        if (state.isLoading) {
+          if (countEl) countEl.textContent = state.loadingStatusText || "Chargement...";
+          if (loadingEl) {
+            loadingEl.classList.remove("hidden");
+            loadingEl.innerHTML = Array.from({ length: 6 }).map(() => `
+              <div class="ed-surface h-80 p-4 animate-pulse space-y-3">
+                <div class="w-full h-40 bg-[var(--bg-subtle)] rounded"></div>
+                <div class="h-5 bg-[var(--bg-subtle)] rounded w-3/4"></div>
+                <div class="h-6 bg-[var(--bg-subtle)] rounded w-1/3"></div>
+              </div>
+            `).join("");
+          }
+          if (gridEl) gridEl.innerHTML = "";
+          if (emptyEl) emptyEl.classList.add("hidden");
+          renderPagination(0);
+          return;
+        }
+
+        if (loadingEl) {
+          loadingEl.classList.add("hidden");
+          loadingEl.innerHTML = "";
+        }
+
+        const entries = SearchEngine.filterAndSort(state.models, state);
+        if (countEl) countEl.textContent = `${entries.length} modèle${entries.length > 1 ? "s" : ""}`;
+
+        renderActiveFilterChips();
+
+        if (entries.length === 0) {
+          if (gridEl) gridEl.innerHTML = "";
+          if (emptyEl) emptyEl.classList.remove("hidden");
+          renderPagination(0);
+          return;
+        }
+
+        if (emptyEl) emptyEl.classList.add("hidden");
+        const totalPages = Math.max(1, Math.ceil(entries.length / state.pageSize));
+        if (state.currentPage > totalPages) state.currentPage = totalPages;
+        if (state.currentPage < 1) state.currentPage = 1;
+
+        const start = (state.currentPage - 1) * state.pageSize;
+        const pageEntries = entries.slice(start, start + state.pageSize);
+        if (gridEl) gridEl.innerHTML = pageEntries.map(renderModelCard).join("");
+        renderPagination(entries.length);
+      }
+
+      function renderAll() {
+        const demoFixedBanner = document.getElementById("demo-fixed-banner");
+        const showDemoBanner = state.isPreviewDemo && !state.isLoading;
+        if (demoFixedBanner) {
+          demoFixedBanner.classList.toggle("hidden", !showDemoBanner);
+          document.body.classList.toggle("ed-has-demo-banner", showDemoBanner);
+          document.body.style.paddingTop = showDemoBanner ? `${demoFixedBanner.offsetHeight}px` : "";
+        }
+
+        const staleBanner = document.getElementById("stale-cache-banner");
+        const staleText = document.getElementById("stale-cache-banner-text");
+        const staleRetryBtn = document.getElementById("stale-cache-retry-btn");
+        const showStaleBanner = !state.isPreviewDemo && state.isStaleCache && !state.isUnavailable && state.models.length > 0;
+        if (staleBanner) {
+          staleBanner.classList.toggle("hidden", !showStaleBanner);
+          if (showStaleBanner && staleText) {
+            const formattedDate = formatDateTimeFr(state.cacheDate || state.catalogUpdatedAt);
+            staleText.textContent = `Données du ${formattedDate}. Connexion au serveur impossible, les prix ont peut-être changé.`;
+          }
+          if (staleRetryBtn) {
+            staleRetryBtn.disabled = state.isRetrying;
+            staleRetryBtn.textContent = state.isRetrying ? "Nouvelle tentative..." : "Réessayer";
+          }
+        }
+
+        const unavailableScreen = document.getElementById("catalog-unavailable-screen");
+        const unavailableRetryBtn = document.getElementById("unavailable-retry-btn");
+        const showUnavailable = !state.isLoading && state.isUnavailable;
+        if (unavailableScreen) {
+          unavailableScreen.classList.toggle("hidden", !showUnavailable);
+        }
+        if (unavailableRetryBtn) {
+          unavailableRetryBtn.disabled = state.isRetrying;
+          unavailableRetryBtn.textContent = state.isRetrying ? "Nouvelle tentative..." : "Réessayer";
+        }
+
+        refreshShopCountLabels();
+        const footerDateEl = document.getElementById("footer-catalog-date");
+        if (footerDateEl) {
+          const showFooterDate = Boolean(state.catalogUpdatedAt) && !showUnavailable && !state.isLoading;
+          footerDateEl.classList.toggle("hidden", !showFooterDate);
+          if (showFooterDate) {
+            footerDateEl.textContent = `Dernière mise à jour des prix : ${formatDateTimeFr(state.catalogUpdatedAt)}`;
+          }
+        }
+
+        const homeView = document.getElementById("view-home");
+        const universeView = document.getElementById("view-universe");
+        if (homeView) homeView.classList.toggle("hidden", showUnavailable || state.view !== "home");
+        if (universeView) universeView.classList.toggle("hidden", showUnavailable || state.view !== "universe");
+
+        if (showUnavailable) {
+          const compareBar = document.getElementById("compare-floating-bar");
+          const floatingBackBtn = document.getElementById("floating-back-home-btn");
+          if (compareBar) compareBar.classList.add("hidden");
+          if (floatingBackBtn) floatingBackBtn.classList.add("hidden");
+          return;
+        }
+
+        if (state.view === "home") {
+          renderHome();
+        } else {
+          renderUniverse();
+        }
+
+        renderCompareBar();
+        updateFloatingBackHomeButton();
+      }
+
+      function resetFilters(silent = false) {
+        state.search = "";
+        state.style = "ALL";
+        state.brand = "ALL";
+        state.budget = "ALL";
+        state.shop = "ALL";
+        state.motor = "ALL";
+        state.speedMin = 0;
+        state.drive = "ALL";
+        state.scale = "ALL";
+        state.fpv = "ALL";
+        state.autonomyMin = 0;
+        state.inStockOnly = false;
+        state.batteryIncluded = false;
+        state.chargerIncluded = false;
+        state.waterproofOnly = false;
+        state.favoritesOnly = false;
+        state.sort = "relevance";
+        state.currentPage = 1;
+
+        syncFilterControlsFromState();
+        if (!silent) renderAll();
+      }
+
+      function navigateToCategory(slug) {
+        const meta = CATEGORY_META[slug] || CATEGORY_META.all;
+        state.view = "universe";
+        state.categorySlug = meta.slug;
+        state.category = meta.category;
+        state.terreSub = meta.terreSub;
+        state.airSub = meta.airSub;
+        state.dealsOnly = meta.dealsOnly;
+
+        const titleEl = document.getElementById("results-title");
+        if (titleEl) titleEl.textContent = meta.title;
+
+        resetFilters(true);
+        populateFilters();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function navigateHome() {
+        state.view = "home";
+        state.favoritesOnly = false;
+        const sidebar = document.getElementById("filters-sidebar");
+        const mobBtn = document.getElementById("mobile-filters-toggle-btn");
+        if (sidebar) sidebar.classList.add("hidden");
+        if (mobBtn) mobBtn.setAttribute("aria-expanded", "false");
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function toggleFavorite(modelId) {
+        const idx = state.favorites.indexOf(modelId);
+        if (idx >= 0) {
+          state.favorites.splice(idx, 1);
+          showToast("Retiré des favoris");
+        } else {
+          state.favorites.push(modelId);
+          showToast("Ajouté aux favoris");
+        }
+        ConfigStore.saveJson(ConfigStore.KEYS.FAVORITES, state.favorites);
+        renderAll();
+      }
+
+      function toggleCompare(modelId) {
+        const idx = state.compareIds.indexOf(modelId);
+        if (idx >= 0) {
+          state.compareIds.splice(idx, 1);
+        } else {
+          if (state.compareIds.length >= 3) {
+            showToast("Maximum 3 modèles en comparaison");
+            return;
+          }
+          state.compareIds.push(modelId);
+        }
+        ConfigStore.saveJson(ConfigStore.KEYS.COMPARE, state.compareIds);
+        renderAll();
+      }
+
+      function loadLiveCatalog(options) {
+        if (state.isRetrying) return;
+        const background = Boolean(options && options.background);
+
+        state.isRetrying = true;
+        state.lastFetchError = null;
+        if (!background) {
+          state.isLoading = true;
+          state.isUnavailable = false;
+          state.loadingStatusText = "Chargement...";
+        }
+        renderAll();
+
+        CatalogService.fetchLiveOrFallback(
+          (res) => {
+            state.isRetrying = false;
+            state.isLoading = false;
+            state.loadingStatusText = "Chargement...";
+
+            if (!res.failed && Array.isArray(res.models) && res.models.length > 0) {
+              state.models = res.models;
+              state.isPreviewDemo = false;
+              state.isStaleCache = false;
+              state.isUnavailable = false;
+              state.hasCache = true;
+              state.cacheDate = res.updatedAt || new Date().toISOString();
+              state.catalogUpdatedAt = res.updatedAt || state.cacheDate;
+              state.lastFetchError = null;
+              populateFilters();
+              renderAll();
+              return;
+            }
+
+            if (res.isPreviewDemo && Array.isArray(res.models)) {
+              state.models = res.models;
+              state.isPreviewDemo = true;
+              state.isStaleCache = false;
+              state.isUnavailable = false;
+              state.catalogUpdatedAt = res.updatedAt || new Date().toISOString();
+              state.lastFetchError = res.errorReason || "Serveur injoignable";
+              populateFilters();
+              renderAll();
+              return;
+            }
+
+            state.isPreviewDemo = false;
+            state.lastFetchError = res.errorReason || "Serveur injoignable";
+            if (state.hasCache && state.models.length > 0) {
+              state.isStaleCache = true;
+              state.isUnavailable = false;
+            } else {
+              state.models = [];
+              state.isStaleCache = false;
+              state.isUnavailable = true;
+              state.catalogUpdatedAt = null;
+            }
+            renderAll();
+          },
+          (progress) => {
+            if (!progress || background) return;
+            if (progress.attempt > 1 || progress.phase === "retrying") {
+              const nextAttempt = Math.min(progress.attempt + (progress.phase === "retrying" ? 1 : 0), progress.maxAttempts);
+              state.loadingStatusText = `Tentative ${nextAttempt}/${progress.maxAttempts}...`;
+              renderAll();
+            }
+          }
+        );
+      }
+
+      function bindEvents() {
+        const staleRetryBtn = document.getElementById("stale-cache-retry-btn");
+        if (staleRetryBtn) {
+          staleRetryBtn.addEventListener("click", () => {
+            loadLiveCatalog({ background: state.hasCache && state.models.length > 0 });
+          });
+        }
+        const unavailableRetryBtn = document.getElementById("unavailable-retry-btn");
+        if (unavailableRetryBtn) {
+          unavailableRetryBtn.addEventListener("click", () => {
+            loadLiveCatalog({ background: false });
+          });
+        }
+
+        const homeSearchForm = document.getElementById("home-search-form");
+        const homeSearchInput = document.getElementById("home-search-input");
+        const homeClearBtn = document.getElementById("home-clear-search-btn");
+        const homeResultsResetBtn = document.getElementById("home-results-reset-btn");
+        const homeEmptyResetBtn = document.getElementById("home-empty-reset-btn");
+
+        const clearHomeSearch = () => {
+          state.homeSearch = "";
+          if (homeSearchInput) homeSearchInput.value = "";
+          renderAll();
+        };
+
+        if (homeSearchForm) {
+          homeSearchForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            state.homeSearch = homeSearchInput ? homeSearchInput.value : "";
+            renderAll();
+          });
+        }
+        if (homeSearchInput) {
+          homeSearchInput.addEventListener("input", () => {
+            state.homeSearch = homeSearchInput.value;
+            renderAll();
+          });
+        }
+        if (homeClearBtn) homeClearBtn.addEventListener("click", clearHomeSearch);
+        if (homeResultsResetBtn) homeResultsResetBtn.addEventListener("click", clearHomeSearch);
+        if (homeEmptyResetBtn) homeEmptyResetBtn.addEventListener("click", clearHomeSearch);
+
+        const browseAllBtn = document.getElementById("home-browse-all-btn");
+        if (browseAllBtn) browseAllBtn.addEventListener("click", () => navigateToCategory("all"));
+
+        const allDealsBtn = document.getElementById("home-all-deals-btn");
+        if (allDealsBtn) allDealsBtn.addEventListener("click", () => navigateToCategory("deals"));
+
+        document.querySelectorAll("[data-open-category]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const slug = btn.getAttribute("data-open-category");
+            if (slug) navigateToCategory(slug);
+          });
+        });
+
+        const backHomeBtn = document.getElementById("back-home-btn");
+        const floatingBackHomeBtn = document.getElementById("floating-back-home-btn");
+        if (backHomeBtn) backHomeBtn.addEventListener("click", navigateHome);
+        if (floatingBackHomeBtn) floatingBackHomeBtn.addEventListener("click", navigateHome);
+        window.addEventListener("scroll", updateFloatingBackHomeButton, { passive: true });
+
+        const mobileFiltersBtn = document.getElementById("mobile-filters-toggle-btn");
+        const filtersSidebar = document.getElementById("filters-sidebar");
+        if (mobileFiltersBtn && filtersSidebar) {
+          mobileFiltersBtn.addEventListener("click", () => {
+            const isHidden = filtersSidebar.classList.toggle("hidden");
+            mobileFiltersBtn.setAttribute("aria-expanded", String(!isHidden));
+          });
+        }
+
+        const favToggleBtn = document.getElementById("favorites-toggle-btn");
+        if (favToggleBtn) {
+          favToggleBtn.addEventListener("click", () => {
+            state.favoritesOnly = !state.favoritesOnly;
+            state.currentPage = 1;
+            renderAll();
+          });
+        }
+
+        const quickResetBtn = document.getElementById("quick-reset-btn");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+        const emptyResetBtn = document.getElementById("empty-reset-btn");
+        if (quickResetBtn) quickResetBtn.addEventListener("click", () => resetFilters(false));
+        if (resetFiltersBtn) resetFiltersBtn.addEventListener("click", () => resetFilters(false));
+        if (emptyResetBtn) emptyResetBtn.addEventListener("click", () => resetFilters(false));
+
+        const searchInput = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("clear-search-btn");
+        if (searchInput) {
+          searchInput.addEventListener("input", () => {
+            state.search = searchInput.value;
+            state.currentPage = 1;
+            syncFilterControlsFromState();
+            renderAll();
+          });
+        }
+        if (clearSearchBtn) {
+          clearSearchBtn.addEventListener("click", () => {
+            state.search = "";
+            state.currentPage = 1;
+            syncFilterControlsFromState();
+            renderAll();
+          });
+        }
+
+        const bindSelect = (id, key, isNumeric = false) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("change", () => {
+            state[key] = isNumeric ? Number(el.value) || 0 : el.value;
+            state.currentPage = 1;
+            renderAll();
+          });
+        };
+        const bindCheckbox = (id, key) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("change", () => {
+            state[key] = el.checked;
+            state.currentPage = 1;
+            renderAll();
+          });
+        };
+
+        bindSelect("filter-style", "style");
+        bindSelect("filter-brand", "brand");
+        bindSelect("filter-budget", "budget");
+        bindSelect("filter-scale", "scale");
+        bindSelect("filter-shop", "shop");
+        bindSelect("filter-motor", "motor");
+        bindSelect("filter-speed", "speedMin", true);
+        bindSelect("filter-fpv", "fpv");
+        bindSelect("filter-autonomy", "autonomyMin", true);
+        bindSelect("sort-select", "sort");
+
+        bindCheckbox("filter-stock", "inStockOnly");
+        bindCheckbox("filter-battery", "batteryIncluded");
+        bindCheckbox("filter-charger", "chargerIncluded");
+
+        document.addEventListener("click", (e) => {
+          if (e.target.closest("[data-demo-disabled]")) {
+            e.preventDefault();
+            e.stopPropagation();
+            showToast("Mode aperçu : redirection boutique désactivée");
+            return;
+          }
+
+          const outboundLink = e.target.closest("a[data-outbound-link]");
+          if (outboundLink) {
+            const rawPrice = outboundLink.getAttribute("data-outbound-price");
+            const parsedPrice = rawPrice !== null && rawPrice !== "" && Number.isFinite(Number(rawPrice))
+              ? Number(rawPrice)
+              : null;
+            trackOutboundClick({
+              shop: outboundLink.getAttribute("data-outbound-shop") || "",
+              modelId: outboundLink.getAttribute("data-outbound-model-id") || "",
+              category: outboundLink.getAttribute("data-outbound-category") || "",
+              price: parsedPrice,
+              source: outboundLink.getAttribute("data-outbound-source") || ""
+            });
+            return;
+          }
+
+          const thumbBtn = e.target.closest("[data-detail-thumb]");
+          if (thumbBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            switchDetailDrawerImage(thumbBtn.getAttribute("data-detail-thumb"), thumbBtn);
+            return;
+          }
+
+          const clearChipBtn = e.target.closest("[data-clear-filter]");
+          if (clearChipBtn) {
+            e.preventDefault();
+            clearSingleFilter(clearChipBtn.getAttribute("data-clear-filter"));
+            return;
+          }
+
+          const pageBtn = e.target.closest("[data-page]");
+          if (pageBtn && !pageBtn.disabled) {
+            e.preventDefault();
+            const p = Number(pageBtn.getAttribute("data-page"));
+            if (p >= 1) {
+              state.currentPage = p;
+              renderAll();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+            return;
+          }
+
+          const actionBtn = e.target.closest("[data-action]");
+          if (actionBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const action = actionBtn.getAttribute("data-action");
+            const id = actionBtn.getAttribute("data-id");
+            if (action === "open-details" && id) openDetailDrawer(id);
+            else if (action === "toggle-fav" && id) toggleFavorite(id);
+            else if (action === "toggle-compare" && id) toggleCompare(id);
+            return;
+          }
+
+          const removeBarBtn = e.target.closest("[data-compare-remove]");
+          if (removeBarBtn) {
+            e.preventDefault();
+            const id = removeBarBtn.getAttribute("data-compare-remove");
+            if (id) toggleCompare(id);
+            return;
+          }
+
+          const removeModalBtn = e.target.closest("[data-remove-compare]");
+          if (removeModalBtn) {
+            e.preventDefault();
+            const id = removeModalBtn.getAttribute("data-remove-compare");
+            if (id) {
+              toggleCompare(id);
+              openCompareModal();
+            }
+            return;
+          }
+
+          if (!e.target.closest("a")) {
+            const card = e.target.closest("[data-model-id]");
+            if (card) {
+              const id = card.getAttribute("data-model-id");
+              if (id) openDetailDrawer(id);
+              return;
+            }
+          }
+        });
+
+        const compareOpenBtn = document.getElementById("compare-open-btn");
+        const compareBarClearBtn = document.getElementById("compare-bar-clear-btn");
+        const compareClearBtn = document.getElementById("compare-clear-btn");
+        const compareCloseBtn = document.getElementById("compare-close-btn");
+        const compareModal = document.getElementById("compare-modal");
+
+        const clearComparison = () => {
+          state.compareIds = [];
+          ConfigStore.saveJson(ConfigStore.KEYS.COMPARE, state.compareIds);
+          renderAll();
+          if (compareModal && !compareModal.classList.contains("hidden")) {
+            openCompareModal();
+          }
+        };
+
+        if (compareOpenBtn) compareOpenBtn.addEventListener("click", openCompareModal);
+        if (compareBarClearBtn) compareBarClearBtn.addEventListener("click", clearComparison);
+        if (compareClearBtn) compareClearBtn.addEventListener("click", clearComparison);
+        if (compareCloseBtn) compareCloseBtn.addEventListener("click", () => closeModal("compare-modal"));
+        if (compareModal) {
+          compareModal.addEventListener("click", (e) => {
+            if (e.target === compareModal) closeModal("compare-modal");
+          });
+        }
+
+        const detailModal = document.getElementById("detail-drawer-modal");
+        const detailCloseBtn = document.getElementById("detail-drawer-close-btn");
+        if (detailCloseBtn) detailCloseBtn.addEventListener("click", () => closeModal("detail-drawer-modal"));
+        if (detailModal) {
+          detailModal.addEventListener("click", (e) => {
+            if (e.target === detailModal) closeModal("detail-drawer-modal");
+          });
+        }
+
+        const headerAboutBtn = document.getElementById("header-about-btn");
+        if (headerAboutBtn) headerAboutBtn.addEventListener("click", () => openInfoModal("mentions"));
+
+        const footerShopsBtn = document.getElementById("footer-shops-btn");
+        const shopsModal = document.getElementById("shops-modal");
+        const shopsCloseBtn = document.getElementById("shops-close-btn");
+        if (footerShopsBtn) footerShopsBtn.addEventListener("click", openShopsModal);
+        if (shopsCloseBtn) shopsCloseBtn.addEventListener("click", () => closeModal("shops-modal"));
+        if (shopsModal) {
+          shopsModal.addEventListener("click", (e) => {
+            if (e.target === shopsModal) closeModal("shops-modal");
+          });
+        }
+
+        document.querySelectorAll("[data-legal]").forEach((btn) => {
+          btn.addEventListener("click", () => openInfoModal(btn.getAttribute("data-legal")));
+        });
+        document.querySelectorAll("[data-info-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => openInfoModal(btn.getAttribute("data-info-tab")));
+        });
+        const infoModal = document.getElementById("info-modal");
+        const infoCloseBtn = document.getElementById("info-close-btn");
+        if (infoCloseBtn) infoCloseBtn.addEventListener("click", () => closeModal("info-modal"));
+        if (infoModal) {
+          infoModal.addEventListener("click", (e) => {
+            if (e.target === infoModal) {
+              closeModal("info-modal");
+              return;
+            }
+            if (e.target.closest("[data-open-shops-from-info]")) {
+              closeModal("info-modal");
+              openShopsModal();
+            }
+          });
+        }
+
+        document.addEventListener("keydown", (e) => {
+          const openModal = [detailModal, compareModal, shopsModal, infoModal]
+            .find((modal) => modal && !modal.classList.contains("hidden"));
+          if (!openModal) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeModal(openModal.id);
+            return;
+          }
+          if (e.key !== "Tab") return;
+          const focusables = Array.from(openModal.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )).filter((node) => node.getClientRects().length > 0);
+          if (!focusables.length) {
+            e.preventDefault();
+            openModal.focus();
+            return;
+          }
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !openModal.contains(document.activeElement))) {
+            e.preventDefault(); last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !openModal.contains(document.activeElement))) {
+            e.preventDefault(); first.focus();
+          }
+        });
+      }
+
+      async function init() {
+        bindEvents();
+        state.isLoading = true;
+        state.loadingStatusText = "Chargement...";
+        renderAll();
+
+        const cached = await CatalogCache.load();
+        if (cached && Array.isArray(cached.rawModels)) {
+          const cachedModels = CatalogService.sanitizeModels(cached.rawModels);
+          if (cachedModels.length > 0) {
+            state.models = cachedModels;
+            state.hasCache = true;
+            state.cacheDate = cached.savedAt || cached.updatedAt || null;
+            state.catalogUpdatedAt = cached.updatedAt || cached.savedAt || null;
+            state.isLoading = false;
+            state.isStaleCache = false;
+            state.isUnavailable = false;
+            populateFilters();
+            renderAll();
+            loadLiveCatalog({ background: true });
+            return;
+          }
+        }
+
+        loadLiveCatalog({ background: false });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
