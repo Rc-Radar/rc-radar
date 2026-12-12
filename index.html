@@ -7,8 +7,16 @@
   <title>RC Radar — Comparateur de prix modélisme RC</title>
   <link rel="canonical" href="https://rc-radar.github.io/rc-radar/" />
   <meta property="og:url" content="https://rc-radar.github.io/rc-radar/" />
+  <meta property="og:site_name" content="RC Radar" />
+  <meta property="og:image" content="https://rc-radar.github.io/rc-radar/apercu.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Logo RC Radar — Comparateur de prix modélisme RC" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RC Radar — Comparateur de prix modélisme RC" />
+  <meta name="twitter:image" content="https://rc-radar.github.io/rc-radar/apercu.jpg" />
   <meta name="description" content="Comparez les offres de voitures, drones, avions, bateaux et autres modèles radiocommandés chez des boutiques spécialisées." />
-  <meta property="og:title" content="RC Radar — Comparateur Modélisme RC" />
+  <meta property="og:title" content="RC Radar — Comparateur de prix modélisme RC" />
   <meta property="og:description" content="Comparez les offres de modélisme radiocommandé chez des boutiques spécialisées." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
@@ -561,6 +569,12 @@
   <!-- CONTENU PRINCIPAL -->
   <main id="main-content" class="w-full px-4 sm:px-6 lg:px-8 pt-5 pb-14">
 
+    <noscript>
+      <p class="text-sm ed-dim mb-5 max-w-3xl">
+        RC Radar est un comparateur de prix de modélisme RC : voitures, camions, motos, drones FPV, avions, hélicoptères, bateaux et engins de chantier radiocommandés, chez des boutiques françaises. JavaScript est nécessaire pour afficher le catalogue : activez-le dans votre navigateur pour comparer les offres.
+      </p>
+    </noscript>
+
     <!-- Bandeau cache périmé si l'API échoue et MODE_APERCU_DEMO est false -->
     <div id="stale-cache-banner" role="status" class="hidden ed-stale-cache-banner mb-5 px-4 py-3 flex items-center justify-between gap-4 flex-wrap text-xs sm:text-sm">
       <span id="stale-cache-banner-text" class="font-medium"></span>
@@ -823,7 +837,7 @@
     <section id="view-universe" class="hidden" aria-label="Catalogue de la catégorie">
       <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
         <div class="flex items-baseline gap-3 flex-wrap">
-          <h1 id="results-title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Voitures</h1>
+          <h2 id="results-title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Voitures</h2>
           <span id="results-count" class="text-sm ed-dim" aria-live="polite">Chargement...</span>
         </div>
 
@@ -841,6 +855,8 @@
           </button>
         </div>
       </div>
+
+      <p id="results-desc" class="text-sm ed-dim mb-4 max-w-3xl"></p>
 
       <!-- Recherche rapide dans la catégorie -->
       <div class="relative mb-5">
@@ -1030,6 +1046,11 @@
 
   <!-- PIED DE PAGE -->
   <footer class="border-t border-[var(--border)] mt-10">
+    <div class="w-full px-4 sm:px-6 lg:px-8 pt-5">
+      <p class="text-xs ed-dim max-w-4xl leading-relaxed">
+        RC Radar est un comparateur de prix de modélisme RC : il rassemble les offres de boutiques françaises sélectionnées pour des voitures, camions, motos, drones FPV, avions, hélicoptères, bateaux et engins de chantier radiocommandés. Comparez les prix, la disponibilité et les caractéristiques (RTR, RTF, BNF), repérez les bons plans, puis rejoignez directement la boutique de votre choix. Gratuit et indépendant.
+      </p>
+    </div>
     <div class="w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4 flex-wrap text-xs ed-dim">
       <div class="flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-1">
         <span>RC Radar — Comparateur de modélisme RC prêt à rouler (RTR) et prêt à voler (RTF) · <span id="footer-shop-count">boutiques françaises</span>.</span>
@@ -1914,6 +1935,19 @@
         helicoptere: { slug: "helicoptere", category: "Air", terreSub: "ALL", airSub: "helicoptere", dealsOnly: false, title: "Hélicoptères" },
         drone: { slug: "drone", category: "Air", terreSub: "ALL", airSub: "drone", dealsOnly: false, title: "Drones / Drones FPV" },
         bateau: { slug: "bateau", category: "Eau", terreSub: "ALL", airSub: "ALL", dealsOnly: false, title: "Bateaux" }
+      };
+
+      const CATEGORY_DESC = {
+        all: "Comparez les prix de voitures, motos, camions, drones, avions, hélicoptères, bateaux et engins de chantier radiocommandés dans des boutiques françaises.",
+        deals: "Les meilleures promotions du moment sur des modèles radiocommandés complets, relevées dans des boutiques françaises.",
+        voiture: "Comparateur de prix de voitures RC : buggys, monster trucks, crawlers, drift et short course, en électrique ou thermique, chez des boutiques françaises.",
+        camion: "Comparateur de prix de camions RC : semi-remorques, tracteurs routiers et camions de course à l'échelle, chez des boutiques françaises.",
+        chantier: "Comparateur de prix d'engins de chantier RC : pelleteuses, camions bennes et chargeuses radiocommandés, chez des boutiques françaises.",
+        moto: "Comparateur de prix de motos RC : modèles électriques brushless de cross et de route, chez des boutiques françaises.",
+        avion: "Comparateur de prix d'avions RC prêts à voler (RTF, BNF, PNP), pour débutants comme pilotes confirmés, chez des boutiques françaises.",
+        helicoptere: "Comparateur de prix d'hélicoptères RC : modèles d'initiation, 6 voies et grandes échelles, chez des boutiques françaises.",
+        drone: "Comparateur de prix de drones FPV : drones de course, cinewhoops et kits prêts à voler (RTF, BNF), chez des boutiques françaises.",
+        bateau: "Comparateur de prix de bateaux RC : catamarans, vedettes et modèles brushless prêts à naviguer, chez des boutiques françaises."
       };
 
       const SearchEngine = {
@@ -3470,6 +3504,8 @@
 
         const titleEl = document.getElementById("results-title");
         if (titleEl) titleEl.textContent = meta.title;
+        const descEl = document.getElementById("results-desc");
+        if (descEl) descEl.textContent = CATEGORY_DESC[meta.slug] || CATEGORY_DESC.all;
 
         resetFilters(true);
         populateFilters();
