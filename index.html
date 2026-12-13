@@ -22,23 +22,9 @@
   <meta property="og:locale" content="fr_FR" />
 
   <!-- Polices éditoriales : Barlow Condensed (titres) & Inter (corps 15 px) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-            display: ["Barlow Condensed", "Impact", "sans-serif"]
-          }
-        }
-      }
-    };
-  </script>
 
   <style>
     /* ==========================================================================
@@ -528,6 +514,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
@@ -661,8 +648,11 @@
         <button type="button" data-open-category="voiture" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="voiture.jpg"
+            width="720"
+            height="405"
             alt="Voitures RC"
             loading="eager"
+            fetchpriority="high"
             referrerpolicy="no-referrer"
             class="ed-category-card-img"
             onerror="this.style.display='none';"
@@ -680,6 +670,8 @@
         <button type="button" data-open-category="moto" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="moto.jpg"
+            width="720"
+            height="405"
             alt="Motos RC"
             loading="eager"
             referrerpolicy="no-referrer"
@@ -699,6 +691,8 @@
         <button type="button" data-open-category="camion" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="camion.jpg"
+            width="720"
+            height="405"
             alt="Camions RC"
             loading="eager"
             referrerpolicy="no-referrer"
@@ -718,6 +712,8 @@
         <button type="button" data-open-category="avion" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="avion.jpg"
+            width="720"
+            height="405"
             alt="Avions RC"
             loading="eager"
             referrerpolicy="no-referrer"
@@ -737,6 +733,8 @@
         <button type="button" data-open-category="drone" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="drone.jpg"
+            width="720"
+            height="405"
             alt="Drones / Drones FPV"
             loading="lazy"
             referrerpolicy="no-referrer"
@@ -756,6 +754,8 @@
         <button type="button" data-open-category="bateau" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="bateau.jpg"
+            width="720"
+            height="405"
             alt="Bateaux RC"
             loading="lazy"
             referrerpolicy="no-referrer"
@@ -775,6 +775,8 @@
         <button type="button" data-open-category="helicoptere" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="helicoptere.jpg"
+            width="720"
+            height="405"
             alt="Hélicoptères RC"
             loading="lazy"
             referrerpolicy="no-referrer"
@@ -794,6 +796,8 @@
         <button type="button" data-open-category="chantier" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="chantier.jpg"
+            width="720"
+            height="405"
             alt="Engins de chantier RC"
             loading="lazy"
             referrerpolicy="no-referrer"
@@ -3069,7 +3073,7 @@
 
             <section class="space-y-1">
               <h3 class="font-semibold text-[var(--text-primary)]">Hébergement et ressources tierces</h3>
-              <p>Le site est hébergé par GitHub, Inc. (GitHub Pages, États-Unis). Pour afficher le site, votre navigateur contacte aussi : GitHub (hébergement), Google Fonts (polices), le CDN de Tailwind CSS (mise en forme), Google Apps Script (catalogue, Irlande/États-Unis) et les serveurs des boutiques (images des produits). Ces services reçoivent techniquement votre adresse IP, ce qui peut impliquer un transfert hors de l'Union européenne. Leur fonctionnement relève de leurs propres politiques de confidentialité. RC Radar n'utilise ni cookie publicitaire, ni outil de mesure d'audience.</p>
+              <p>Le site est hébergé par GitHub, Inc. (GitHub Pages, États-Unis). Pour afficher le site, votre navigateur contacte aussi : GitHub (hébergement, y compris les polices et la mise en forme), Google Apps Script (catalogue, Irlande/États-Unis) et les serveurs des boutiques (images des produits). Ces services reçoivent techniquement votre adresse IP, ce qui peut impliquer un transfert hors de l'Union européenne. Leur fonctionnement relève de leurs propres politiques de confidentialité. RC Radar n'utilise ni cookie publicitaire, ni outil de mesure d'audience.</p>
             </section>
 
             <section class="space-y-1">
