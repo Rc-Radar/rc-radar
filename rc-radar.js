@@ -1023,71 +1023,6 @@
     setText("shops-modal-title", `${cap} suivies`);
   }
 
-  /* Point 1 : Crée (si absent) et met à jour les bandeaux de fraîcheur des prix
-     en haut de la page d'accueil et sous le titre des pages catégories. */
-  function ensurePriceFreshnessNodes() {
-    let homeEl = document.getElementById("home-price-freshness");
-    if (!homeEl) {
-      const homeView = document.getElementById("view-home");
-      const anchor = document.getElementById("home-search-results-section") || document.getElementById("home-categories-grid");
-      if (homeView && anchor && anchor.parentNode) {
-        homeEl = document.createElement("div");
-        homeEl.id = "home-price-freshness";
-        homeEl.className = "ed-price-freshness hidden";
-        anchor.parentNode.insertBefore(homeEl, anchor);
-      }
-    }
-
-    let categoryEl = document.getElementById("category-price-freshness");
-    if (!categoryEl) {
-      if (IS_CATEGORY_PAGE) {
-        const introHeading = document.querySelector(".ed-category-intro h1");
-        if (introHeading && introHeading.parentNode) {
-          categoryEl = document.createElement("div");
-          categoryEl.id = "category-price-freshness";
-          categoryEl.className = "ed-price-freshness-pill hidden";
-          introHeading.insertAdjacentElement("afterend", categoryEl);
-        }
-      } else {
-        const resultsDesc = document.getElementById("results-desc");
-        const resultsTitle = document.getElementById("results-title");
-        if (resultsDesc && resultsDesc.parentNode) {
-          categoryEl = document.createElement("div");
-          categoryEl.id = "category-price-freshness";
-          categoryEl.className = "ed-price-freshness-pill hidden";
-          resultsDesc.parentNode.insertBefore(categoryEl, resultsDesc);
-        } else if (resultsTitle && resultsTitle.parentNode) {
-          categoryEl = document.createElement("div");
-          categoryEl.id = "category-price-freshness";
-          categoryEl.className = "ed-price-freshness-pill hidden";
-          resultsTitle.parentNode.insertAdjacentElement("afterend", categoryEl);
-        }
-      }
-    }
-
-    return { homeEl, categoryEl };
-  }
-
-  function updatePriceFreshnessBanners(showFreshness) {
-    const { homeEl, categoryEl } = ensurePriceFreshnessNodes();
-    const shouldShow = Boolean(showFreshness) && !state.isStaleCache;
-    const formattedDate = shouldShow ? escapeHtml(formatDateTimeFr(state.catalogUpdatedAt)) : "";
-
-    const badgeMarkup = shouldShow
-      ? `<span class="ed-price-freshness-dot" aria-hidden="true"></span><span>Prix mis à jour le <strong>${formattedDate}</strong></span>`
-      : "";
-
-    if (homeEl) {
-      homeEl.classList.toggle("hidden", !shouldShow);
-      if (shouldShow) homeEl.innerHTML = badgeMarkup;
-    }
-
-    if (categoryEl) {
-      categoryEl.classList.toggle("hidden", !shouldShow);
-      if (shouldShow) categoryEl.innerHTML = badgeMarkup;
-    }
-  }
-
   function showToast(msg) {
     const el = document.getElementById("toast-banner");
     if (!el) return;
@@ -2350,17 +2285,14 @@
     }
 
     refreshShopCountLabels();
-    const showFooterDate = Boolean(state.catalogUpdatedAt) && !showUnavailable && !state.isLoading;
     const footerDateEl = document.getElementById("footer-catalog-date");
     if (footerDateEl) {
+      const showFooterDate = Boolean(state.catalogUpdatedAt) && !showUnavailable && !state.isLoading;
       footerDateEl.classList.toggle("hidden", !showFooterDate);
       if (showFooterDate) {
         footerDateEl.textContent = `Dernière mise à jour des prix : ${formatDateTimeFr(state.catalogUpdatedAt)}`;
       }
     }
-
-    /* Point 1 : synchronise la date de mise à jour des prix en haut de page */
-    updatePriceFreshnessBanners(showFooterDate);
 
     const homeView = document.getElementById("view-home");
     const universeView = document.getElementById("view-universe");
