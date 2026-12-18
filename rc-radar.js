@@ -2005,7 +2005,7 @@
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Origine et fréquence des données</h3>
-          <p>Les offres sont relevées automatiquement sur les sites marchands, une fois par nuit vers 3 h. La date du dernier relevé est affichée en haut de page et en pied de page.</p>
+          <p>Les offres sont relevées automatiquement sur les sites marchands, une fois par nuit vers 3 h. La date du dernier relevé est affichée en pied de page.</p>
         </section>
 
         <section class="space-y-1">
