@@ -1,6 +1,3 @@
-/* ==========================================================================
-   RC RADAR — CHARTE ÉDITORIALE SOBRE (CLAIR #FAFAF8)
-   ========================================================================== */
 :root {
   --bg-page: #FAFAF8;
   --bg-surface: #FFFFFF;
@@ -14,8 +11,8 @@
   --accent-red-hover: #F0A53A;
   --cobalt: #0047AB;
   --cobalt-hover: #003580;
-  --stock-ok-bg: var(--cobalt);
-  --stock-ok-text: #FFFFFF;
+  --stock-ok-bg: #DCFCE7;
+  --stock-ok-text: #166534;
   --stock-out-bg: #F3F3F0;
   --stock-out-text: #666970;
 }
@@ -75,8 +72,13 @@ body.ed-has-demo-banner {
   border-radius: 8px;
 }
 
-.ed-muted { color: var(--text-secondary); }
-.ed-dim { color: var(--text-muted); }
+.ed-muted {
+  color: var(--text-secondary);
+}
+
+.ed-dim {
+  color: var(--text-muted);
+}
 
 .ed-control {
   background-color: var(--bg-surface);
@@ -206,12 +208,27 @@ a.ed-btn-offer:focus-visible,
 }
 
 .ed-stock-badge {
-  background-color: var(--stock-ok-bg);
-  color: var(--stock-ok-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.2;
   padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.ed-stock-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #16A34A;
+  flex-shrink: 0;
 }
 
 .ed-stock-out {
@@ -234,7 +251,6 @@ a.ed-btn-offer:focus-visible,
   line-height: 1.15;
 }
 
-/* Rectangle jaune (#FFB854) et écriture foncée pour "BON PLAN DU JOUR" */
 .ed-deal-pill-red {
   display: inline-block;
   background-color: #FFB854;
@@ -249,7 +265,6 @@ a.ed-btn-offer:focus-visible,
   line-height: 1.1;
 }
 
-/* Bandeau d'en-tête collé en haut de page avec damier ton sur ton bleu pétrole & bleu ardoise */
 .ed-racing-hero {
   background-color: #1B4965;
   color: #FFFFFF;
@@ -273,7 +288,6 @@ a.ed-btn-offer:focus-visible,
   text-shadow: 0 2px 8px rgba(8, 20, 32, 0.55), 0 1px 2px rgba(8, 20, 32, 0.45);
 }
 
-/* Cartes de catégories en accès direct depuis l'accueil */
 .ed-category-card {
   position: relative;
   overflow: hidden;
@@ -375,8 +389,14 @@ select:focus-visible {
 }
 
 @keyframes edSlideInRight {
-  from { transform: translateX(24px); opacity: 0.6; }
-  to { transform: translateX(0); opacity: 1; }
+  from {
+    transform: translateX(24px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 .ed-equip-yes {
@@ -397,7 +417,6 @@ select:focus-visible {
   border: 1px solid var(--border);
 }
 
-/* Disposition latérale des filtres + pastilles actives + pagination */
 .ed-filter-section-title {
   font-size: 11px;
   font-weight: 700;
@@ -459,7 +478,6 @@ select:focus-visible {
   border-color: #143A52;
 }
 
-/* Défilement indépendant de la colonne des filtres sur ordinateur */
 @media (min-width: 768px) {
   .ed-filters-scroll {
     overscroll-behavior: contain;
@@ -485,7 +503,6 @@ select:focus-visible {
   }
 }
 
-/* Lisibilité et navigation éditoriale des pages catégories (y compris sans Tailwind) */
 .ed-breadcrumb {
   font-size: 13px;
   color: var(--text-muted);
@@ -545,4 +562,48 @@ select:focus-visible {
 .ed-related-cat-link:hover {
   border-color: var(--border-strong);
   background-color: var(--bg-subtle);
+}
+
+.ed-price-freshness,
+.ed-price-freshness-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ed-price-freshness {
+  margin-top: 0.7rem;
+  margin-bottom: 0.25rem;
+}
+
+.ed-price-freshness-pill {
+  margin-top: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.ed-price-freshness.hidden,
+.ed-price-freshness-pill.hidden {
+  display: none;
+}
+
+.ed-price-freshness strong,
+.ed-price-freshness-pill strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ed-price-freshness-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #16A34A;
+  flex-shrink: 0;
 }
