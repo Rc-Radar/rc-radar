@@ -470,6 +470,15 @@
 
       return false;
     },
+    // Garde-fou : une voiture étiquetée « Air » par erreur repasse en « Terre »
+    fixCategory(m) {
+      const cat = m.category === "Air" || m.category === "Eau" ? m.category : "Terre";
+      if (cat !== "Air") return cat;
+      const t = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+      const carCue = /\b(voiture|buggy|truggy|monster truck|monster|crawler|short course|touring|drift|2wd|4wd|4x4|6x6|6wd|carrosserie|porsche|gt3|rally|rallye)\b/.test(t);
+      const airCue = /\b(avion|planeur|drone|fpv|helico|helicoptere|quadri|quadricoptere|whoop|cinewhoop|tinywhoop|warbird|glider|biplan|spitfire|cessna|aile volante|multirotor|hexacopter|jet|edf|vtol)\b/.test(t);
+      return carCue && !airCue ? "Terre" : cat;
+    },
     isPartOrAccessory(model) {
       if (CatalogService.isMerchOrNonRcProduct(model)) {
         return true;
@@ -518,21 +527,27 @@
       if (startsWithComponent && !hasCompleteKitMarker) {
         return true;
       }
+      const brandThenComponent = /^[a-z0-9-]+\s+(moteur|variateur|esc|servo|servomoteur|batterie|accu|lipo|lihv|chargeur|recepteur|emetteur|gyro|vtx)\b/.test(
+        rawModelName
+      );
+      if (brandThenComponent && !hasCompleteKitMarker) {
+        return true;
+      }
 
       return false;
     },
 
+    // 0 = prêt (RTR/RTF) · 0.5 = BNF/PNP/ARTR · 1 = châssis complet / autre · 2 = pièces
     getCompletenessRank(model) {
       if (this.isPartOrAccessory(model)) return 2;
       const kit = CatalogService.normalizeText(model.kit_type || "");
+      const style = CatalogService.normalizeText(model.style || "");
       const title = CatalogService.normalizeText(`${model.brand || ""} ${model.model || ""}`);
-      if (
-        kit === "rtr" ||
-        kit === "rtf" ||
-        /\b(rtr|rtf|ready to run|ready to fly|pret a rouler|pret a voler|kit complet)\b/.test(title)
-      ) {
-        return 0;
-      }
+      if (/\b(rtr|rtf|ready to run|ready to fly|pret a rouler|pret a voler|kit complet)\b/.test(title)) return 0;
+      if (/\b(bnf|pnp|artr|arf|bind and fly|plug and play)\b/.test(title)) return 0.5;
+      if (/\b(chassis|kit|roller|arr|a monter|kit de montage)\b/.test(`${title} ${kit} ${style}`)) return 1;
+      if (kit === "rtr" || kit === "rtf") return 0;
+      if (kit === "bnf" || kit === "pnp" || kit === "artr" || kit === "arf") return 0.5;
       return 1;
     },
     compareOffers(a, b) {
@@ -614,7 +629,7 @@
 
           return {
             id: String(m.id || Math.random().toString(36).slice(2)),
-            category: m.category === "Air" || m.category === "Eau" ? m.category : "Terre",
+            category: CatalogService.fixCategory(m),
             brand: m.brand || null,
             model: m.model || "Modèle RC",
             sku: m.sku || null,
@@ -859,6 +874,7 @@
 
       for (const m of models) {
         if (c.dealsOnly && this.isPartOrAccessory(m)) continue;
+        if (c.partsOnly && !this.isPartOrAccessory(m)) continue;
         if (c.category !== "ALL" && m.category !== c.category) continue;
         if (c.category === "Terre" && c.terreSub !== "ALL" && this.classifyTerreSub(m) !== c.terreSub) continue;
         if (c.category === "Air" && c.airSub !== "ALL" && this.classifyAirSub(m) !== c.airSub) continue;
@@ -903,6 +919,7 @@
       }
 
       entries.sort((a, b) => {
+        if (!c.partsOnly && a.completenessRank !== b.completenessRank) return a.completenessRank - b.completenessRank;
         if (c.sort === "price_asc") return a.bestOffer.deliveredPrice - b.bestOffer.deliveredPrice;
         if (c.sort === "price_desc") return (b.bestOffer.priceKnown ? b.bestOffer.deliveredPrice : -1) - (a.bestOffer.priceKnown ? a.bestOffer.deliveredPrice : -1);
         if (c.sort === "shops_desc") return b.matchingOffers.length - a.matchingOffers.length;
@@ -965,6 +982,7 @@
     inStockOnly: false,
     batteryIncluded: false,
     chargerIncluded: false,
+    partsOnly: false,
     waterproofOnly: false,
     favoritesOnly: false,
     sort: "relevance",
@@ -1968,6 +1986,7 @@
     if (state.inStockOnly) chips.push({ key: "inStockOnly", label: "En stock uniquement" });
     if (state.batteryIncluded) chips.push({ key: "batteryIncluded", label: "Batterie incluse" });
     if (state.chargerIncluded) chips.push({ key: "chargerIncluded", label: "Chargeur inclus" });
+    if (state.partsOnly) chips.push({ key: "partsOnly", label: "Pièces uniquement" });
     if (state.motor !== "ALL") chips.push({ key: "motor", label: `Motorisation : ${state.motor}` });
     if (state.speedMin > 0) chips.push({ key: "speedMin", label: `Vitesse ≥ ${state.speedMin} km/h` });
     if (state.fpv === "YES") chips.push({ key: "fpv", label: "FPV uniquement" });
@@ -1987,6 +2006,7 @@
     else if (key === "inStockOnly") state.inStockOnly = false;
     else if (key === "batteryIncluded") state.batteryIncluded = false;
     else if (key === "chargerIncluded") state.chargerIncluded = false;
+    else if (key === "partsOnly") state.partsOnly = false;
     else if (key === "motor") state.motor = "ALL";
     else if (key === "speedMin") state.speedMin = 0;
     else if (key === "fpv") state.fpv = "ALL";
@@ -2080,6 +2100,7 @@
     setChk("filter-stock", state.inStockOnly);
     setChk("filter-battery", state.batteryIncluded);
     setChk("filter-charger", state.chargerIncluded);
+    setChk("filter-parts-only", state.partsOnly);
   }
 
   function renderHome() {
@@ -2138,6 +2159,7 @@
         inStockOnly: false,
         batteryIncluded: false,
         chargerIncluded: false,
+        partsOnly: false,
         waterproofOnly: false,
         sort: "relevance"
       });
@@ -2292,7 +2314,7 @@
       if (showFooterDate) {
         footerDateEl.textContent = `Dernière mise à jour des prix : ${formatDateTimeFr(state.catalogUpdatedAt)}`;
       }
-      ["universe-catalog-date", "home-catalog-date"].forEach((id) => {
+      ["home-catalog-date"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         el.classList.toggle("hidden", !showFooterDate);
@@ -2339,6 +2361,7 @@
     state.inStockOnly = false;
     state.batteryIncluded = false;
     state.chargerIncluded = false;
+    state.partsOnly = false;
     state.waterproofOnly = false;
     state.favoritesOnly = false;
     state.sort = "relevance";
@@ -2502,7 +2525,6 @@
           </button>
         </div>
       </div>
-      <p id="universe-catalog-date" class="hidden ed-price-freshness"><span class="ed-price-freshness-dot" aria-hidden="true"></span><span class="ed-price-freshness-text"></span></p>
 
       <div class="relative mb-5">
         <svg class="w-4 h-4 ed-dim absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2599,6 +2621,10 @@
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
                     <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded accent-[#1B4965]" />
                     <span>Chargeur inclus</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded accent-[#1B4965]" />
+                    <span>Pièces uniquement</span>
                   </label>
                 </div>
               </div>
@@ -2903,6 +2929,7 @@
     bindCheckbox("filter-stock", "inStockOnly");
     bindCheckbox("filter-battery", "batteryIncluded");
     bindCheckbox("filter-charger", "chargerIncluded");
+    bindCheckbox("filter-parts-only", "partsOnly");
 
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-demo-disabled]")) {
