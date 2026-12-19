@@ -1647,7 +1647,7 @@
       return;
     }
     itemsEl.innerHTML = selected.map((m) => `
-      <div class="flex items-center gap-2 bg-[var(--bg-page)] border border-[var(--border)] rounded-full pl-3.5 pr-2.5 py-1 max-w-[185px]">
+      <div class="flex items-center gap-2 bg-[var(--bg-page)] border border-[var(--border)] rounded-[6px] pl-3.5 pr-2.5 py-1 max-w-[185px]">
         <span class="text-xs font-medium truncate">${escapeHtml(m.model)}</span>
         <button type="button" data-compare-remove="${escapeHtml(m.id)}" class="text-xs ed-dim hover:text-[var(--text-primary)]">✕</button>
       </div>
@@ -2292,6 +2292,13 @@
       if (showFooterDate) {
         footerDateEl.textContent = `Dernière mise à jour des prix : ${formatDateTimeFr(state.catalogUpdatedAt)}`;
       }
+      ["universe-catalog-date", "home-catalog-date"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle("hidden", !showFooterDate);
+        const txt = el.querySelector(".ed-price-freshness-text");
+        if (showFooterDate && txt) txt.textContent = `Dernière mise à jour des prix : ${formatDateTimeFr(state.catalogUpdatedAt)}`;
+      });
     }
 
     const homeView = document.getElementById("view-home");
@@ -2484,7 +2491,7 @@
         <div class="flex items-center gap-2.5 flex-wrap">
           <button id="mobile-filters-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-sidebar" class="md:hidden ed-btn h-10 px-3.5 text-sm font-medium inline-flex items-center gap-1.5">
             <span>Filtres</span>
-            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1B4965] text-white rounded-full font-semibold leading-none">0</span>
+            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1B4965] text-white rounded-[6px] font-semibold leading-none">0</span>
           </button>
           <button id="favorites-toggle-btn" type="button" class="ed-btn h-10 px-3 text-sm font-medium inline-flex items-center gap-1.5" aria-pressed="false">
             <span>Favoris</span>
@@ -2495,6 +2502,7 @@
           </button>
         </div>
       </div>
+      <p id="universe-catalog-date" class="hidden ed-price-freshness"><span class="ed-price-freshness-dot" aria-hidden="true"></span><span class="ed-price-freshness-text"></span></p>
 
       <div class="relative mb-5">
         <svg class="w-4 h-4 ed-dim absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2677,9 +2685,9 @@
           <div class="ed-compare-bar px-5 sm:px-6 py-3 flex items-center justify-between gap-4 sm:gap-6 min-w-[260px] sm:min-w-[460px]">
             <div id="compare-bar-items" class="hidden sm:flex items-center gap-2.5 flex-1"></div>
             <div class="flex items-center gap-3.5 shrink-0 ml-auto">
-              <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-full inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
+              <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-[6px] inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
                 <span>Comparer</span>
-                <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-full font-bold leading-none">0</span>
+                <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-[6px] font-bold leading-none">0</span>
               </button>
               <button id="compare-bar-clear-btn" type="button" class="hidden text-xs sm:text-sm ed-muted hover:text-[var(--text-primary)] underline underline-offset-4 whitespace-nowrap pr-1">Vider</button>
             </div>

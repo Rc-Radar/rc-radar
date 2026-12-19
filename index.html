@@ -72,7 +72,7 @@
       <button
         id="header-about-btn"
         type="button"
-        class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-[8px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-base sm:text-lg font-semibold whitespace-nowrap transition-colors shrink-0"
+        class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-[6px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-base sm:text-lg font-semibold whitespace-nowrap transition-colors shrink-0"
       >
         À propos
       </button>
@@ -140,7 +140,7 @@
           </div>
         </form>
 
-        <button id="home-browse-all-btn" type="button" class="ed-btn-catalog h-14 px-6 text-base font-semibold rounded-[8px] shrink-0 inline-flex items-center justify-center gap-2">
+        <button id="home-browse-all-btn" type="button" class="ed-btn-catalog h-14 px-6 text-base font-semibold rounded-[6px] shrink-0 inline-flex items-center justify-center gap-2">
           <span>Comparer tout le catalogue</span>
           <span aria-hidden="true">→</span>
         </button>
@@ -158,6 +158,7 @@
             <span>Revenir aux catégories</span>
           </button>
         </div>
+        <p id="home-catalog-date" class="hidden ed-price-freshness-pill"><span class="ed-price-freshness-dot" aria-hidden="true"></span><span class="ed-price-freshness-text"></span></p>
 
         <div id="home-search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-stretch"></div>
 
@@ -168,10 +169,10 @@
         </div>
       </div>
 
-      <!-- 8 catégories en accès direct (2 lignes de 4 cartes compactes) -->
-      <div id="home-categories-grid" aria-label="Choisir une catégorie" class="mt-5 w-full grid grid-cols-2 sm:grid-cols-4 gap-[0.6rem]">
+      <!-- 8 catégories en accès direct (mosaïque : Voitures et Bateaux en grand) -->
+      <div id="home-categories-grid" aria-label="Choisir une catégorie" class="ed-cat-mosaic mt-5 w-full grid gap-[0.6rem]">
         <!-- Ligne 1 : 1. Voitures -->
-        <button type="button" data-open-category="voiture" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <button type="button" data-open-category="voiture" class="ed-category-card ed-cat-big w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="voiture.jpg"
             alt="Voitures RC"
@@ -182,15 +183,15 @@
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
           <div class="relative z-10 flex justify-end">
-            <span id="home-count-voiture" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+            <span id="home-count-voiture" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[6px] whitespace-nowrap">Chargement...</span>
           </div>
           <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Voitures</h2>
+            <h2 class="ed-category-card-title font-display text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight">Voitures</h2>
           </div>
         </button>
 
         <!-- Ligne 1 : 2. Motos -->
-        <button type="button" data-open-category="moto" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <button type="button" data-open-category="moto" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="moto.jpg"
             alt="Motos RC"
@@ -201,15 +202,15 @@
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
           <div class="relative z-10 flex justify-end">
-            <span id="home-count-moto" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+            <span id="home-count-moto" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[6px] whitespace-nowrap">Chargement...</span>
           </div>
           <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Motos</h2>
+            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Motos</h2>
           </div>
         </button>
 
         <!-- Ligne 1 : 3. Camions -->
-        <button type="button" data-open-category="camion" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <button type="button" data-open-category="camion" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="camion.jpg"
             alt="Camions RC"
@@ -220,15 +221,15 @@
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
           <div class="relative z-10 flex justify-end">
-            <span id="home-count-camion" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+            <span id="home-count-camion" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[6px] whitespace-nowrap">Chargement...</span>
           </div>
           <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Camions</h2>
+            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Camions</h2>
           </div>
         </button>
 
         <!-- Ligne 1 : 4. Avions -->
-        <button type="button" data-open-category="avion" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <button type="button" data-open-category="avion" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="avion.jpg"
             alt="Avions RC"
@@ -239,15 +240,15 @@
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
           <div class="relative z-10 flex justify-end">
-            <span id="home-count-avion" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+            <span id="home-count-avion" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[6px] whitespace-nowrap">Chargement...</span>
           </div>
           <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Avions</h2>
+            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Avions</h2>
           </div>
         </button>
 
         <!-- Ligne 2 : 5. Drones / Drones FPV -->
-        <button type="button" data-open-category="drone" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <button type="button" data-open-category="drone" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="drone.jpg"
             alt="Drones / Drones FPV"
@@ -258,15 +259,15 @@
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
           <div class="relative z-10 flex justify-end">
-            <span id="home-count-drone" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+            <span id="home-count-drone" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[6px] whitespace-nowrap">Chargement...</span>
           </div>
           <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Drones / Drones FPV</h2>
+            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Drones / Drones FPV</h2>
           </div>
         </button>
 
         <!-- Ligne 2 : 6. Bateaux -->
-        <button type="button" data-open-category="bateau" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <button type="button" data-open-category="bateau" class="ed-category-card ed-cat-big w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="bateau.jpg"
             alt="Bateaux RC"
@@ -277,15 +278,15 @@
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
           <div class="relative z-10 flex justify-end">
-            <span id="home-count-bateau" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+            <span id="home-count-bateau" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[6px] whitespace-nowrap">Chargement...</span>
           </div>
           <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Bateaux</h2>
+            <h2 class="ed-category-card-title font-display text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight">Bateaux</h2>
           </div>
         </button>
 
         <!-- Ligne 2 : 7. Hélicoptères -->
-        <button type="button" data-open-category="helicoptere" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <button type="button" data-open-category="helicoptere" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="helicoptere.jpg"
             alt="Hélicoptères RC"
@@ -296,15 +297,15 @@
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
           <div class="relative z-10 flex justify-end">
-            <span id="home-count-helicoptere" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+            <span id="home-count-helicoptere" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[6px] whitespace-nowrap">Chargement...</span>
           </div>
           <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Hélicoptères</h2>
+            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Hélicoptères</h2>
           </div>
         </button>
 
         <!-- Ligne 2 : 8. Engins de chantier -->
-        <button type="button" data-open-category="chantier" class="ed-category-card w-full h-[140px] sm:h-[155px] p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <button type="button" data-open-category="chantier" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
           <img
             src="chantier.jpg"
             alt="Engins de chantier RC"
@@ -315,10 +316,10 @@
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
           <div class="relative z-10 flex justify-end">
-            <span id="home-count-chantier" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap">Chargement...</span>
+            <span id="home-count-chantier" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[6px] whitespace-nowrap">Chargement...</span>
           </div>
           <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[19px] sm:text-[21px] lg:text-[25px] font-bold tracking-tight leading-tight">Engins de chantier</h2>
+            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Engins de chantier</h2>
           </div>
         </button>
       </div>
@@ -357,7 +358,7 @@
         <div class="flex items-center gap-2.5 flex-wrap">
           <button id="mobile-filters-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-sidebar" class="md:hidden ed-btn h-10 px-3.5 text-sm font-medium inline-flex items-center gap-1.5">
             <span>Filtres</span>
-            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1B4965] text-white rounded-full font-semibold leading-none">0</span>
+            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1B4965] text-white rounded-[6px] font-semibold leading-none">0</span>
           </button>
           <button id="favorites-toggle-btn" type="button" class="ed-btn h-10 px-3 text-sm font-medium inline-flex items-center gap-1.5" aria-pressed="false">
             <span>Favoris</span>
@@ -368,6 +369,8 @@
           </button>
         </div>
       </div>
+
+      <p id="universe-catalog-date" class="hidden ed-price-freshness"><span class="ed-price-freshness-dot" aria-hidden="true"></span><span class="ed-price-freshness-text"></span></p>
 
       <p id="results-desc" class="text-sm ed-dim mb-4 max-w-3xl"></p>
 
@@ -597,9 +600,9 @@
     <div class="ed-compare-bar px-5 sm:px-6 py-3 flex items-center justify-between gap-4 sm:gap-6 min-w-[260px] sm:min-w-[460px]">
       <div id="compare-bar-items" class="hidden sm:flex items-center gap-2.5 flex-1"></div>
       <div class="flex items-center gap-3.5 shrink-0 ml-auto">
-        <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-full inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
+        <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-[6px] inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
           <span>Comparer</span>
-          <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-full font-bold leading-none">0</span>
+          <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-[6px] font-bold leading-none">0</span>
         </button>
         <button id="compare-bar-clear-btn" type="button" class="hidden text-xs sm:text-sm ed-muted hover:text-[var(--text-primary)] underline underline-offset-4 whitespace-nowrap pr-1">Vider</button>
       </div>
