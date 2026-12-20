@@ -63,7 +63,7 @@ body.ed-has-demo-banner {
 .ed-surface {
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 0;
 }
 
 .ed-subtle {
@@ -127,6 +127,7 @@ select.ed-control {
   border: 1px solid var(--cobalt);
   color: #FFFFFF;
   transition: background-color 0.15s ease, border-color 0.15s ease;
+  border-radius: 0;
 }
 
 .ed-btn-cobalt:hover {
@@ -144,7 +145,7 @@ select.ed-control {
   padding: 0.625rem 0.875rem;
   background-color: #FF7A1A;
   border: none;
-  border-radius: 5px;
+  border-radius: 0;
   color: #0A2463;
   font-weight: 700;
   text-align: center;
@@ -196,7 +197,7 @@ a.ed-btn-offer:focus-visible,
 .ed-btn-catalog {
   background-color: var(--cobalt);
   border: 1px solid var(--cobalt);
-  border-radius: 5px;
+  border-radius: 0;
   color: #FFFFFF;
   font-weight: 600;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -284,7 +285,7 @@ a.ed-btn-offer:focus-visible,
   overflow: hidden;
   background: linear-gradient(135deg, #1B4965 0%, #245775 55%, #163A50 100%);
   border: 1px solid rgba(27, 73, 101, 0.35);
-  border-radius: 5px;
+  border-radius: 0;
   transition: border-color 0.2s ease;
 }
 
@@ -370,7 +371,7 @@ select:focus-visible {
 .ed-compare-bar {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  border-radius: 5px;
+  border-radius: 0;
   box-shadow: 0 10px 30px rgba(18, 19, 22, 0.14);
 }
 
@@ -615,7 +616,7 @@ select:focus-visible {
 /* Barres de recherche : rectangle à coins légèrement arrondis */
 #home-search-input,
 #search-input {
-  border-radius: 5px;
+  border-radius: 0;
 }
 
 /* Accueil : mosaïque asymétrique de catégories (Voitures et Bateaux en grand, tuiles carrées) */
@@ -715,3 +716,34 @@ select:focus-visible {
 .ed-guide-danger-icon { width: 2rem; height: 2rem; flex-shrink: 0; color: #C62828; margin-top: 0.1rem; }
 .ed-guide-danger p { margin: 0; color: #3b1a18; }
 .ed-guide-danger .ed-guide-danger-title { font-weight: 700; font-size: 1.1rem; color: #B71C1C; margin-bottom: 0.35rem; text-align: left; }
+
+/* Bouton Accueil (retour) : bleu cobalt, texte blanc */
+#back-home-btn.ed-btn, #back-home-btn-mobile, .ed-back-btn {
+  background-color: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #FFFFFF;
+}
+#back-home-btn.ed-btn:hover, #back-home-btn-mobile:hover, .ed-back-btn:hover {
+  background-color: #003A8F;
+  border-color: #003A8F;
+  color: #FFFFFF;
+}
+.ed-back-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; height: 3rem; padding: 0 1rem; font-size: 1rem; font-weight: 600; border: 1px solid var(--cobalt); border-radius: 5px; text-decoration: none; }
+
+/* Guide : bouton Accueil qui suit le défilement */
+.ed-guide-layout { display: flex; flex-direction: column; gap: 1rem; align-items: stretch; }
+.ed-guide-side { position: sticky; top: 0; z-index: 30; padding: 0.5rem 0; background: var(--bg-page, #FAFAF8); }
+.ed-guide-side .ed-back-btn { height: 2.75rem; }
+.ed-guide-main { min-width: 0; flex: 1; }
+@media (min-width: 1024px) {
+  .ed-guide-layout { flex-direction: row; gap: 1.5rem; align-items: flex-start; }
+  .ed-guide-side { position: sticky; top: 1rem; width: 14rem; flex-shrink: 0; padding: 0; background: none; }
+  .ed-guide-side .ed-back-btn { height: 3rem; }
+}
+
+#floating-back-home-btn {
+  background-color: var(--cobalt) !important;
+  border-color: var(--cobalt) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: none !important;
+}

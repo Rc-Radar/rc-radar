@@ -2717,7 +2717,7 @@
           <div class="ed-compare-bar px-5 sm:px-6 py-3 flex items-center justify-between gap-4 sm:gap-6 min-w-[260px] sm:min-w-[460px]">
             <div id="compare-bar-items" class="hidden sm:flex items-center gap-2.5 flex-1"></div>
             <div class="flex items-center gap-3.5 shrink-0 ml-auto">
-              <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-[5px] inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
+              <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-none inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
                 <span>Comparer</span>
                 <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-[5px] font-bold leading-none">0</span>
               </button>
