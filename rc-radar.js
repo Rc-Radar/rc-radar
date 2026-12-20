@@ -521,8 +521,9 @@
         return true;
       }
 
-      const hasCompleteKitMarker = /\b(rtr|rtf|bnf|pnp|artr|rr|kit complet)\b/.test(`${title} ${kit}`);
-      const startsWithComponent = /^(moteur|variateur|esc|servo|servomoteur|batterie|accu|lipo|lihv|nimh|chargeur|station|radiocommande|radio|recepteur|emetteur|combo|gyro|gyroscope|controleur|camera|vtx|lunettes|masque|antenne|frame|chassis)\b/.test(
+      // Le kit_type seul ne compte pas : le backend met RTF/RTR par défaut quand rien n'est précisé.
+      const hasCompleteKitMarker = /\b(rtr|rtf|bnf|pnp|artr|rr|kit complet)\b/.test(title);
+      const startsWithComponent = /^(moteur|variateur|esc|servo|servomoteur|batterie|accu|lipo|lihv|nimh|chargeur|station|radiocommande|radio|recepteur|emetteur|combo|gyro|gyroscope|controleur|camera|vtx|lunettes|masque|antenne|frame|chassis|telecommande|protection|protections|adaptateur|cable|housse|sacoche|etui|filtre|filtres|helice|helices|pales|support|dragonne|hub|set|pack|lot)\b/.test(
         rawModelName
       );
       if (startsWithComponent && !hasCompleteKitMarker) {
