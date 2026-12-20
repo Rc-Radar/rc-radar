@@ -56,20 +56,20 @@ body.ed-has-demo-banner {
 .ed-stale-cache-banner {
   background-color: #FFF7E6;
   border: 1px solid #F0B454;
-  border-radius: 8px;
+  border-radius: 5px;
   color: #5C3D00;
 }
 
 .ed-surface {
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 5px;
 }
 
 .ed-subtle {
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 5px;
 }
 
 .ed-muted {
@@ -83,7 +83,7 @@ body.ed-has-demo-banner {
 .ed-control {
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 5px;
   color: var(--text-primary);
   transition: border-color 0.15s ease;
 }
@@ -106,7 +106,7 @@ select.ed-control {
 .ed-btn {
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 5px;
   color: var(--text-primary);
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -144,7 +144,7 @@ select.ed-control {
   padding: 0.625rem 0.875rem;
   background-color: #FF7A1A;
   border: none;
-  border-radius: 6px;
+  border-radius: 5px;
   color: #0A2463;
   font-weight: 700;
   text-align: center;
@@ -182,7 +182,7 @@ a.ed-btn-offer:focus-visible,
 .ed-btn-petrol {
   background-color: #1B4965;
   border: 1px solid #1B4965;
-  border-radius: 8px;
+  border-radius: 5px;
   color: #FFFFFF;
   font-weight: 500;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -196,7 +196,7 @@ a.ed-btn-offer:focus-visible,
 .ed-btn-catalog {
   background-color: var(--cobalt);
   border: 1px solid var(--cobalt);
-  border-radius: 8px;
+  border-radius: 5px;
   color: #FFFFFF;
   font-weight: 600;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -213,7 +213,7 @@ a.ed-btn-offer:focus-visible,
   border: 0;
   padding: 0;
   color: #15803D;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
@@ -225,7 +225,7 @@ a.ed-btn-offer:focus-visible,
   border: 0;
   padding: 0;
   color: var(--stock-out-text);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
@@ -234,7 +234,7 @@ a.ed-btn-offer:focus-visible,
 .ed-promo-badge {
   background-color: #FFB854;
   color: #16171A;
-  border-radius: 7px;
+  border-radius: 5px;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -246,7 +246,7 @@ a.ed-btn-offer:focus-visible,
   display: inline-block;
   background-color: #FFB854;
   color: #16171A;
-  border-radius: 6px;
+  border-radius: 5px;
   padding: 7px 14px;
   font-family: "Barlow Condensed", Impact, sans-serif;
   font-size: 18px;
@@ -284,7 +284,7 @@ a.ed-btn-offer:focus-visible,
   overflow: hidden;
   background: linear-gradient(135deg, #1B4965 0%, #245775 55%, #163A50 100%);
   border: 1px solid rgba(27, 73, 101, 0.35);
-  border-radius: 6px;
+  border-radius: 5px;
   transition: border-color 0.2s ease;
 }
 
@@ -332,7 +332,7 @@ a.ed-btn-offer:focus-visible,
 .ed-category-icon-wrap {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: 5px;
   background-color: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: #FFFFFF;
@@ -370,7 +370,7 @@ select:focus-visible {
 .ed-compare-bar {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  border-radius: 6px;
+  border-radius: 5px;
   box-shadow: 0 10px 30px rgba(18, 19, 22, 0.14);
 }
 
@@ -426,7 +426,7 @@ select:focus-visible {
   background-color: #EEF4FA;
   color: #1B4965;
   border: 1px solid #D5E4F2;
-  border-radius: 9999px;
+  border-radius: 5px;
   font-size: 12px;
   font-weight: 500;
   padding: 4px 10px;
@@ -442,7 +442,7 @@ select:focus-visible {
   min-width: 2.25rem;
   height: 2.25rem;
   padding: 0 0.75rem;
-  border-radius: 8px;
+  border-radius: 5px;
   border: 1px solid var(--border);
   background-color: var(--bg-surface);
   color: var(--text-primary);
@@ -554,7 +554,7 @@ select:focus-visible {
   gap: 0.35rem;
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 5px;
   background-color: var(--bg-surface);
   color: var(--text-primary);
   font-size: 13px;
@@ -576,7 +576,7 @@ select:focus-visible {
   padding: 0.3rem 0.75rem;
   background-color: #FFFFFF;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 0.78rem;
   line-height: 1.3;
   color: var(--text-secondary);
@@ -615,7 +615,7 @@ select:focus-visible {
 /* Barres de recherche : rectangle à coins légèrement arrondis */
 #home-search-input,
 #search-input {
-  border-radius: 6px;
+  border-radius: 5px;
 }
 
 /* Accueil : mosaïque asymétrique de catégories (Voitures et Bateaux en grand, tuiles carrées) */
@@ -673,3 +673,33 @@ select:focus-visible {
   .ed-cat-mosaic [data-open-category="helicoptere"] { grid-column: 7; grid-row: 1; }
   .ed-cat-mosaic [data-open-category="chantier"] { grid-column: 7; grid-row: 2; }
 }
+
+/* Guide : quel véhicule choisir */
+.ed-guide { max-width: none; }
+.ed-guide h1 { color: var(--text-primary); margin: 0 0 0.9rem 0; }
+.ed-guide h2 { font-family: "Barlow Condensed", Impact, sans-serif; font-weight: 700; font-size: 1.65rem; letter-spacing: 0.01em; color: var(--text-primary); margin: 2.25rem 0 0.7rem 0; scroll-margin-top: 1rem; }
+.ed-guide p, .ed-guide li { color: var(--text-secondary); line-height: 1.65; font-size: 1.0625rem; }
+.ed-guide p { margin: 0 0 0.8rem 0; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.ed-guide strong { color: var(--text-primary); }
+.ed-guide ul, .ed-guide ol { margin: 0 0 0.9rem 0; padding-left: 1.3rem; }
+.ed-guide ul { list-style: disc; }
+.ed-guide ol { list-style: decimal; }
+.ed-guide li { margin-bottom: 0.4rem; }
+.ed-guide a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }
+.ed-guide-lead { font-size: 1.15rem !important; }
+.ed-guide-toc { border: 1px solid var(--border); border-radius: 5px; padding: 1rem 1.25rem; margin: 1.25rem 0 0.5rem 0; background: var(--surface, #fff); }
+.ed-guide-toc-title { font-weight: 600; color: var(--text-primary) !important; margin-bottom: 0.4rem !important; text-align: left !important; }
+.ed-guide-toc ol { margin: 0; columns: 2; column-gap: 2rem; }
+.ed-guide-toc li { font-size: 1rem; margin-bottom: 0.25rem; break-inside: avoid; }
+@media (max-width: 639px) { .ed-guide-toc ol { columns: 1; } }
+.ed-guide-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 5px; }
+.ed-guide-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; min-width: 640px; }
+.ed-guide-table th { text-align: left; padding: 0.65rem 0.85rem; background: rgba(0,0,0,0.04); color: var(--text-primary); font-weight: 600; border-bottom: 1px solid var(--border); }
+.ed-guide-table td { padding: 0.65rem 0.85rem; vertical-align: top; color: var(--text-secondary); line-height: 1.55; border-bottom: 1px solid var(--border); }
+.ed-guide-table tr:last-child td { border-bottom: 0; }
+.ed-guide-table td:first-child { color: var(--text-primary); font-weight: 500; }
+.ed-guide-checklist { list-style: none !important; padding-left: 0 !important; }
+.ed-guide-checklist li::before { content: "☐ "; color: var(--cobalt); margin-right: 0.2rem; }
+.ed-guide-cta { margin-top: 1.25rem !important; }
+.ed-guide a.ed-btn-catalog { color: #fff; text-decoration: none; }
+.ed-guide-note { font-size: 0.9rem !important; color: var(--text-muted, #6b7280) !important; margin-top: 2rem !important; }

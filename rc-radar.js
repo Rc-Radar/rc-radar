@@ -513,7 +513,8 @@
           "echappement|resonateur|bougie|filtre a air|reservoir|" +
           "piece|pieces|spare|spares|upgrade|option parts|platine|bulkhead|spur gear|" +
           "helice|helices|pales|canopy|bulle|fuselage seul|aile de rechange|train d'atterrissage|" +
-          "gouvernail|safran|arbre d'helice|coque nue|peinture|bombe|huile|graisse|outil|tournevis|sac|valise|mallette|etui" +
+          "gouvernail|safran|arbre d'helice|coque nue|peinture|bombe|huile|graisse|outil|tournevis|sac|valise|mallette|etui|" +
+          "adaptateur|adaptateurs|adapter|filtre|filtres|cable|cables|housse|sacoche|dragonne|protege helices|protege-helices|protecteur|support smartphone|support tablette|carte sd|microsd|pare-soleil|kit de nettoyage|rallonge|connecteur|connecteurs" +
         ")\\b"
       );
       if (partPattern.test(title)) {
@@ -823,28 +824,32 @@
     },
 
     classifyTerreSub(m) {
-      const styleNorm = CatalogService.normalizeText(m.style || "");
-      const txt = CatalogService.normalizeText(`${m.style || ""} ${m.brand || ""} ${m.model || ""}`);
+      // Le titre (marque + modèle) prime ; le champ "style" ne sert qu'en secours.
+      const titleTxt = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+      const styleTxt = CatalogService.normalizeText(m.style || "");
+      return this.classifyTerreText(titleTxt) || this.classifyTerreText(styleTxt) || "voiture";
+    },
+    classifyTerreText(txt) {
+      if (!txt) return null;
       if (/\b(moto|motocross|supermoto|promoto|dirt bike|superbike)\b/.test(txt)) return "moto";
 
-      const isCarOrOffroadStyle = /\b(crawler|crawlers|truggy|truggies|buggy|buggies|monster truck|stadium truck|short course|desert truck|drift|touring|piste|rallye|rally|basher|voiture)\b/.test(styleNorm);
-      const isCarOrOffroadModel = /\b(crawler|crawlers|truggy|truggies|buggy|buggies|monster truck|stadium truck|short course|desert truck|trx-4|trx4|trx-6|trx6|scx10|scx24|capra|kraton|talion|sledge|maxx|x-maxx|e-revo|rustler)\b/.test(txt);
-      if (isCarOrOffroadStyle || isCarOrOffroadModel) {
+      if (/\b(crawler|crawlers|truggy|truggies|buggy|buggies|monster truck|stadium truck|short course|desert truck|drift|touring|piste|rallye|rally|basher|voiture|trx-4|trx4|trx-6|trx6|scx10|scx24|capra|kraton|talion|sledge|maxx|x-maxx|e-revo|rustler)\b/.test(txt)) {
         return "voiture";
       }
 
-      const isConstructionOrDump = /\b(chantier|camion benne|camions bennes|benne|bennes|tombereau|tombereaux|dumper|dump truck|articule|a40g|a60h|toupie|betonniere|camion grue|camion-grue|grue|crane|pelleteuse|excavatrice|excavator|chargeuse|wheel loader|bulldozer|bouteur|tractopelle|niveleuse|compacteur|rouleau compresseur|chariot elevateur|forklift|chenillard|foreuse|huina)\b/.test(txt);
-      const hasTractorWord = /\btracteur(s)?\b/.test(txt);
-      const isRoadTractor = /\btracteur(s)? routier(s)?\b/.test(txt);
-      if (isConstructionOrDump || (hasTractorWord && !isRoadTractor)) {
-        return "chantier";
-      }
+      // Engins de travaux : machines et bennes
+      const isMachine = /\b(chantier|camion benne|camions bennes|benne|bennes|tombereau|tombereaux|dumper|dump truck|articule|a40g|a60h|toupie|betonniere|camion grue|camion-grue|grue|crane|pelleteuse|excavatrice|excavator|chargeuse|wheel loader|bulldozer|bouteur|tractopelle|niveleuse|compacteur|rouleau compresseur|chariot elevateur|forklift|chenillard|foreuse)\b/.test(txt);
+      if (isMachine) return "chantier";
 
-      if (/\b(camion|camions|semi-remorque|tracteur routier|tracteurs routiers|poids lourd|race truck|hauler|scania|man tgx|man tgs|actros|volvo fh|peterbilt|kenworth|freightliner|buggyra)\b/.test(txt)) {
+      // Camions routiers, tracteurs routiers et toutes les remorques / semi-remorques
+      if (/\b(camion|camions|semi-remorque|semi remorque|semi-remorques|remorque|remorques|trailer|plateau|porte-engins|porte engins|porte-char|tracteur routier|tracteurs routiers|poids lourd|race truck|hauler|scania|man tgx|man tgs|man tga|actros|volvo fh|peterbilt|kenworth|freightliner|buggyra|unimog)\b/.test(txt)) {
         return "camion";
       }
 
-      return "voiture";
+      // Tracteurs agricoles / autres tracteurs
+      if (/\btracteur(s)?\b/.test(txt)) return "chantier";
+
+      return null;
     },
     classifyAirSub(m) {
       const txt = CatalogService.normalizeText(`${m.style || ""} ${m.brand || ""} ${m.model || ""}`);
@@ -1166,7 +1171,7 @@
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-display text-xl font-bold leading-tight text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-sm" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-display text-xl font-bold leading-tight text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
             <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none ${best.hasDiscount ? "text-[#FFB854]" : "text-[#16171A]"}">
@@ -1209,7 +1214,7 @@
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-display text-xl font-bold leading-tight text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-sm" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-display text-xl font-bold leading-tight text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
             <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none text-[#FFB854]">
@@ -1250,9 +1255,9 @@
     subEl.textContent = [m.sku ? `Réf. ${m.sku}` : null, `${m.offers.length} offre(s) comparée(s)`].filter(Boolean).join(" · ");
 
     const equipBadge = (val, label) => {
-      if (val === true) return `<span class="ed-equip-yes text-xs px-2.5 py-1 rounded-[6px] font-medium">✓ ${label} incluse</span>`;
-      if (val === false) return `<span class="ed-equip-no text-xs px-2.5 py-1 rounded-[6px] font-medium">✕ ${label} non incluse</span>`;
-      return `<span class="ed-equip-unknown text-xs px-2.5 py-1 rounded-[6px]">${label} : à vérifier</span>`;
+      if (val === true) return `<span class="ed-equip-yes text-xs px-2.5 py-1 rounded-[5px] font-medium">✓ ${label} incluse</span>`;
+      if (val === false) return `<span class="ed-equip-no text-xs px-2.5 py-1 rounded-[5px] font-medium">✕ ${label} non incluse</span>`;
+      return `<span class="ed-equip-unknown text-xs px-2.5 py-1 rounded-[5px]">${label} : à vérifier</span>`;
     };
 
     const best = m.offers[0];
@@ -1314,7 +1319,7 @@
                   type="button"
                   data-detail-thumb="${escapeHtml(imgUrl)}"
                   title="${escapeHtml(shopTitle)}"
-                  class="w-14 h-14 p-1 rounded-[6px] border ${idx === 0 ? "border-[#1B4965] ring-1 ring-[#1B4965]" : "border-[var(--border)] hover:border-[var(--border-strong)]"} bg-[#F4F7FB] shrink-0 flex items-center justify-center overflow-hidden"
+                  class="w-14 h-14 p-1 rounded-[5px] border ${idx === 0 ? "border-[#1B4965] ring-1 ring-[#1B4965]" : "border-[var(--border)] hover:border-[var(--border-strong)]"} bg-[#F4F7FB] shrink-0 flex items-center justify-center overflow-hidden"
                 >
                   <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(shopTitle)}" loading="lazy" referrerpolicy="no-referrer" class="max-h-full max-w-full object-contain mix-blend-multiply" onerror="this.closest('button').style.display='none'" />
                 </button>
@@ -1335,7 +1340,7 @@
             <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3 flex-wrap">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  ${i === 0 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#1B4965] text-white">Meilleure offre</span>` : ""}
+                  ${i === 0 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-[5px] bg-[#1B4965] text-white">Meilleure offre</span>` : ""}
                   ${o.in_stock === true ? `<span class="ed-stock-badge">En stock</span>` : `<span class="ed-stock-out">Rupture</span>`}
                 </div>
                 <div class="text-xs ed-dim mt-1">
@@ -1665,7 +1670,7 @@
       return;
     }
     itemsEl.innerHTML = selected.map((m) => `
-      <div class="flex items-center gap-2 bg-[var(--bg-page)] border border-[var(--border)] rounded-[6px] pl-3.5 pr-2.5 py-1 max-w-[185px]">
+      <div class="flex items-center gap-2 bg-[var(--bg-page)] border border-[var(--border)] rounded-[5px] pl-3.5 pr-2.5 py-1 max-w-[185px]">
         <span class="text-xs font-medium truncate">${escapeHtml(m.model)}</span>
         <button type="button" data-compare-remove="${escapeHtml(m.id)}" class="text-xs ed-dim hover:text-[var(--text-primary)]">✕</button>
       </div>
@@ -1699,7 +1704,7 @@
                 const title = getDisplayTitle(m);
                 return `
                   <th class="py-2.5 px-3 align-top min-w-[200px]">
-                    <div data-compare-img-stage data-img-src="${escapeHtml(m._primaryImg || "")}" class="relative w-full h-32 sm:h-36 bg-[#F4F7FB] border border-[var(--border)] rounded-[8px] flex items-center justify-center mb-2.5 overflow-hidden">
+                    <div data-compare-img-stage data-img-src="${escapeHtml(m._primaryImg || "")}" class="relative w-full h-32 sm:h-36 bg-[#F4F7FB] border border-[var(--border)] rounded-[5px] flex items-center justify-center mb-2.5 overflow-hidden">
                       ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply scale-[1.55] transition-transform duration-150", "text-[11px] font-normal ed-dim")}
                     </div>
                     <div class="font-display text-lg font-bold leading-snug">${escapeHtml(title)}</div>
@@ -2188,9 +2193,9 @@
       if (state.isLoading) {
         dealsGrid.innerHTML = Array.from({ length: 4 }).map(() => `
           <div class="ed-surface h-80 p-4 animate-pulse space-y-3">
-            <div class="w-full h-40 bg-[var(--bg-subtle)] rounded"></div>
-            <div class="h-5 bg-[var(--bg-subtle)] rounded w-3/4"></div>
-            <div class="h-6 bg-[var(--bg-subtle)] rounded w-1/3"></div>
+            <div class="w-full h-40 bg-[var(--bg-subtle)] rounded-[5px]"></div>
+            <div class="h-5 bg-[var(--bg-subtle)] rounded-[5px] w-3/4"></div>
+            <div class="h-6 bg-[var(--bg-subtle)] rounded-[5px] w-1/3"></div>
           </div>
         `).join("");
         dealsEmpty.classList.add("hidden");
@@ -2230,9 +2235,9 @@
         loadingEl.classList.remove("hidden");
         loadingEl.innerHTML = Array.from({ length: 6 }).map(() => `
           <div class="ed-surface h-80 p-4 animate-pulse space-y-3">
-            <div class="w-full h-40 bg-[var(--bg-subtle)] rounded"></div>
-            <div class="h-5 bg-[var(--bg-subtle)] rounded w-3/4"></div>
-            <div class="h-6 bg-[var(--bg-subtle)] rounded w-1/3"></div>
+            <div class="w-full h-40 bg-[var(--bg-subtle)] rounded-[5px]"></div>
+            <div class="h-5 bg-[var(--bg-subtle)] rounded-[5px] w-3/4"></div>
+            <div class="h-6 bg-[var(--bg-subtle)] rounded-[5px] w-1/3"></div>
           </div>
         `).join("");
       }
@@ -2514,7 +2519,7 @@
         <div class="flex items-center gap-2.5 flex-wrap">
           <button id="mobile-filters-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-sidebar" class="md:hidden ed-btn h-10 px-3.5 text-sm font-medium inline-flex items-center gap-1.5">
             <span>Filtres</span>
-            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1B4965] text-white rounded-[6px] font-semibold leading-none">0</span>
+            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1B4965] text-white rounded-[5px] font-semibold leading-none">0</span>
           </button>
           <button id="favorites-toggle-btn" type="button" class="ed-btn h-10 px-3 text-sm font-medium inline-flex items-center gap-1.5" aria-pressed="false">
             <span>Favoris</span>
@@ -2542,7 +2547,7 @@
         <button
           id="clear-search-btn"
           type="button"
-          class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 items-center justify-center rounded-md ed-muted hover:opacity-80 text-sm"
+          class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 items-center justify-center rounded-[5px] ed-muted hover:opacity-80 text-sm"
           aria-label="Effacer la recherche"
         >✕</button>
       </div>
@@ -2611,19 +2616,19 @@
                 <div class="ed-filter-section-title">Disponibilité &amp; Inclus</div>
                 <div class="space-y-2.5 text-sm">
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-stock" type="checkbox" class="w-4 h-4 rounded accent-[#1B4965]" />
+                    <input id="filter-stock" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
                     <span>En stock uniquement</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-battery" type="checkbox" class="w-4 h-4 rounded accent-[#1B4965]" />
+                    <input id="filter-battery" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
                     <span>Batterie incluse</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded accent-[#1B4965]" />
+                    <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
                     <span>Chargeur inclus</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded accent-[#1B4965]" />
+                    <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
                     <span>Pièces uniquement</span>
                   </label>
                 </div>
@@ -2711,16 +2716,16 @@
           <div class="ed-compare-bar px-5 sm:px-6 py-3 flex items-center justify-between gap-4 sm:gap-6 min-w-[260px] sm:min-w-[460px]">
             <div id="compare-bar-items" class="hidden sm:flex items-center gap-2.5 flex-1"></div>
             <div class="flex items-center gap-3.5 shrink-0 ml-auto">
-              <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-[6px] inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
+              <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-[5px] inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
                 <span>Comparer</span>
-                <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-[6px] font-bold leading-none">0</span>
+                <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-[5px] font-bold leading-none">0</span>
               </button>
               <button id="compare-bar-clear-btn" type="button" class="hidden text-xs sm:text-sm ed-muted hover:text-[var(--text-primary)] underline underline-offset-4 whitespace-nowrap pr-1">Vider</button>
             </div>
           </div>
         </aside>
 
-        <a id="floating-back-home-btn" href="${escapeHtml(BASE_HREF)}" aria-label="Retourner à l'accueil" class="hidden md:hidden fixed top-3 left-4 z-40 bg-white/95 backdrop-blur-sm border border-[var(--border-strong)] shadow-md hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] h-11 px-4 rounded-[8px] text-base font-semibold inline-flex items-center gap-2 transition-all duration-150">
+        <a id="floating-back-home-btn" href="${escapeHtml(BASE_HREF)}" aria-label="Retourner à l'accueil" class="hidden md:hidden fixed top-3 left-4 z-40 bg-white/95 backdrop-blur-sm border border-[var(--border-strong)] shadow-md hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] h-11 px-4 rounded-[5px] text-base font-semibold inline-flex items-center gap-2 transition-all duration-150">
           <span aria-hidden="true" class="text-lg leading-none">←</span>
           <span>Accueil</span>
         </a>
