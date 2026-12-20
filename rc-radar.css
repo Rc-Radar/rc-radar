@@ -698,8 +698,20 @@ select:focus-visible {
 .ed-guide-table td { padding: 0.65rem 0.85rem; vertical-align: top; color: var(--text-secondary); line-height: 1.55; border-bottom: 1px solid var(--border); }
 .ed-guide-table tr:last-child td { border-bottom: 0; }
 .ed-guide-table td:first-child { color: var(--text-primary); font-weight: 500; }
-.ed-guide-checklist { list-style: none !important; padding-left: 0 !important; }
-.ed-guide-checklist li::before { content: "☐ "; color: var(--cobalt); margin-right: 0.2rem; }
+
+
 .ed-guide-cta { margin-top: 1.25rem !important; }
 .ed-guide a.ed-btn-catalog { color: #fff; text-decoration: none; }
 .ed-guide-note { font-size: 0.9rem !important; color: var(--text-muted, #6b7280) !important; margin-top: 2rem !important; }
+
+/* Guide : listes justifiées aussi (sommaire et tableau restent alignés à gauche) */
+.ed-guide li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.ed-guide-toc li, .ed-guide-table td { text-align: left; -webkit-hyphens: none; hyphens: none; }
+
+/* Guide : checklist à cases et encadré danger */
+.ed-guide ul.ed-guide-checklist { list-style: none; padding-left: 0; }
+.ed-guide ul.ed-guide-checklist li::before { content: "☐"; color: var(--cobalt); margin-right: 0.5rem; }
+.ed-guide-danger { display: flex; gap: 0.9rem; align-items: flex-start; margin: 1.25rem 0 0.5rem 0; padding: 1rem 1.15rem; border: 1px solid #C62828; border-left-width: 5px; border-radius: 5px; background: #FDECEA; }
+.ed-guide-danger-icon { width: 2rem; height: 2rem; flex-shrink: 0; color: #C62828; margin-top: 0.1rem; }
+.ed-guide-danger p { margin: 0; color: #3b1a18; }
+.ed-guide-danger .ed-guide-danger-title { font-weight: 700; font-size: 1.1rem; color: #B71C1C; margin-bottom: 0.35rem; text-align: left; }
