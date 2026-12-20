@@ -1057,9 +1057,22 @@
   }
 
   function getDisplayTitle(m) {
-    return m.brand && m.model.toLowerCase().indexOf(m.brand.toLowerCase()) !== 0
-      ? `${m.brand} ${m.model}`
-      : m.model;
+    let brand = String(m.brand || "").trim();
+    let model = String(m.model || "").trim();
+    // Marque absente ou "Non renseigné" : on n'affiche pas ce mot
+    if (/^(non renseign[eé]e?|inconnue?|n\/a|na|unknown|-+)$/i.test(brand)) brand = "";
+    // Marque répétée en fin de titre (ex. "... 1/14 TAMIYA")
+    if (brand.length > 2) {
+      const tail = new RegExp("\\s+" + brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*$", "i");
+      if (tail.test(model) && model.toLowerCase().indexOf(brand.toLowerCase()) === 0) {
+        model = model.replace(tail, "").trim();
+      }
+    }
+    // Préfixe "Non renseigné" collé au titre
+    model = model.replace(/^non renseign[eé]e?\s+/i, "");
+    return brand && model.toLowerCase().indexOf(brand.toLowerCase()) !== 0
+      ? `${brand} ${model}`
+      : model;
   }
 
   window.__rcHandleImgError = function (imgEl) {
@@ -1166,17 +1179,17 @@
         <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
           ${buildProductImgHtml(m, title, "max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply", "text-xs ed-dim")}
           ${best.hasDiscount ? `<div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>` : ""}
-          <div class="absolute top-3 right-3">
-            ${stockBadge}
-          </div>
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-display text-xl font-bold leading-tight text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-semibold leading-snug text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
-            <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none ${best.hasDiscount ? "text-[#FFB854]" : "text-[#16171A]"}">
-              ${escapeHtml(formatPrice(best.price_eur))}
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none tabular-nums ${best.hasDiscount ? "text-[#FFB854]" : "text-[#16171A]"}">
+                ${escapeHtml(formatPrice(best.price_eur))}
+              </div>
+              ${stockBadge}
             </div>
             ${best.hasDiscount ? `<div class="text-sm ed-dim line-through leading-tight">${escapeHtml(formatPrice(best.old_price_eur))}</div>` : ""}
             <div class="text-xs ed-muted leading-snug truncate pt-0.5">${escapeHtml(subInfoText)}</div>
@@ -1211,15 +1224,17 @@
         <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
           ${buildProductImgHtml(m, title, "max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply", "text-xs ed-dim")}
           <div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>
-          <div class="absolute top-3 right-3"><span class="ed-stock-badge">En stock</span></div>
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-display text-xl font-bold leading-tight text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-semibold leading-snug text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
-            <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none text-[#FFB854]">
-              ${escapeHtml(formatPrice(best.price_eur))}
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none tabular-nums text-[#FFB854]">
+                ${escapeHtml(formatPrice(best.price_eur))}
+              </div>
+              <span class="ed-stock-badge">En stock</span>
             </div>
             <div class="text-sm ed-dim line-through leading-tight">${escapeHtml(formatPrice(best.old_price_eur))}</div>
             <div class="text-xs font-medium leading-snug truncate pt-0.5" style="color:#1E5631;">Économie : ${escapeHtml(formatPrice(best.savingsEur))} · ${escapeHtml(best.shop)}</div>

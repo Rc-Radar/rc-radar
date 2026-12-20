@@ -250,10 +250,10 @@ a.ed-btn-offer:focus-visible,
   border-radius: 5px;
   padding: 7px 14px;
   font-family: "Barlow Condensed", Impact, sans-serif;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   line-height: 1.1;
 }
 
@@ -412,10 +412,10 @@ select:focus-visible {
 }
 
 .ed-filter-section-title {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: #1B4965;
   margin-bottom: 0.5rem;
 }
@@ -778,3 +778,12 @@ select:focus-visible {
   }
   .ed-racing-hero-text > div:last-child a span.hidden { display: inline !important; }
 }
+
+/* Guide : lignes de lecture limitées à environ 80 caractères (tableau et encadré gardent la pleine largeur) */
+.ed-guide-lead,
+.ed-guide section > p,
+.ed-guide section > ul,
+.ed-guide section > ol,
+.ed-guide > .ed-guide-note { max-width: 44rem; }
+.ed-guide h1 { max-width: 44rem; }
+.ed-guide .ed-guide-danger p { max-width: 44rem; }
