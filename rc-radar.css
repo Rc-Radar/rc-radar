@@ -143,34 +143,34 @@ select.ed-control {
   width: 100%;
   min-height: 44px;
   padding: 0.625rem 0.875rem;
-  background-color: #FF7A1A;
-  border: none;
+  background-color: transparent;
+  border: 1.5px solid var(--cobalt);
   border-radius: 0;
-  color: #0A2463;
-  font-weight: 700;
+  color: var(--cobalt);
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
   line-height: 1.25;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .ed-btn-offer:hover {
-  background-color: #FF9340;
-  color: #0A2463;
+  background-color: var(--cobalt);
+  color: #FFFFFF;
   text-decoration: none;
 }
 
 .ed-btn-offer-disabled,
 .ed-btn-offer-disabled:hover {
-  background-color: #FF7A1A;
-  color: #0A2463;
+  background-color: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-muted);
   cursor: not-allowed;
-  opacity: 0.9;
 }
 
 a.ed-btn-offer:focus-visible,
 .ed-btn-offer:focus-visible {
-  outline: 3px solid #0A2463;
+  outline: 3px solid var(--cobalt);
   outline-offset: 2px;
 }
 
@@ -778,12 +778,3 @@ select:focus-visible {
   }
   .ed-racing-hero-text > div:last-child a span.hidden { display: inline !important; }
 }
-
-/* Guide : lignes de lecture limitées à environ 80 caractères (tableau et encadré gardent la pleine largeur) */
-.ed-guide-lead,
-.ed-guide section > p,
-.ed-guide section > ul,
-.ed-guide section > ol,
-.ed-guide > .ed-guide-note { max-width: 44rem; }
-.ed-guide h1 { max-width: 44rem; }
-.ed-guide .ed-guide-danger p { max-width: 44rem; }

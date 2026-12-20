@@ -529,6 +529,11 @@
       if (startsWithComponent && !hasCompleteKitMarker) {
         return true;
       }
+      // Remorque ou semi-remorque vendue seule : c'est un accessoire, pas un camion complet
+      const trailerOnly = /^(?:[a-z0-9.\-]+\s+){0,2}(semi[ -]?remorques?|remorques?|pole trailer|trailer)\b/.test(rawModelName);
+      if (trailerOnly && !hasCompleteKitMarker) {
+        return true;
+      }
       const brandThenComponent = /^[a-z0-9-]+\s+(moteur|variateur|esc|servo|servomoteur|batterie|accu|lipo|lihv|chargeur|recepteur|emetteur|gyro|vtx)\b/.test(
         rawModelName
       );
