@@ -795,3 +795,11 @@ select:focus-visible {
   .ed-guide-toc-side ol { columns: 1; padding-left: 1.4rem; list-style: decimal; }
   .ed-guide-toc-side a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }
 }
+
+/* Pied de page : liens de catégories en bleu cliquable, zones tactiles confortables sur téléphone */
+.ed-footer-cat-list a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }
+.ed-footer-cat-list a[aria-current="page"] { color: var(--text-primary); }
+@media (max-width: 639px) {
+  .ed-footer-cat-list { column-gap: 1rem !important; row-gap: 0 !important; }
+  .ed-footer-cat-list a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.95rem; }
+}

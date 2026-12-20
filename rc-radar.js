@@ -1280,16 +1280,10 @@
     if (!m) return;
     state.activeDetailModelId = modelId;
 
-    const badgesEl = document.getElementById("detail-drawer-badges");
     const titleEl = document.getElementById("detail-drawer-title");
     const subEl = document.getElementById("detail-drawer-subtitle");
     const bodyEl = document.getElementById("detail-drawer-body");
 
-    badgesEl.innerHTML = `
-      <span class="text-[11px] font-medium px-2 py-0.5 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-[5px] ed-muted">${escapeHtml(m.category)}</span>
-      ${m.style ? `<span class="text-[11px] font-medium px-2 py-0.5 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-[5px] ed-muted">${escapeHtml(m.style)}</span>` : ""}
-      ${m.kit_type ? `<span class="text-[11px] font-semibold px-2 py-0.5 bg-[#16171A] text-white rounded-[5px]">${escapeHtml(m.kit_type)}</span>` : ""}
-    `;
     titleEl.textContent = getDisplayTitle(m);
     subEl.textContent = [m.sku ? `Réf. ${m.sku}` : null, `${m.offers.length} offre(s) comparée(s)`].filter(Boolean).join(" · ");
 
@@ -2773,11 +2767,10 @@
           <div id="detail-drawer-panel" class="ed-drawer-panel w-full max-w-2xl h-full flex flex-col">
             <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-start justify-between gap-3 shrink-0 bg-[var(--bg-surface)]">
               <div class="min-w-0">
-                <div id="detail-drawer-badges" class="flex items-center gap-2 mb-1"></div>
                 <h2 id="detail-drawer-title" class="font-display text-2xl font-bold leading-snug"></h2>
                 <p id="detail-drawer-subtitle" class="text-xs ed-dim mt-0.5"></p>
               </div>
-              <button id="detail-drawer-close-btn" type="button" class="ed-btn px-3 py-1.5 text-xs shrink-0" aria-label="Fermer la fiche">Fermer ✕</button>
+              <button id="detail-drawer-close-btn" type="button" class="ed-btn px-3.5 py-1.5 text-[13.25px] shrink-0" aria-label="Fermer la fiche">Fermer ✕</button>
             </div>
             <div id="detail-drawer-body" class="p-4 overflow-y-auto flex-1 space-y-2.5 bg-[var(--bg-page)]"></div>
           </div>
