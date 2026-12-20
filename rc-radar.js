@@ -1080,6 +1080,23 @@
       : model;
   }
 
+  // Titre allégé pour les cartes : retire la référence placée après un tiret en fin de titre
+  // (ex. "… RTR noir - FTX5493BK"). Le titre complet reste affiché dans la fiche détail.
+  function getCardTitle(m) {
+    const full = getDisplayTitle(m);
+    const match = full.match(/^(.*\S)\s+[-\u2013\u2014]\s+([A-Za-z0-9][A-Za-z0-9._\/-]{2,24})\s*$/);
+    if (!match) return full;
+    const head = match[1];
+    const ref = match[2];
+    const hasDigit = /\d/.test(ref);
+    const hasLetter = /[A-Za-z]/.test(ref);
+    const looksLikeRef = hasDigit && (hasLetter || /^\d{5,}$/.test(ref));
+    // Caractéristiques à ne jamais retirer : échelle, éléments, roues motrices, unités, dimensions
+    const isSpec = /^(\d+\/\d+|\d+s|\d+wd|\d+x\d+|\d+(?:[.,]\d+)?(?:km\/h|mah|v|g|kg|mm|cm|ghz|mhz|ch|cc|w|a|po|pouces?|voies?|canaux))$/i.test(ref);
+    if (!looksLikeRef || isSpec || head.length < 8) return full;
+    return head;
+  }
+
   window.__rcHandleImgError = function (imgEl) {
     if (!imgEl) return;
     let fallbacks = [];
@@ -1165,7 +1182,7 @@
     const isFav = state.favorites.includes(m.id);
     const isComp = state.compareIds.includes(m.id);
     const isDetailsOpen = state.activeDetailModelId === m.id;
-    const title = getDisplayTitle(m);
+    const title = getCardTitle(m);
 
     const stockBadge = best.in_stock === true
       ? `<span class="ed-stock-badge">En stock</span>`
@@ -1187,7 +1204,7 @@
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-sans text-[1.05rem] font-semibold leading-snug text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#4E5157] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
             <div class="flex items-baseline justify-between gap-2">
@@ -1222,7 +1239,7 @@
     const isFav = state.favorites.includes(m.id);
     const isComp = state.compareIds.includes(m.id);
     const isDetailsOpen = state.activeDetailModelId === m.id;
-    const title = getDisplayTitle(m);
+    const title = getCardTitle(m);
 
     return `
       <article class="ed-surface h-full overflow-hidden flex flex-col cursor-pointer transition-all hover:border-[var(--border-strong)] hover:shadow-md ${isDetailsOpen ? "ring-2 ring-[var(--text-primary)]" : ""}" data-model-id="${escapeHtml(m.id)}">
@@ -1232,7 +1249,7 @@
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-sans text-[1.05rem] font-semibold leading-snug text-[#16171A] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#4E5157] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
             <div class="flex items-baseline justify-between gap-2">
