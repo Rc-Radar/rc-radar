@@ -1047,6 +1047,7 @@
     const cap = phrase.charAt(0).toUpperCase() + phrase.slice(1);
     const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     setText("header-shop-count", phrase.toUpperCase());
+    setText("home-reassure-count", cap);
     setText("footer-shop-count", phrase);
     setText("footer-shops-btn", cap);
     setText("shops-modal-title", `${cap} suivies`);
@@ -1199,7 +1200,7 @@
     return `
       <article class="ed-surface h-full overflow-hidden flex flex-col cursor-pointer transition-all hover:border-[var(--border-strong)] hover:shadow-md ${isDetailsOpen ? "ring-2 ring-[var(--text-primary)]" : ""}" data-model-id="${escapeHtml(m.id)}">
         <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
-          ${buildProductImgHtml(m, title, "max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply", "text-xs ed-dim")}
+          ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply", "text-xs ed-dim")}
           ${best.hasDiscount ? `<div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>` : ""}
         </div>
 
@@ -1244,7 +1245,7 @@
     return `
       <article class="ed-surface h-full overflow-hidden flex flex-col cursor-pointer transition-all hover:border-[var(--border-strong)] hover:shadow-md ${isDetailsOpen ? "ring-2 ring-[var(--text-primary)]" : ""}" data-model-id="${escapeHtml(m.id)}">
         <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
-          ${buildProductImgHtml(m, title, "max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply", "text-xs ed-dim")}
+          ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply", "text-xs ed-dim")}
           <div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>
         </div>
 

@@ -778,3 +778,20 @@ select:focus-visible {
   }
   .ed-racing-hero-text > div:last-child a span.hidden { display: inline !important; }
 }
+
+
+/* Accueil : phrase de réassurance sous la barre de recherche */
+.ed-home-reassure { margin: 0.6rem 0 0 0; font-size: 0.98rem; color: var(--text-secondary); }
+
+/* Guide : texte à largeur de lecture, sommaire cliquable à droite sur grand écran */
+.ed-guide-toc-col { display: none; }
+@media (min-width: 1024px) {
+  .ed-guide-main { max-width: 46rem; }
+}
+@media (min-width: 1280px) {
+  .ed-guide-toc-inline { display: none; }
+  .ed-guide-toc-col { display: block; position: sticky; top: 1rem; width: 17rem; flex-shrink: 0; align-self: flex-start; margin-left: 2rem; }
+  .ed-guide-toc-side { margin: 0; }
+  .ed-guide-toc-side ol { columns: 1; padding-left: 1.4rem; list-style: decimal; }
+  .ed-guide-toc-side a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }
+}
