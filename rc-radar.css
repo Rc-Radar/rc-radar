@@ -4,13 +4,13 @@
   --bg-subtle: #F2F2EE;
   --border: #E2E2DE;
   --border-strong: #C9C9C2;
-  --text-primary: #16171A;
-  --text-secondary: #4E5157;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
   --text-muted: #5E6168;
-  --accent-red: #FFB854;
-  --accent-red-hover: #F0A53A;
-  --cobalt: #0047AB;
-  --cobalt-hover: #003580;
+  --accent-red: #FACC15;
+  --accent-red-hover: #EAB308;
+  --cobalt: #1D4ED8;
+  --cobalt-hover: #1E40AF;
   --stock-ok-bg: #DCFCE7;
   --stock-ok-text: #166534;
   --stock-out-bg: #F3F3F0;
@@ -181,8 +181,8 @@ a.ed-btn-offer:focus-visible,
 }
 
 .ed-btn-petrol {
-  background-color: #1B4965;
-  border: 1px solid #1B4965;
+  background-color: var(--cobalt);
+  border: 1px solid var(--cobalt);
   border-radius: 5px;
   color: #FFFFFF;
   font-weight: 500;
@@ -213,7 +213,7 @@ a.ed-btn-offer:focus-visible,
   background: none;
   border: 0;
   padding: 0;
-  color: #15803D;
+  color: #047857;
   font-size: 19px;
   font-weight: 600;
   line-height: 1.2;
@@ -233,8 +233,8 @@ a.ed-btn-offer:focus-visible,
 }
 
 .ed-promo-badge {
-  background-color: #FFB854;
-  color: #16171A;
+  background-color: #FACC15;
+  color: #0F172A;
   border-radius: 5px;
   font-size: 16px;
   font-weight: 700;
@@ -245,8 +245,8 @@ a.ed-btn-offer:focus-visible,
 
 .ed-deal-pill-red {
   display: inline-block;
-  background-color: #FFB854;
-  color: #16171A;
+  background-color: #FACC15;
+  color: #0F172A;
   border-radius: 5px;
   padding: 7px 14px;
   font-family: "Barlow Condensed", Impact, sans-serif;
@@ -283,8 +283,8 @@ a.ed-btn-offer:focus-visible,
 .ed-category-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #1B4965 0%, #245775 55%, #163A50 100%);
-  border: 1px solid rgba(27, 73, 101, 0.35);
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #0B1220 100%);
+  border: 1px solid rgba(15, 23, 42, 0.35);
   border-radius: 0;
   transition: border-color 0.2s ease;
 }
@@ -416,7 +416,7 @@ select:focus-visible {
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: #1B4965;
+  color: #0F172A;
   margin-bottom: 0.5rem;
 }
 
@@ -425,7 +425,7 @@ select:focus-visible {
   align-items: center;
   gap: 0.375rem;
   background-color: #EEF4FA;
-  color: #1B4965;
+  color: var(--cobalt);
   border: 1px solid #D5E4F2;
   border-radius: 5px;
   font-size: 12px;
@@ -461,8 +461,8 @@ select:focus-visible {
 }
 
 .ed-page-btn-active {
-  background-color: #1B4965;
-  border-color: #1B4965;
+  background-color: var(--cobalt);
+  border-color: var(--cobalt);
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -724,8 +724,8 @@ select:focus-visible {
   color: #FFFFFF;
 }
 #back-home-btn.ed-btn:hover, #back-home-btn-mobile:hover, .ed-back-btn:hover {
-  background-color: #003A8F;
-  border-color: #003A8F;
+  background-color: #1E40AF;
+  border-color: #1E40AF;
   color: #FFFFFF;
 }
 .ed-back-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; height: 3rem; padding: 0 1rem; font-size: 1rem; font-weight: 600; border: 1px solid var(--cobalt); border-radius: 5px; text-decoration: none; }
@@ -803,3 +803,57 @@ select:focus-visible {
   .ed-footer-cat-list { column-gap: 1rem !important; row-gap: 0 !important; }
   .ed-footer-cat-list a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.95rem; }
 }
+
+
+/* Prix : JetBrains Mono, pastille jaune pour les prix promo */
+.ed-price { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; font-size: 1.45rem; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #0F172A; }
+.ed-price-sm { font-size: 1.15rem; }
+.ed-price-promo { display: inline-block; background-color: #FACC15; color: #0F172A; padding: 0.12rem 0.5rem; }
+
+/* ===== Accueil : barre fine (index.html) ===== */
+.ed-topbar { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; color: #0F172A; }
+.ed-topbar-inner { min-height: 3.75rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.ed-topbar-title { font-size: 1.7rem; color: #0F172A; white-space: nowrap; margin: 0; }
+.ed-topbar-search { display: none; }
+@media (min-width: 768px) { .ed-topbar-search { display: flex; } }
+.ed-topbar-search.is-off { display: none !important; }
+.ed-topbar-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1rem;
+  border: 1.5px solid var(--cobalt); border-radius: 5px; background: transparent; color: var(--cobalt);
+  font-size: 1rem; font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer;
+}
+.ed-topbar-btn:hover { background: var(--cobalt); color: #FFFFFF; }
+.ed-topbar-btn:focus-visible, .ed-topbar-logo:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .ed-topbar-inner { min-height: 3.5rem; }
+  .ed-topbar-btn { min-height: 2.5rem; padding: 0 0.8rem; font-size: 0.95rem; }
+}
+
+/* ===== Accueil : phrase « Je cherche… » (téléphone) ===== */
+.ed-home-reassure { margin: 0.75rem 0 0.6rem 0; }
+.ed-phrase { display: block; padding: 0.5rem 0 0.25rem 0; }
+.ed-phrase-sentence {
+  margin: 0; font-family: "Barlow Condensed", Impact, sans-serif; font-weight: 700;
+  font-size: 2.15rem; line-height: 1.32; color: #0F172A;
+}
+.ed-phrase-field { position: relative; display: inline-block; max-width: 100%; margin: 0 0.1rem; }
+.ed-phrase-label {
+  display: inline-block; max-width: 100%; color: var(--cobalt); border-bottom: 3px solid var(--cobalt);
+  padding: 0 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom;
+}
+.ed-phrase-label::after { content: "\25BC"; font-size: 0.45em; margin-left: 0.5em; vertical-align: middle; }
+.ed-phrase-field select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.ed-phrase-field:focus-within .ed-phrase-label { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.ed-phrase-go { display: block; width: 100%; margin-top: 1.1rem; min-height: 3.25rem; font-size: 1.05rem; font-weight: 600; border-radius: 0; }
+.ed-phrase-go:disabled { opacity: 0.55; cursor: default; }
+.ed-phrase-search { margin-top: 0.75rem; }
+@media (min-width: 768px) { .ed-phrase { display: none; } }
+@media (max-width: 767px) {
+  #home-categories-grid { display: none !important; }
+  .ed-home-reassure { display: none; }
+}
+
+/* Mobile : placeholder entier, titre masqué sous 1024 px */
+.ed-search-m { font-size: 0.95rem; padding-left: 2.9rem !important; }
+.ed-search-m::placeholder { white-space: nowrap; text-overflow: clip; }
+@media (max-width: 1023px) { .ed-topbar-title { display: none; } }

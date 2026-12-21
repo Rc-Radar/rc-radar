@@ -24,7 +24,7 @@
   <!-- Polices éditoriales : Barlow Condensed (titres) & Inter (corps 15 px) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -49,35 +49,44 @@
     DONNÉES FICTIVES : aperçu de développement, ne pas publier
   </div>
 
-  <!-- BANDEAU EN-TÊTE COLLÉ AU PLUS HAUT DE LA PAGE -->
-  <header class="ed-racing-hero w-full" aria-label="En-tête RC Radar">
-    <div class="ed-racing-hero-text w-full px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <a href="./" class="shrink-0 inline-flex items-center bg-white rounded-[5px] px-2.5 py-1 shadow-sm" aria-label="RC Radar, retour à l'accueil">
-          <img src="logo.png" alt="RC Radar" width="179" height="40" class="block h-8 sm:h-10 w-auto" />
-        </a>
-        <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-none">
-          COMPARATEUR MODÉLISME RC
-        </h1>
-        <span class="font-display text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-white/95 leading-none inline-flex items-center gap-2">
-          <span aria-hidden="true">·</span>
-          <span id="header-shop-count">BOUTIQUES FRANÇAISES</span>
-          <svg class="w-[22px] h-[15px] rounded-[2px] shadow-sm ring-1 ring-white/30 shrink-0" viewBox="0 0 3 2" role="img" aria-label="Drapeau français">
-            <rect width="1" height="2" x="0" fill="#002654" />
-            <rect width="1" height="2" x="1" fill="#FFFFFF" />
-            <rect width="1" height="2" x="2" fill="#ED2939" />
-          </svg>
-        </span>
-      </div>
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="guide-choisir-vehicule-rc.html" aria-label="Guide : quel véhicule choisir" class="px-4 py-2.5 sm:px-6 sm:py-3 rounded-[5px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-base sm:text-lg font-semibold whitespace-nowrap transition-colors shrink-0 inline-flex items-center gap-2"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6M9 12h6"/></svg><span class="hidden sm:inline">Guide</span></a>
-        <button
-          id="header-about-btn"
-          type="button"
-          class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-[5px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-base sm:text-lg font-semibold whitespace-nowrap transition-colors shrink-0"
-        >
-          À propos
+  <!-- EN-TÊTE : barre fine (logo, titre, recherche, Guide, À propos) -->
+  <header class="ed-topbar w-full" aria-label="En-tête RC Radar">
+    <div class="ed-topbar-inner w-full px-4 sm:px-6 lg:px-8 flex items-center gap-3 lg:gap-5">
+      <a href="./" class="shrink-0 inline-flex items-center" aria-label="RC Radar, retour à l'accueil">
+        <img src="logo.png" alt="RC Radar" width="179" height="40" class="block h-8 sm:h-9 w-auto" />
+      </a>
+      <h1 class="ed-topbar-title font-display font-bold tracking-tight leading-none sr-only lg:not-sr-only">Comparateur modélisme RC</h1>
+      <div id="header-search-group" class="ed-topbar-search flex-1 min-w-0 items-stretch gap-3">
+        <form id="home-search-form" data-home-search-form role="search" aria-label="Rechercher un modèle RC" class="flex-1 min-w-0">
+          <div class="relative w-full">
+            <svg class="w-5 h-5 ed-dim absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="M20.5 20.5L16.2 16.2" stroke-linecap="round" />
+            </svg>
+            <input
+              id="home-search-input" data-home-search-input
+              type="search"
+              autocomplete="off"
+              placeholder="Rechercher un modèle, une marque..."
+              aria-label="Rechercher un modèle RC"
+              class="ed-control w-full h-11 pl-12 pr-11 text-base"
+            />
+            <button
+              id="home-clear-search-btn" data-home-search-clear
+              type="button"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center rounded-[5px] ed-muted hover:opacity-80 text-base"
+              aria-label="Effacer la recherche"
+            >✕</button>
+          </div>
+        </form>
+        <button id="home-browse-all-btn" type="button" class="ed-btn-catalog h-11 px-5 text-[15px] font-semibold rounded-none shrink-0 inline-flex items-center justify-center gap-2">
+          <span>Tout le catalogue</span>
+          <span aria-hidden="true">→</span>
         </button>
+      </div>
+      <div class="ed-topbar-actions ml-auto flex items-center gap-2 shrink-0">
+        <a href="guide-choisir-vehicule-rc.html" aria-label="Guide : quel véhicule choisir" class="ed-topbar-btn">Guide</a>
+        <button id="header-about-btn" type="button" class="ed-topbar-btn">À propos</button>
       </div>
     </div>
   </header>
@@ -117,36 +126,46 @@
     <!-- ======================================================================
          VUE 1 : ACCUEIL
          ====================================================================== -->
-    <section id="view-home" aria-label="Accueil RC Radar" class="-mt-2.5">
-      <!-- Barre de recherche globale + accès tout le catalogue -->
-      <div class="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-        <form id="home-search-form" role="search" aria-label="Rechercher un modèle RC" class="flex-1 min-w-0">
+    <section id="view-home" aria-label="Accueil RC Radar">
+        <!-- Mobile : phrase à compléter -->
+      <div id="home-phrase" class="ed-phrase" aria-label="Trouver un modèle">
+        <p class="ed-phrase-sentence">
+          <span>Je cherche</span>
+          <span class="ed-phrase-field"><span class="ed-phrase-label" id="phrase-cat-label">un véhicule RC</span><select id="phrase-cat" aria-label="Type de véhicule">
+            <option value="ALL">un véhicule RC</option>
+            <option value="voiture">une voiture</option>
+            <option value="moto">une moto</option>
+            <option value="camion">un camion</option>
+            <option value="chantier">un engin de chantier</option>
+            <option value="bateau">un bateau</option>
+            <option value="avion">un avion</option>
+            <option value="helicoptere">un hélicoptère</option>
+            <option value="drone">un drone</option>
+          </select></span>
+          <span class="ed-phrase-field"><span class="ed-phrase-label" id="phrase-ready-label">complet ou à monter</span><select id="phrase-ready" aria-label="État du modèle"></select></span>
+          <span class="ed-phrase-field"><span class="ed-phrase-label" id="phrase-budget-label">quel que soit le budget</span><select id="phrase-budget" aria-label="Budget">
+            <option value="ALL">quel que soit le budget</option>
+            <option value="UNDER_100">à moins de 100 €</option>
+            <option value="100_200">entre 100 et 200 €</option>
+            <option value="200_400">entre 200 et 400 €</option>
+            <option value="400_600">entre 400 et 600 €</option>
+            <option value="600_800">entre 600 et 800 €</option>
+            <option value="800_1000">entre 800 et 1 000 €</option>
+            <option value="1000_1300">entre 1 000 et 1 300 €</option>
+            <option value="OVER_1300">à plus de 1 300 €</option>
+          </select></span>
+        </p>
+        <button id="phrase-go-btn" type="button" class="ed-btn-catalog ed-phrase-go">Chargement...</button>
+        <form id="home-search-form-m" data-home-search-form role="search" aria-label="Rechercher un modèle RC" class="ed-phrase-search">
           <div class="relative w-full">
             <svg class="w-5 h-5 ed-dim absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="11" cy="11" r="7.5" />
               <path d="M20.5 20.5L16.2 16.2" stroke-linecap="round" />
             </svg>
-            <input
-              id="home-search-input"
-              type="search"
-              autocomplete="off"
-              placeholder="Rechercher un modèle, une marque ou une référence..."
-              aria-label="Rechercher un modèle RC"
-              class="ed-control w-full h-14 pl-12 pr-11 text-base"
-            />
-            <button
-              id="home-clear-search-btn"
-              type="button"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center rounded-[5px] ed-muted hover:opacity-80 text-base"
-              aria-label="Effacer la recherche"
-            >✕</button>
+            <input id="home-search-input-m" data-home-search-input type="search" autocomplete="off" placeholder="Rechercher un modèle, une marque..." aria-label="Rechercher un modèle RC" class="ed-control ed-search-m w-full h-14 pr-9" />
+            <button id="home-clear-search-btn-m" data-home-search-clear type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center rounded-[5px] ed-muted hover:opacity-80 text-base" aria-label="Effacer la recherche">✕</button>
           </div>
         </form>
-
-        <button id="home-browse-all-btn" type="button" class="ed-btn-catalog h-14 px-6 text-base font-semibold rounded-none shrink-0 inline-flex items-center justify-center gap-2">
-          <span>Comparer tout le catalogue</span>
-          <span aria-hidden="true">→</span>
-        </button>
       </div>
       <p class="ed-home-reassure"><span id="home-reassure-count">Boutiques françaises</span> comparées, prix relevés chaque nuit.</p>
 
@@ -335,7 +354,7 @@
       <section id="home-daily-deals-section" class="mt-8" aria-labelledby="home-deals-title">
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <h2 id="home-deals-title" class="ed-deal-pill-red">Bon plan du jour</h2>
-          <button id="home-all-deals-btn" type="button" class="font-display text-[20px] font-bold leading-[1.1] text-[#16171A] hover:text-[#0047AB] hover:underline underline-offset-4 inline-flex items-center gap-1.5 transition-colors bg-transparent border-0 p-1">
+          <button id="home-all-deals-btn" type="button" class="font-display text-[20px] font-bold leading-[1.1] text-[#16171A] hover:text-[#1D4ED8] hover:underline underline-offset-4 inline-flex items-center gap-1.5 transition-colors bg-transparent border-0 p-1">
             <span>Toutes les promos</span>
             <span aria-hidden="true">→</span>
           </button>
@@ -362,7 +381,7 @@
         <div class="flex items-center gap-2.5 flex-wrap">
           <button id="mobile-filters-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-sidebar" class="md:hidden ed-btn h-10 px-3.5 text-sm font-medium inline-flex items-center gap-1.5">
             <span>Filtres</span>
-            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1B4965] text-white rounded-[5px] font-semibold leading-none">0</span>
+            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1D4ED8] text-white rounded-[5px] font-semibold leading-none">0</span>
           </button>
           <button id="favorites-toggle-btn" type="button" class="ed-btn h-10 px-3 text-sm font-medium inline-flex items-center gap-1.5" aria-pressed="false">
             <span>Favoris</span>
@@ -409,7 +428,7 @@
             <div class="ed-surface p-4 sm:p-5 space-y-5">
               <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
                 <h2 class="text-base font-bold text-[var(--text-primary)]">Filtres</h2>
-                <button id="reset-filters-btn" type="button" class="text-xs font-semibold text-[#1B4965] hover:underline underline-offset-4">
+                <button id="reset-filters-btn" type="button" class="text-xs font-semibold text-[#1D4ED8] hover:underline underline-offset-4">
                   Réinitialiser
                 </button>
               </div>
@@ -468,19 +487,23 @@
                 <div class="ed-filter-section-title">Disponibilité &amp; Inclus</div>
                 <div class="space-y-2.5 text-sm">
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-stock" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
+                    <input id="filter-stock" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>En stock uniquement</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-battery" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
+                    <input id="filter-battery" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>Batterie incluse</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
+                    <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>Chargeur inclus</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
+                    <input id="filter-ready-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
+                    <span>Prêt à rouler (RTR, RTF)</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>Pièces uniquement</span>
                   </label>
                 </div>
@@ -606,7 +629,7 @@
       <div class="flex items-center gap-3.5 shrink-0 ml-auto">
         <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-none inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
           <span>Comparer</span>
-          <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-[5px] font-bold leading-none">0</span>
+          <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#1D4ED8] rounded-[5px] font-bold leading-none">0</span>
         </button>
         <button id="compare-bar-clear-btn" type="button" class="hidden text-xs sm:text-sm ed-muted hover:text-[var(--text-primary)] underline underline-offset-4 whitespace-nowrap pr-1">Vider</button>
       </div>

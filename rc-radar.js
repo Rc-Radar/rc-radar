@@ -886,6 +886,7 @@
       for (const m of models) {
         if (c.dealsOnly && this.isPartOrAccessory(m)) continue;
         if (c.partsOnly && !this.isPartOrAccessory(m)) continue;
+        if (c.readyOnly && this.getCompletenessRank(m) !== 0) continue;
         if (c.category !== "ALL" && m.category !== c.category) continue;
         if (c.category === "Terre" && c.terreSub !== "ALL" && this.classifyTerreSub(m) !== c.terreSub) continue;
         if (c.category === "Air" && c.airSub !== "ALL" && this.classifyAirSub(m) !== c.airSub) continue;
@@ -994,6 +995,7 @@
     batteryIncluded: false,
     chargerIncluded: false,
     partsOnly: false,
+    readyOnly: false,
     waterproofOnly: false,
     favoritesOnly: false,
     sort: "relevance",
@@ -1205,12 +1207,12 @@
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#4E5157] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
-            <div class="flex items-baseline justify-between gap-2">
-              <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none tabular-nums ${best.hasDiscount ? "text-[#FFB854]" : "text-[#16171A]"}">
-                ${escapeHtml(formatPrice(best.price_eur))}
+            <div class="flex items-baseline justify-between gap-x-2 gap-y-1 flex-wrap">
+              <div class="ed-price">
+                ${best.hasDiscount ? `<span class="ed-price-promo">${escapeHtml(formatPrice(best.price_eur))}</span>` : escapeHtml(formatPrice(best.price_eur))}
               </div>
               ${stockBadge}
             </div>
@@ -1250,12 +1252,12 @@
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#4E5157] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
-            <div class="flex items-baseline justify-between gap-2">
-              <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none tabular-nums text-[#FFB854]">
-                ${escapeHtml(formatPrice(best.price_eur))}
+            <div class="flex items-baseline justify-between gap-x-2 gap-y-1 flex-wrap">
+              <div class="ed-price">
+                <span class="ed-price-promo">${escapeHtml(formatPrice(best.price_eur))}</span>
               </div>
               <span class="ed-stock-badge">En stock</span>
             </div>
@@ -1352,7 +1354,7 @@
                   type="button"
                   data-detail-thumb="${escapeHtml(imgUrl)}"
                   title="${escapeHtml(shopTitle)}"
-                  class="w-14 h-14 p-1 rounded-[5px] border ${idx === 0 ? "border-[#1B4965] ring-1 ring-[#1B4965]" : "border-[var(--border)] hover:border-[var(--border-strong)]"} bg-[#F4F7FB] shrink-0 flex items-center justify-center overflow-hidden"
+                  class="w-14 h-14 p-1 rounded-[5px] border ${idx === 0 ? "border-[#1D4ED8] ring-1 ring-[#1D4ED8]" : "border-[var(--border)] hover:border-[var(--border-strong)]"} bg-[#F4F7FB] shrink-0 flex items-center justify-center overflow-hidden"
                 >
                   <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(shopTitle)}" loading="lazy" referrerpolicy="no-referrer" class="max-h-full max-w-full object-contain mix-blend-multiply" onerror="this.closest('button').style.display='none'" />
                 </button>
@@ -1373,7 +1375,7 @@
             <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3 flex-wrap">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  ${i === 0 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-[5px] bg-[#1B4965] text-white">Meilleure offre</span>` : ""}
+                  ${i === 0 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-[5px] bg-[#1D4ED8] text-white">Meilleure offre</span>` : ""}
                   ${o.in_stock === true ? `<span class="ed-stock-badge">En stock</span>` : `<span class="ed-stock-out">Rupture</span>`}
                 </div>
                 <div class="text-xs ed-dim mt-1">
@@ -1383,7 +1385,7 @@
               </div>
               <div class="flex items-center gap-3 ml-auto">
                 <div class="text-right">
-                  <div class="text-lg font-bold ${o.hasDiscount ? "text-[#FFB854]" : "text-[#16171A]"}">${escapeHtml(formatPrice(o.price_eur))}</div>
+                  <div class="ed-price ed-price-sm">${o.hasDiscount ? `<span class="ed-price-promo">${escapeHtml(formatPrice(o.price_eur))}</span>` : escapeHtml(formatPrice(o.price_eur))}</div>
                   ${o.hasDiscount ? `<div class="text-xs ed-dim line-through">${escapeHtml(formatPrice(o.old_price_eur))}</div>` : ""}
                 </div>
                 ${(() => {
@@ -1470,9 +1472,9 @@
 
     cardEl.querySelectorAll("[data-detail-thumb]").forEach((btn) => {
       const isCurrent = btn === activeBtn;
-      btn.classList.toggle("border-[#1B4965]", isCurrent);
+      btn.classList.toggle("border-[#1D4ED8]", isCurrent);
       btn.classList.toggle("ring-1", isCurrent);
-      btn.classList.toggle("ring-[#1B4965]", isCurrent);
+      btn.classList.toggle("ring-[#1D4ED8]", isCurrent);
       btn.classList.toggle("border-[var(--border)]", !isCurrent);
     });
 
@@ -1929,13 +1931,13 @@
           <h3 class="font-semibold text-[var(--text-primary)]">Éditeur du site</h3>
           <p>RC Radar est édité à titre non professionnel, sans activité commerciale, par une personne physique qui a choisi de ne pas rendre publique son identité.</p>
           <p>
-            Contact : <a href="mailto:rcradar.pro@gmail.com" class="text-[#0047AB] underline underline-offset-2">rcradar.pro@gmail.com</a>
+            Contact : <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>
           </p>
         </section>
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Hébergement</h3>
-          <p>Le site est hébergé par GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://pages.github.com" target="_blank" rel="noopener noreferrer" class="text-[#0047AB] underline underline-offset-2">pages.github.com</a>).</p>
+          <p>Le site est hébergé par GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://pages.github.com" target="_blank" rel="noopener noreferrer" class="text-[#1D4ED8] underline underline-offset-2">pages.github.com</a>).</p>
           <p>Les données de catalogue sont servies via Google Apps Script, service de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande.</p>
         </section>
 
@@ -1958,7 +1960,7 @@
       titleEl.textContent = "Politique de confidentialité";
       bodyEl.innerHTML = `
         <section class="space-y-1">
-          <p><strong class="text-[var(--text-primary)]">Responsable de traitement :</strong> l'éditeur du site (voir « Mentions légales »), contact : <a href="mailto:rcradar.pro@gmail.com" class="text-[#0047AB] underline underline-offset-2">rcradar.pro@gmail.com</a></p>
+          <p><strong class="text-[var(--text-primary)]">Responsable de traitement :</strong> l'éditeur du site (voir « Mentions légales »), contact : <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a></p>
         </section>
 
         <section class="space-y-1">
@@ -1983,7 +1985,7 @@
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Vos droits</h3>
-          <p>Vous disposez des droits d'accès, de rectification, d'effacement, d'opposition et de limitation (RGPD). Écrivez à <a href="mailto:rcradar.pro@gmail.com" class="text-[#0047AB] underline underline-offset-2">rcradar.pro@gmail.com</a>.</p>
+          <p>Vous disposez des droits d'accès, de rectification, d'effacement, d'opposition et de limitation (RGPD). Écrivez à <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>.</p>
         </section>
       `;
     } else {
@@ -1991,7 +1993,7 @@
       bodyEl.innerHTML = `
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Ce que couvre RC Radar</h3>
-          <p>RC Radar compare les offres de <button type="button" data-open-shops-from-info="true" class="font-semibold text-[#0047AB] underline underline-offset-2">${shopCountPhrase()} sélectionnées</button>. Il ne couvre pas l'ensemble du marché français.</p>
+          <p>RC Radar compare les offres de <button type="button" data-open-shops-from-info="true" class="font-semibold text-[#1D4ED8] underline underline-offset-2">${shopCountPhrase()} sélectionnées</button>. Il ne couvre pas l'ensemble du marché français.</p>
         </section>
 
         <section class="space-y-1">
@@ -2024,6 +2026,7 @@
     if (state.inStockOnly) chips.push({ key: "inStockOnly", label: "En stock uniquement" });
     if (state.batteryIncluded) chips.push({ key: "batteryIncluded", label: "Batterie incluse" });
     if (state.chargerIncluded) chips.push({ key: "chargerIncluded", label: "Chargeur inclus" });
+    if (state.readyOnly) chips.push({ key: "readyOnly", label: "Prêt à rouler" });
     if (state.partsOnly) chips.push({ key: "partsOnly", label: "Pièces uniquement" });
     if (state.motor !== "ALL") chips.push({ key: "motor", label: `Motorisation : ${state.motor}` });
     if (state.speedMin > 0) chips.push({ key: "speedMin", label: `Vitesse ≥ ${state.speedMin} km/h` });
@@ -2044,6 +2047,7 @@
     else if (key === "inStockOnly") state.inStockOnly = false;
     else if (key === "batteryIncluded") state.batteryIncluded = false;
     else if (key === "chargerIncluded") state.chargerIncluded = false;
+    else if (key === "readyOnly") state.readyOnly = false;
     else if (key === "partsOnly") state.partsOnly = false;
     else if (key === "motor") state.motor = "ALL";
     else if (key === "speedMin") state.speedMin = 0;
@@ -2138,10 +2142,66 @@
     setChk("filter-stock", state.inStockOnly);
     setChk("filter-battery", state.batteryIncluded);
     setChk("filter-charger", state.chargerIncluded);
+    setChk("filter-ready-only", state.readyOnly);
     setChk("filter-parts-only", state.partsOnly);
   }
 
+  /* ---------- Accueil mobile : phrase « Je cherche… » ---------- */
+  const PHRASE = { cat: "ALL", ready: false, budget: "ALL" };
+  const PHRASE_CATS = {
+    ALL: { fem: false, verb: "" },
+    voiture: { fem: true, verb: "rouler" },
+    moto: { fem: true, verb: "rouler" },
+    camion: { fem: false, verb: "rouler" },
+    chantier: { fem: false, verb: "rouler" },
+    bateau: { fem: false, verb: "naviguer" },
+    avion: { fem: false, verb: "voler" },
+    helicoptere: { fem: false, verb: "voler" },
+    drone: { fem: false, verb: "voler" }
+  };
+
+  function phraseCriteria() {
+    const meta = CATEGORY_META[PHRASE.cat === "ALL" ? "all" : PHRASE.cat] || CATEGORY_META.all;
+    return Object.assign({}, state, {
+      category: meta.category, terreSub: meta.terreSub, airSub: meta.airSub, dealsOnly: false,
+      search: "", style: "ALL", brand: "ALL", budget: PHRASE.budget, shop: "ALL", motor: "ALL",
+      speedMin: 0, drive: "ALL", scale: "ALL", fpv: "ALL", autonomyMin: 0,
+      inStockOnly: false, batteryIncluded: false, chargerIncluded: false, partsOnly: false,
+      readyOnly: PHRASE.ready, waterproofOnly: false, favoritesOnly: false, sort: "relevance"
+    });
+  }
+
+  function updatePhraseCount() {
+    const btn = document.getElementById("phrase-go-btn");
+    if (!btn) return;
+    if (state.isLoading || state.isUnavailable) {
+      btn.textContent = "Chargement...";
+      btn.disabled = true;
+      return;
+    }
+    const n = SearchEngine.filterAndSort(state.models, phraseCriteria()).length;
+    btn.disabled = n === 0;
+    btn.textContent = n === 0 ? "Aucun modèle trouvé" : n === 1 ? "Voir le modèle →" : `Voir les ${n} modèles →`;
+  }
+
+  function syncPhraseUi() {
+    const readySel = document.getElementById("phrase-ready");
+    if (!readySel) return;
+    const c = PHRASE_CATS[PHRASE.cat] || PHRASE_CATS.ALL;
+    const allLabel = c.fem ? "complète ou à monter" : "complet ou à monter";
+    const readyLabel = c.verb ? `${c.fem ? "prête" : "prêt"} à ${c.verb}` : "prêt à l'emploi";
+    readySel.innerHTML = `<option value="ALL">${allLabel}</option><option value="READY">${readyLabel}</option>`;
+    readySel.value = PHRASE.ready ? "READY" : "ALL";
+    ["phrase-cat", "phrase-ready", "phrase-budget"].forEach((id) => {
+      const sel = document.getElementById(id);
+      const label = document.getElementById(`${id}-label`);
+      if (sel && label && sel.selectedOptions[0]) label.textContent = sel.selectedOptions[0].textContent;
+    });
+    updatePhraseCount();
+  }
+
   function renderHome() {
+    updatePhraseCount();
     const catSlugs = ["voiture", "moto", "camion", "avion", "bateau", "drone", "helicoptere", "chantier"];
     for (const slug of catSlugs) {
       const el = document.getElementById(`home-count-${slug}`);
@@ -2160,12 +2220,16 @@
       el.textContent = `${count} modèle${count > 1 ? "s" : ""}`;
     }
 
-    const homeClearBtn = document.getElementById("home-clear-search-btn");
-    if (homeClearBtn) {
-      const hasQuery = Boolean(state.homeSearch.trim());
-      homeClearBtn.classList.toggle("hidden", !hasQuery);
-      homeClearBtn.classList.toggle("flex", hasQuery);
-    }
+    const hasHomeQuery = Boolean(state.homeSearch.trim());
+    document.querySelectorAll("[data-home-search-clear]").forEach((btn) => {
+      btn.classList.toggle("hidden", !hasHomeQuery);
+      btn.classList.toggle("flex", hasHomeQuery);
+    });
+    document.querySelectorAll("[data-home-search-input]").forEach((inp) => {
+      if (inp.value !== state.homeSearch) inp.value = state.homeSearch;
+    });
+    const headerSearch = document.getElementById("header-search-group");
+    if (headerSearch) headerSearch.classList.toggle("is-off", state.view !== "home");
 
     const resultsSection = document.getElementById("home-search-results-section");
     const categoriesGrid = document.getElementById("home-categories-grid");
@@ -2400,6 +2464,7 @@
     state.batteryIncluded = false;
     state.chargerIncluded = false;
     state.partsOnly = false;
+    state.readyOnly = false;
     state.waterproofOnly = false;
     state.favoritesOnly = false;
     state.sort = "relevance";
@@ -2552,7 +2617,7 @@
         <div class="flex items-center gap-2.5 flex-wrap">
           <button id="mobile-filters-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-sidebar" class="md:hidden ed-btn h-10 px-3.5 text-sm font-medium inline-flex items-center gap-1.5">
             <span>Filtres</span>
-            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1B4965] text-white rounded-[5px] font-semibold leading-none">0</span>
+            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1D4ED8] text-white rounded-[5px] font-semibold leading-none">0</span>
           </button>
           <button id="favorites-toggle-btn" type="button" class="ed-btn h-10 px-3 text-sm font-medium inline-flex items-center gap-1.5" aria-pressed="false">
             <span>Favoris</span>
@@ -2596,7 +2661,7 @@
             <div class="ed-surface p-4 sm:p-5 space-y-5">
               <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
                 <h2 class="text-base font-bold text-[var(--text-primary)]">Filtres</h2>
-                <button id="reset-filters-btn" type="button" class="text-xs font-semibold text-[#1B4965] hover:underline underline-offset-4">
+                <button id="reset-filters-btn" type="button" class="text-xs font-semibold text-[#1D4ED8] hover:underline underline-offset-4">
                   Réinitialiser
                 </button>
               </div>
@@ -2649,19 +2714,23 @@
                 <div class="ed-filter-section-title">Disponibilité &amp; Inclus</div>
                 <div class="space-y-2.5 text-sm">
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-stock" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
+                    <input id="filter-stock" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>En stock uniquement</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-battery" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
+                    <input id="filter-battery" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>Batterie incluse</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
+                    <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>Chargeur inclus</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1B4965]" />
+                    <input id="filter-ready-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
+                    <span>Prêt à rouler (RTR, RTF)</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>Pièces uniquement</span>
                   </label>
                 </div>
@@ -2751,7 +2820,7 @@
             <div class="flex items-center gap-3.5 shrink-0 ml-auto">
               <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-none inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
                 <span>Comparer</span>
-                <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#0047AB] rounded-[5px] font-bold leading-none">0</span>
+                <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#1D4ED8] rounded-[5px] font-bold leading-none">0</span>
               </button>
               <button id="compare-bar-clear-btn" type="button" class="hidden text-xs sm:text-sm ed-muted hover:text-[var(--text-primary)] underline underline-offset-4 whitespace-nowrap pr-1">Vider</button>
             </div>
@@ -2839,34 +2908,53 @@
       });
     }
 
-    const homeSearchForm = document.getElementById("home-search-form");
-    const homeSearchInput = document.getElementById("home-search-input");
-    const homeClearBtn = document.getElementById("home-clear-search-btn");
+    const homeSearchForms = document.querySelectorAll("[data-home-search-form]");
+    const homeSearchInputs = document.querySelectorAll("[data-home-search-input]");
+    const homeClearBtns = document.querySelectorAll("[data-home-search-clear]");
     const homeResultsResetBtn = document.getElementById("home-results-reset-btn");
     const homeEmptyResetBtn = document.getElementById("home-empty-reset-btn");
 
     const clearHomeSearch = () => {
       state.homeSearch = "";
-      if (homeSearchInput) homeSearchInput.value = "";
+      homeSearchInputs.forEach((inp) => { inp.value = ""; });
       renderAll();
     };
 
-    if (homeSearchForm) {
-      homeSearchForm.addEventListener("submit", (e) => {
+    homeSearchForms.forEach((form) => {
+      form.addEventListener("submit", (e) => {
         e.preventDefault();
-        state.homeSearch = homeSearchInput ? homeSearchInput.value : "";
+        const inp = form.querySelector("[data-home-search-input]");
+        state.homeSearch = inp ? inp.value : "";
         renderAll();
       });
-    }
-    if (homeSearchInput) {
-      homeSearchInput.addEventListener("input", () => {
-        state.homeSearch = homeSearchInput.value;
+    });
+    homeSearchInputs.forEach((inp) => {
+      inp.addEventListener("input", () => {
+        state.homeSearch = inp.value;
         renderAll();
       });
-    }
-    if (homeClearBtn) homeClearBtn.addEventListener("click", clearHomeSearch);
+    });
+    homeClearBtns.forEach((btn) => btn.addEventListener("click", clearHomeSearch));
     if (homeResultsResetBtn) homeResultsResetBtn.addEventListener("click", clearHomeSearch);
     if (homeEmptyResetBtn) homeEmptyResetBtn.addEventListener("click", clearHomeSearch);
+
+    const phraseCat = document.getElementById("phrase-cat");
+    const phraseReady = document.getElementById("phrase-ready");
+    const phraseBudget = document.getElementById("phrase-budget");
+    const phraseGo = document.getElementById("phrase-go-btn");
+    if (phraseCat) phraseCat.addEventListener("change", () => { PHRASE.cat = phraseCat.value; syncPhraseUi(); });
+    if (phraseReady) phraseReady.addEventListener("change", () => { PHRASE.ready = phraseReady.value === "READY"; syncPhraseUi(); });
+    if (phraseBudget) phraseBudget.addEventListener("change", () => { PHRASE.budget = phraseBudget.value; syncPhraseUi(); });
+    if (phraseGo) {
+      phraseGo.addEventListener("click", () => {
+        navigateToCategory(PHRASE.cat === "ALL" ? "all" : PHRASE.cat);
+        state.budget = PHRASE.budget;
+        state.readyOnly = PHRASE.ready;
+        syncFilterControlsFromState();
+        renderAll();
+      });
+    }
+    syncPhraseUi();
 
     const browseAllBtn = document.getElementById("home-browse-all-btn");
     if (browseAllBtn) browseAllBtn.addEventListener("click", () => navigateToCategory("all"));
@@ -2966,6 +3054,7 @@
     bindCheckbox("filter-stock", "inStockOnly");
     bindCheckbox("filter-battery", "batteryIncluded");
     bindCheckbox("filter-charger", "chargerIncluded");
+    bindCheckbox("filter-ready-only", "readyOnly");
     bindCheckbox("filter-parts-only", "partsOnly");
 
     document.addEventListener("click", (e) => {
