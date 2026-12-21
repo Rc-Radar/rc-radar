@@ -857,3 +857,5 @@ select:focus-visible {
 .ed-search-m { font-size: 0.95rem; padding-left: 2.9rem !important; }
 .ed-search-m::placeholder { white-space: nowrap; text-overflow: clip; }
 @media (max-width: 1023px) { .ed-topbar-title { display: none; } }
+.ed-topbar-btn-on{background:var(--cobalt);color:#fff}
+@media (max-width: 520px){.ed-topbar-hide-m{display:none}}
