@@ -859,3 +859,14 @@ select:focus-visible {
 @media (max-width: 1023px) { .ed-topbar-title { display: none; } }
 .ed-topbar-btn-on{background:var(--cobalt);color:#fff}
 @media (max-width: 520px){.ed-topbar-hide-m{display:none}}
+
+/* Ordinateur : en-tête plus épais, ligne de réassurance plus grande, espace réduit */
+@media (min-width: 768px) {
+  .ed-topbar-inner { min-height: 4.6rem; }
+  .ed-topbar img { height: 2.75rem; }
+  .ed-topbar-title { font-size: 1.95rem; }
+  .ed-topbar-search input { height: 3rem; }
+  .ed-topbar-btn { min-height: 3rem; font-size: 1.05rem; padding: 0 1.1rem; }
+  .ed-topbar-search #home-browse-all-btn { min-height: 3rem; font-size: 1.05rem; }
+  .ed-home-reassure { font-size: 1.11rem; margin-top: -0.25rem; }
+}
