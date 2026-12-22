@@ -40,7 +40,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="rc-radar.css?v=5" />
+  <link rel="stylesheet" href="rc-radar.css?v=6" />
 </head>
 <body>
 
@@ -142,7 +142,7 @@
             <option value="helicoptere">un hélicoptère</option>
             <option value="drone">un drone</option>
           </select></span>
-          <span class="ed-phrase-field"><span class="ed-phrase-label" id="phrase-ready-label">complet ou à monter</span><select id="phrase-ready" aria-label="État du modèle"></select></span>
+          <span class="ed-phrase-field"><span class="ed-phrase-label" id="phrase-ready-label">tous les modèles</span><select id="phrase-ready" aria-label="État du modèle"></select></span>
           <span class="ed-phrase-field"><span class="ed-phrase-label" id="phrase-budget-label">quel que soit le budget</span><select id="phrase-budget" aria-label="Budget">
             <option value="ALL">quel que soit le budget</option>
             <option value="UNDER_100">à moins de 100 €</option>
@@ -503,6 +503,10 @@
                     <span>Prêt à rouler (RTR, RTF)</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="filter-kit-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
+                    <span>À monter (kit)</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
                     <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>Pièces uniquement</span>
                   </label>
@@ -708,6 +712,6 @@
   <!-- NOTIFICATION DISCRÈTE -->
   <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 ed-surface px-4 py-2.5 text-sm font-medium"></div>
 
-  <script src="rc-radar.js?v=5" defer></script>
+  <script src="rc-radar.js?v=6" defer></script>
 </body>
 </html>

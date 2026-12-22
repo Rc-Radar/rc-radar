@@ -829,6 +829,14 @@
       return CatalogService.getCompletenessRank(model);
     },
 
+    // Kit à monter : mention explicite (kit, châssis, roller, ARR, à monter) et pas prêt à rouler
+    isKit(model) {
+      if (this.isPartOrAccessory(model)) return false;
+      if (this.getCompletenessRank(model) !== 1) return false;
+      const txt = CatalogService.normalizeText(`${model.brand || ""} ${model.model || ""} ${model.kit_type || ""} ${model.style || ""}`);
+      return /\b(kit|kits|chassis|roller|arr|a monter|kit de montage)\b/.test(txt);
+    },
+
     classifyTerreSub(m) {
       // Le titre (marque + modèle) prime ; le champ "style" ne sert qu'en secours.
       const titleTxt = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
@@ -887,6 +895,7 @@
         if (c.dealsOnly && this.isPartOrAccessory(m)) continue;
         if (c.partsOnly && !this.isPartOrAccessory(m)) continue;
         if (c.readyOnly && this.getCompletenessRank(m) !== 0) continue;
+        if (c.kitOnly && !this.isKit(m)) continue;
         if (c.category !== "ALL" && m.category !== c.category) continue;
         if (c.category === "Terre" && c.terreSub !== "ALL" && this.classifyTerreSub(m) !== c.terreSub) continue;
         if (c.category === "Air" && c.airSub !== "ALL" && this.classifyAirSub(m) !== c.airSub) continue;
@@ -996,6 +1005,7 @@
     chargerIncluded: false,
     partsOnly: false,
     readyOnly: false,
+    kitOnly: false,
     waterproofOnly: false,
     favoritesOnly: false,
     sort: "relevance",
@@ -2027,6 +2037,7 @@
     if (state.batteryIncluded) chips.push({ key: "batteryIncluded", label: "Batterie incluse" });
     if (state.chargerIncluded) chips.push({ key: "chargerIncluded", label: "Chargeur inclus" });
     if (state.readyOnly) chips.push({ key: "readyOnly", label: "Prêt à rouler" });
+    if (state.kitOnly) chips.push({ key: "kitOnly", label: "À monter (kit)" });
     if (state.partsOnly) chips.push({ key: "partsOnly", label: "Pièces uniquement" });
     if (state.motor !== "ALL") chips.push({ key: "motor", label: `Motorisation : ${state.motor}` });
     if (state.speedMin > 0) chips.push({ key: "speedMin", label: `Vitesse ≥ ${state.speedMin} km/h` });
@@ -2048,6 +2059,7 @@
     else if (key === "batteryIncluded") state.batteryIncluded = false;
     else if (key === "chargerIncluded") state.chargerIncluded = false;
     else if (key === "readyOnly") state.readyOnly = false;
+    else if (key === "kitOnly") state.kitOnly = false;
     else if (key === "partsOnly") state.partsOnly = false;
     else if (key === "motor") state.motor = "ALL";
     else if (key === "speedMin") state.speedMin = 0;
@@ -2143,11 +2155,12 @@
     setChk("filter-battery", state.batteryIncluded);
     setChk("filter-charger", state.chargerIncluded);
     setChk("filter-ready-only", state.readyOnly);
+    setChk("filter-kit-only", state.kitOnly);
     setChk("filter-parts-only", state.partsOnly);
   }
 
   /* ---------- Accueil mobile : phrase « Je cherche… » ---------- */
-  const PHRASE = { cat: "ALL", ready: false, budget: "ALL" };
+  const PHRASE = { cat: "ALL", equip: "ALL", budget: "ALL" };
   const PHRASE_CATS = {
     ALL: { fem: false, verb: "" },
     voiture: { fem: true, verb: "rouler" },
@@ -2167,7 +2180,7 @@
       search: "", style: "ALL", brand: "ALL", budget: PHRASE.budget, shop: "ALL", motor: "ALL",
       speedMin: 0, drive: "ALL", scale: "ALL", fpv: "ALL", autonomyMin: 0,
       inStockOnly: false, batteryIncluded: false, chargerIncluded: false, partsOnly: false,
-      readyOnly: PHRASE.ready, waterproofOnly: false, favoritesOnly: false, sort: "relevance"
+      readyOnly: PHRASE.equip === "READY", kitOnly: PHRASE.equip === "KIT", waterproofOnly: false, favoritesOnly: false, sort: "relevance"
     });
   }
 
@@ -2188,10 +2201,9 @@
     const readySel = document.getElementById("phrase-ready");
     if (!readySel) return;
     const c = PHRASE_CATS[PHRASE.cat] || PHRASE_CATS.ALL;
-    const allLabel = c.fem ? "complète ou à monter" : "complet ou à monter";
     const readyLabel = c.verb ? `${c.fem ? "prête" : "prêt"} à ${c.verb}` : "prêt à l'emploi";
-    readySel.innerHTML = `<option value="ALL">${allLabel}</option><option value="READY">${readyLabel}</option>`;
-    readySel.value = PHRASE.ready ? "READY" : "ALL";
+    readySel.innerHTML = `<option value="READY">${readyLabel}</option><option value="ALL">tous les modèles</option><option value="KIT">à monter (kit)</option>`;
+    readySel.value = PHRASE.equip;
     ["phrase-cat", "phrase-ready", "phrase-budget"].forEach((id) => {
       const sel = document.getElementById(id);
       const label = document.getElementById(`${id}-label`);
@@ -2465,6 +2477,7 @@
     state.chargerIncluded = false;
     state.partsOnly = false;
     state.readyOnly = false;
+    state.kitOnly = false;
     state.waterproofOnly = false;
     state.favoritesOnly = false;
     state.sort = "relevance";
@@ -2736,6 +2749,10 @@
                     <span>Prêt à rouler (RTR, RTF)</span>
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="filter-kit-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
+                    <span>À monter (kit)</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
                     <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
                     <span>Pièces uniquement</span>
                   </label>
@@ -2949,7 +2966,7 @@
     const phraseBudget = document.getElementById("phrase-budget");
     const phraseGo = document.getElementById("phrase-go-btn");
     if (phraseCat) phraseCat.addEventListener("change", () => { PHRASE.cat = phraseCat.value; syncPhraseUi(); });
-    if (phraseReady) phraseReady.addEventListener("change", () => { PHRASE.ready = phraseReady.value === "READY"; syncPhraseUi(); });
+    if (phraseReady) phraseReady.addEventListener("change", () => { PHRASE.equip = phraseReady.value; syncPhraseUi(); });
     if (phraseBudget) phraseBudget.addEventListener("change", () => { PHRASE.budget = phraseBudget.value; syncPhraseUi(); });
     if (phraseGo) {
       phraseGo.addEventListener("click", () => {
@@ -2957,14 +2974,16 @@
         if (page) {
           const qs = new URLSearchParams();
           if (PHRASE.budget !== "ALL") qs.set("budget", PHRASE.budget);
-          if (PHRASE.ready) qs.set("ready", "1");
+          if (PHRASE.equip === "READY") qs.set("ready", "1");
+          if (PHRASE.equip === "KIT") qs.set("kit", "1");
           const q = qs.toString();
           window.location.href = page + (q ? "?" + q : "");
           return;
         }
         navigateToCategory(PHRASE.cat === "ALL" ? "all" : PHRASE.cat);
         state.budget = PHRASE.budget;
-        state.readyOnly = PHRASE.ready;
+        state.readyOnly = PHRASE.equip === "READY";
+        state.kitOnly = PHRASE.equip === "KIT";
         syncFilterControlsFromState();
         renderAll();
       });
@@ -3051,6 +3070,9 @@
       if (!el) return;
       el.addEventListener("change", () => {
         state[key] = el.checked;
+        if (el.checked && key === "readyOnly") state.kitOnly = false;
+        if (el.checked && key === "kitOnly") state.readyOnly = false;
+        if (key === "readyOnly" || key === "kitOnly") syncFilterControlsFromState();
         state.currentPage = 1;
         renderAll();
       });
@@ -3071,6 +3093,7 @@
     bindCheckbox("filter-battery", "batteryIncluded");
     bindCheckbox("filter-charger", "chargerIncluded");
     bindCheckbox("filter-ready-only", "readyOnly");
+    bindCheckbox("filter-kit-only", "kitOnly");
     bindCheckbox("filter-parts-only", "partsOnly");
 
     document.addEventListener("click", (e) => {
@@ -3279,6 +3302,7 @@
         const b = qp.get("budget");
         if (b && BUDGET_KEYS.includes(b)) state.budget = b;
         if (qp.get("ready") === "1") state.readyOnly = true;
+        else if (qp.get("kit") === "1") state.kitOnly = true;
       } catch (e) { /* paramètres ignorés */ }
       syncFilterControlsFromState();
     }
