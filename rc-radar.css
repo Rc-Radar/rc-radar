@@ -870,3 +870,10 @@ select:focus-visible {
   .ed-topbar-search #home-browse-all-btn { min-height: 3rem; font-size: 1.05rem; }
   .ed-home-reassure { font-size: 1.11rem; margin-top: -0.25rem; }
 }
+
+a.ed-category-card { display: flex; text-decoration: none; color: inherit; }
+
+/* Texte discret en bas des pages catégories */
+.ed-seo-text { max-width: 62rem; margin: 2.5rem 0 0 0; }
+.ed-seo-text p { margin: 0; font-size: 0.8rem; line-height: 1.65; color: var(--text-secondary); text-align: justify; hyphens: auto; }
+.ed-seo-text a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }

@@ -2474,6 +2474,12 @@
     if (!silent) renderAll();
   }
 
+  const CATEGORY_PAGES = {
+    voiture: "voitures-rc.html", moto: "motos-rc.html", camion: "camions-rc.html", avion: "avions-rc.html",
+    drone: "drones-fpv.html", bateau: "bateaux-rc.html", helicoptere: "helicopteres-rc.html", chantier: "engins-rc.html"
+  };
+  const BUDGET_KEYS = ["UNDER_100", "100_200", "200_400", "400_600", "600_800", "800_1000", "1000_1300", "OVER_1300"];
+
   function navigateToCategory(slug) {
     const meta = CATEGORY_META[slug] || CATEGORY_META.all;
     state.view = "universe";
@@ -2947,6 +2953,15 @@
     if (phraseBudget) phraseBudget.addEventListener("change", () => { PHRASE.budget = phraseBudget.value; syncPhraseUi(); });
     if (phraseGo) {
       phraseGo.addEventListener("click", () => {
+        const page = CATEGORY_PAGES[PHRASE.cat];
+        if (page) {
+          const qs = new URLSearchParams();
+          if (PHRASE.budget !== "ALL") qs.set("budget", PHRASE.budget);
+          if (PHRASE.ready) qs.set("ready", "1");
+          const q = qs.toString();
+          window.location.href = page + (q ? "?" + q : "");
+          return;
+        }
         navigateToCategory(PHRASE.cat === "ALL" ? "all" : PHRASE.cat);
         state.budget = PHRASE.budget;
         state.readyOnly = PHRASE.ready;
@@ -2963,6 +2978,7 @@
     if (allDealsBtn) allDealsBtn.addEventListener("click", () => navigateToCategory("deals"));
 
     document.querySelectorAll("[data-open-category]").forEach((btn) => {
+      if (btn.tagName === "A") return;
       btn.addEventListener("click", () => {
         const slug = btn.getAttribute("data-open-category");
         if (slug) navigateToCategory(slug);
@@ -3258,6 +3274,12 @@
       state.airSub = meta.airSub;
       state.dealsOnly = meta.dealsOnly;
       populateFilters();
+      try {
+        const qp = new URLSearchParams(window.location.search);
+        const b = qp.get("budget");
+        if (b && BUDGET_KEYS.includes(b)) state.budget = b;
+        if (qp.get("ready") === "1") state.readyOnly = true;
+      } catch (e) { /* paramètres ignorés */ }
       syncFilterControlsFromState();
     }
     bindEvents();
