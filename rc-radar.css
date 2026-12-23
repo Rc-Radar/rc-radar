@@ -982,3 +982,31 @@ a.ed-category-card { display: flex; text-decoration: none; color: inherit; }
   .ed-gaz-title { font-size: min(4.15rem, 16.5vw); }
   .ed-br-m { display: inline; }
 }
+
+
+/* ===== Accueil ordinateur : version compacte, les 8 univers visibles dès l arrivée ===== */
+@media (min-width: 768px) {
+  .is-home .ed-topbar-inner { min-height: 4rem; }
+  .is-home .ed-topbar img { height: 2.5rem; }
+  .is-home .ed-topbar-btn { min-height: 2.6rem; font-size: 1rem; padding: 0 1rem; }
+  .ed-hero { margin-top: -4.1rem; padding-top: 4.6rem; padding-bottom: 1.5rem; justify-content: flex-end; min-height: clamp(21rem, 23vw, 31rem); }
+  .ed-hero-photo { bottom: 2px; left: 27%; right: -5%; background-position: 50% 74%; }
+  .ed-hero::before { background:
+    linear-gradient(90deg, #FAFAF8 27.2%, rgba(250,250,248,.86) 38%, rgba(250,250,248,.58) 49%, rgba(250,250,248,0) 60%),
+    linear-gradient(rgba(250,250,248,0) 78%, #FAFAF8 97%); }
+  .ed-hero-title { font-size: clamp(2.5rem, 4.32vw, 5.12rem); line-height: 1.02; }
+  .ed-hero-title br:first-of-type { display: none; }
+  .ed-hero-search { width: clamp(29rem, 40.2vw, 46rem); height: 4.45rem; margin-top: 1.3rem; }
+  .ed-hero-search input { font-size: 1.19rem; padding-left: 1.45rem; }
+  .ed-hero-submit { width: 5.2rem; } .ed-hero-submit svg { width: 1.8rem; }
+  .ed-hero-clear { right: 5.4rem; }
+  .is-searching .ed-hero { min-height: 0; padding-top: 4.9rem; padding-bottom: 1.2rem; }
+  .ed-home-head { margin: 0.6rem 0 0.9rem; }
+  .ed-home-h2 { font-size: 2.2rem; }
+  .ed-home-cta { min-height: 3rem; font-size: 1.1rem; padding: 0 1.3rem; }
+  .ed-gaz { margin-top: 2.2rem; padding-top: 2rem; }
+  .ed-gaz-head { margin-bottom: 1.3rem; }
+  .ed-gaz-title { font-size: clamp(3.2rem, 5.28vw, 5.92rem); }
+}
+@media (min-width: 900px) { .ed-cat-mosaic { grid-auto-rows: clamp(135px, 10.3vw, 210px); } 
+  .ed-category-card-title { font-size: clamp(1.4rem, 1.65vw, 2rem); } .ed-cat-big .ed-category-card-title { font-size: clamp(2rem, 2.5vw, 3rem); } }
