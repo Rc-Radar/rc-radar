@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" type="image/png" href="favicon.png?v=2" />
   <title>RC Radar — Comparateur de prix modélisme RC</title>
   <link rel="canonical" href="https://rc-radar.github.io/rc-radar/" />
   <meta property="og:url" content="https://rc-radar.github.io/rc-radar/" />
   <meta property="og:site_name" content="RC Radar" />
-  <meta property="og:image" content="https://rc-radar.github.io/rc-radar/apercu.png" />
-  <meta property="og:image:width" content="990" />
-  <meta property="og:image:height" content="596" />
-  <meta property="og:image:alt" content="Logo RC Radar" />
+  <meta property="og:image" content="https://rc-radar.github.io/rc-radar/apercu.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="RC Radar, comparateur de prix du modélisme RC" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RC Radar — Comparateur de prix modélisme RC" />
-  <meta name="twitter:image" content="https://rc-radar.github.io/rc-radar/apercu.png" />
+  <meta name="twitter:image" content="https://rc-radar.github.io/rc-radar/apercu.jpg" />
   <meta name="description" content="Comparez les offres de voitures, drones, avions, bateaux et autres modèles radiocommandés chez des boutiques spécialisées." />
   <meta property="og:title" content="RC Radar — Comparateur de prix modélisme RC" />
   <meta property="og:description" content="Comparez les offres de modélisme radiocommandé chez des boutiques spécialisées." />
@@ -24,7 +24,7 @@
   <!-- Polices éditoriales : Barlow Condensed (titres) & Inter (corps 15 px) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -40,52 +40,25 @@
     };
   </script>
 
-  <link rel="stylesheet" href="rc-radar.css?v=6" />
+  <link rel="preload" as="image" href="accueil.webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="stylesheet" href="rc-radar.css?v=7" />
 </head>
-<body>
+<body class="is-home">
 
   <!-- BANDEAU ROUGE FIXE NON FERMABLE EN MODE APERÇU DÉMO -->
   <div id="demo-fixed-banner" role="alert" class="hidden ed-demo-fixed-banner">
     DONNÉES FICTIVES : aperçu de développement, ne pas publier
   </div>
 
-  <!-- EN-TÊTE : barre fine (logo, titre, recherche, Guide, À propos) -->
+  <!-- EN-TÊTE : logo, Guide, À propos (posé sur la photo de l'accueil sur ordinateur) -->
   <header class="ed-topbar w-full" aria-label="En-tête RC Radar">
     <div class="ed-topbar-inner w-full px-4 sm:px-6 lg:px-8 flex items-center gap-3 lg:gap-5">
       <a href="./" class="shrink-0 inline-flex items-center" aria-label="RC Radar, retour à l'accueil">
-        <img src="logo.png" alt="RC Radar" width="179" height="40" class="block h-8 sm:h-9 w-auto" />
+        <img src="logo.svg" alt="RC Radar" width="187" height="44" class="block h-8 sm:h-9 w-auto" />
       </a>
-      <h1 class="ed-topbar-title font-display font-bold tracking-tight leading-none sr-only lg:not-sr-only">Comparateur modélisme RC</h1>
-      <div id="header-search-group" class="ed-topbar-search flex-1 min-w-0 items-stretch gap-3">
-        <form id="home-search-form" data-home-search-form role="search" aria-label="Rechercher un modèle RC" class="flex-1 min-w-0">
-          <div class="relative w-full">
-            <svg class="w-5 h-5 ed-dim absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7.5" />
-              <path d="M20.5 20.5L16.2 16.2" stroke-linecap="round" />
-            </svg>
-            <input
-              id="home-search-input" data-home-search-input
-              type="search"
-              autocomplete="off"
-              placeholder="Rechercher un modèle, une marque..."
-              aria-label="Rechercher un modèle RC"
-              class="ed-control w-full h-11 pl-12 pr-11 text-base"
-            />
-            <button
-              id="home-clear-search-btn" data-home-search-clear
-              type="button"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center rounded-[5px] ed-muted hover:opacity-80 text-base"
-              aria-label="Effacer la recherche"
-            >✕</button>
-          </div>
-        </form>
-        <button id="home-browse-all-btn" type="button" class="ed-btn-catalog h-11 px-5 text-[15px] font-semibold rounded-none shrink-0 inline-flex items-center justify-center gap-2">
-          <span>Tout le catalogue</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      </div>
+      <span class="ed-topbar-title font-display font-bold tracking-tight leading-none">Comparateur modélisme RC</span>
       <div class="ed-topbar-actions ml-auto flex items-center gap-2 shrink-0">
-        <a href="guide-choisir-vehicule-rc.html" aria-label="Guide : quel véhicule choisir" class="ed-topbar-btn">Guide</a>
+        <a href="guide-choisir-vehicule-rc.html" aria-label="Guide : quel véhicule choisir" class="ed-topbar-btn">Guide<span class="ed-topbar-more"> d'achat</span></a>
         <button id="header-about-btn" type="button" class="ed-topbar-btn">À propos</button>
       </div>
     </div>
@@ -95,6 +68,7 @@
   <main id="main-content" class="w-full px-4 sm:px-6 lg:px-8 pt-5 pb-14">
 
     <noscript>
+      <style>.ed-hero { margin-top: 0 !important; padding-top: 2rem !important; }</style>
       <p class="text-sm ed-dim mb-5 max-w-3xl">
         RC Radar est un comparateur de prix de modélisme RC : voitures, camions, motos, drones FPV, avions, hélicoptères, bateaux et engins de chantier radiocommandés, chez des boutiques françaises. JavaScript est nécessaire pour afficher le catalogue : activez-le dans votre navigateur pour comparer les offres.
       </p>
@@ -127,6 +101,18 @@
          VUE 1 : ACCUEIL
          ====================================================================== -->
     <section id="view-home" aria-label="Accueil RC Radar">
+      <!-- Ordinateur : titre, recherche et photo. Sur téléphone, seul le titre reste, pour les lecteurs d'écran et Google -->
+      <div class="ed-hero">
+        <div class="ed-hero-photo" aria-hidden="true"></div>
+        <h1 class="ed-hero-title">Tous les prix du<br /> modélisme RC,<br /> sur un seul radar.</h1>
+        <form id="home-search-form" data-home-search-form role="search" aria-label="Rechercher un modèle RC" class="ed-hero-search">
+          <input id="home-search-input" data-home-search-input type="search" autocomplete="off" placeholder="Rechercher un modèle, une marque..." aria-label="Rechercher un modèle RC" />
+          <button id="home-clear-search-btn" data-home-search-clear type="button" class="hidden ed-hero-clear items-center justify-center" aria-label="Effacer la recherche">✕</button>
+          <button type="submit" class="ed-hero-submit" aria-label="Lancer la recherche">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></svg>
+          </button>
+        </form>
+      </div>
         <!-- Mobile : phrase à compléter -->
       <div id="home-phrase" class="ed-phrase" aria-label="Trouver un modèle">
         <p class="ed-phrase-sentence">
@@ -167,8 +153,6 @@
           </div>
         </form>
       </div>
-      <p class="ed-home-reassure"><span id="home-reassure-count">Boutiques françaises</span> comparées, prix relevés chaque nuit.</p>
-
       <!-- Résultats de recherche directe sur l'accueil -->
       <div id="home-search-results-section" class="hidden mt-6">
         <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
@@ -193,9 +177,13 @@
       </div>
 
       <!-- 8 catégories en accès direct (mosaïque : Voitures et Bateaux en grand) -->
-      <div id="home-categories-grid" aria-label="Choisir une catégorie" class="ed-cat-mosaic mt-2.5 w-full grid gap-[0.6rem]">
+      <div id="home-univers-head" class="ed-home-head">
+        <h2 class="ed-home-h2">Nos univers</h2>
+        <button id="home-browse-all-btn" type="button" class="ed-home-cta"><span>Voir tout le catalogue</span><svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" /></svg></button>
+      </div>
+      <div id="home-categories-grid" aria-label="Choisir une catégorie" class="ed-cat-mosaic w-full grid gap-[0.6rem]">
         <!-- Ligne 1 : 1. Voitures -->
-        <a href="voitures-rc.html" data-open-category="voiture" class="ed-category-card ed-cat-big w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <a href="voitures-rc.html" data-open-category="voiture" class="ed-category-card ed-cat-big w-full p-3 sm:p-3.5 text-left flex flex-col group">
           <img
             src="voiture.jpg"
             alt="Voitures RC"
@@ -205,16 +193,14 @@
             onerror="this.style.display='none';"
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
-          <div class="relative z-10 flex justify-end">
-            <span id="home-count-voiture" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[5px] whitespace-nowrap">Chargement...</span>
-          </div>
-          <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight">Voitures</h2>
+          <div class="relative z-10 mt-auto">
+            <h3 class="ed-category-card-title">Voitures</h3>
+            <span id="home-count-voiture" class="ed-category-total">Chargement...</span>
           </div>
         </a>
 
         <!-- Ligne 1 : 2. Motos -->
-        <a href="motos-rc.html" data-open-category="moto" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <a href="motos-rc.html" data-open-category="moto" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col group">
           <img
             src="moto.jpg"
             alt="Motos RC"
@@ -224,16 +210,14 @@
             onerror="this.style.display='none';"
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
-          <div class="relative z-10 flex justify-end">
-            <span id="home-count-moto" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[5px] whitespace-nowrap">Chargement...</span>
-          </div>
-          <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Motos</h2>
+          <div class="relative z-10 mt-auto">
+            <h3 class="ed-category-card-title">Motos</h3>
+            <span id="home-count-moto" class="ed-category-total">Chargement...</span>
           </div>
         </a>
 
         <!-- Ligne 1 : 3. Camions -->
-        <a href="camions-rc.html" data-open-category="camion" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <a href="camions-rc.html" data-open-category="camion" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col group">
           <img
             src="camion.jpg"
             alt="Camions RC"
@@ -243,16 +227,14 @@
             onerror="this.style.display='none';"
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
-          <div class="relative z-10 flex justify-end">
-            <span id="home-count-camion" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[5px] whitespace-nowrap">Chargement...</span>
-          </div>
-          <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Camions</h2>
+          <div class="relative z-10 mt-auto">
+            <h3 class="ed-category-card-title">Camions</h3>
+            <span id="home-count-camion" class="ed-category-total">Chargement...</span>
           </div>
         </a>
 
         <!-- Ligne 1 : 4. Avions -->
-        <a href="avions-rc.html" data-open-category="avion" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <a href="avions-rc.html" data-open-category="avion" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col group">
           <img
             src="avion.jpg"
             alt="Avions RC"
@@ -262,16 +244,14 @@
             onerror="this.style.display='none';"
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
-          <div class="relative z-10 flex justify-end">
-            <span id="home-count-avion" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[5px] whitespace-nowrap">Chargement...</span>
-          </div>
-          <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Avions</h2>
+          <div class="relative z-10 mt-auto">
+            <h3 class="ed-category-card-title">Avions</h3>
+            <span id="home-count-avion" class="ed-category-total">Chargement...</span>
           </div>
         </a>
 
         <!-- Ligne 2 : 5. Drones / Drones FPV -->
-        <a href="drones-fpv.html" data-open-category="drone" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <a href="drones-fpv.html" data-open-category="drone" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col group">
           <img
             src="drone.jpg"
             alt="Drones / Drones FPV"
@@ -281,16 +261,14 @@
             onerror="this.style.display='none';"
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
-          <div class="relative z-10 flex justify-end">
-            <span id="home-count-drone" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[5px] whitespace-nowrap">Chargement...</span>
-          </div>
-          <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Drones / Drones FPV</h2>
+          <div class="relative z-10 mt-auto">
+            <h3 class="ed-category-card-title">Drones FPV</h3>
+            <span id="home-count-drone" class="ed-category-total">Chargement...</span>
           </div>
         </a>
 
         <!-- Ligne 2 : 6. Bateaux -->
-        <a href="bateaux-rc.html" data-open-category="bateau" class="ed-category-card ed-cat-big w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <a href="bateaux-rc.html" data-open-category="bateau" class="ed-category-card ed-cat-big w-full p-3 sm:p-3.5 text-left flex flex-col group">
           <img
             src="bateau.jpg"
             alt="Bateaux RC"
@@ -300,16 +278,14 @@
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://placehold.co/800x450/163A50/FFFFFF?text=Bateaux+RC';}else{this.style.display='none';}"
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
-          <div class="relative z-10 flex justify-end">
-            <span id="home-count-bateau" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[5px] whitespace-nowrap">Chargement...</span>
-          </div>
-          <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight">Bateaux</h2>
+          <div class="relative z-10 mt-auto">
+            <h3 class="ed-category-card-title">Bateaux</h3>
+            <span id="home-count-bateau" class="ed-category-total">Chargement...</span>
           </div>
         </a>
 
         <!-- Ligne 2 : 7. Hélicoptères -->
-        <a href="helicopteres-rc.html" data-open-category="helicoptere" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <a href="helicopteres-rc.html" data-open-category="helicoptere" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col group">
           <img
             src="helicoptere.jpg"
             alt="Hélicoptères RC"
@@ -319,16 +295,14 @@
             onerror="this.style.display='none';"
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
-          <div class="relative z-10 flex justify-end">
-            <span id="home-count-helicoptere" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[5px] whitespace-nowrap">Chargement...</span>
-          </div>
-          <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Hélicoptères</h2>
+          <div class="relative z-10 mt-auto">
+            <h3 class="ed-category-card-title">Hélicoptères</h3>
+            <span id="home-count-helicoptere" class="ed-category-total">Chargement...</span>
           </div>
         </a>
 
         <!-- Ligne 2 : 8. Engins de chantier -->
-        <a href="engins-rc.html" data-open-category="chantier" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col justify-between group">
+        <a href="engins-rc.html" data-open-category="chantier" class="ed-category-card w-full p-3 sm:p-3.5 text-left flex flex-col group">
           <img
             src="chantier.jpg"
             alt="Engins de chantier RC"
@@ -338,29 +312,21 @@
             onerror="this.style.display='none';"
           />
           <div class="ed-category-card-scrim" aria-hidden="true"></div>
-          <div class="relative z-10 flex justify-end">
-            <span id="home-count-chantier" class="ed-category-count text-[11px] font-medium px-2 py-0.5 rounded-[5px] whitespace-nowrap">Chargement...</span>
-          </div>
-          <div class="relative z-10">
-            <h2 class="ed-category-card-title font-display text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight">Engins de chantier</h2>
+          <div class="relative z-10 mt-auto">
+            <h3 class="ed-category-card-title">Engins de chantier</h3>
+            <span id="home-count-chantier" class="ed-category-total">Chargement...</span>
           </div>
         </a>
       </div>
 
-      <!-- ====================================================================
-           BON PLAN DU JOUR — Barre réduite au seul rectangle jaune
-           (Modèles complets uniquement, pièces détachées exclues d'office)
-           ==================================================================== -->
-      <section id="home-daily-deals-section" class="mt-8" aria-labelledby="home-deals-title">
-        <div class="flex items-center justify-between gap-3 flex-wrap">
-          <h2 id="home-deals-title" class="ed-deal-pill-red">Bon plan du jour</h2>
-          <button id="home-all-deals-btn" type="button" class="font-display text-[20px] font-bold leading-[1.1] text-[#16171A] hover:text-[#1D4ED8] hover:underline underline-offset-4 inline-flex items-center gap-1.5 transition-colors bg-transparent border-0 p-1">
-            <span>Toutes les promos</span>
-            <span aria-hidden="true">→</span>
-          </button>
+      <!-- PLEIN GAZ SUR LES PRIX : meilleures promos du jour (modèles complets, pièces exclues) -->
+      <section id="home-daily-deals-section" class="ed-gaz" aria-labelledby="home-deals-title">
+        <div class="ed-gaz-head">
+          <h2 id="home-deals-title" class="ed-gaz-title">Plein gaz<br class="ed-br-m" /> sur les prix</h2>
+          <button id="home-all-deals-btn" type="button" class="ed-home-cta ed-gaz-cta"><span>Voir toutes les promos</span><svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" /></svg></button>
         </div>
 
-        <div id="home-daily-deals-grid" class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-stretch"></div>
+        <div id="home-daily-deals-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-stretch"></div>
 
         <div id="home-daily-deals-empty" class="hidden ed-surface mt-4 p-6 text-center space-y-2">
           <p class="font-medium text-sm">Aucune promotion sur un modèle complet pour le moment.</p>
@@ -713,6 +679,6 @@
   <!-- NOTIFICATION DISCRÈTE -->
   <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 ed-surface px-4 py-2.5 text-sm font-medium"></div>
 
-  <script src="rc-radar.js?v=6" defer></script>
+  <script src="rc-radar.js?v=7" defer></script>
 </body>
 </html>

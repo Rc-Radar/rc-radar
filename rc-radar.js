@@ -1383,7 +1383,7 @@
               <span class="ed-stock-badge">En stock</span>
             </div>
             <div class="text-sm ed-dim line-through leading-tight">${escapeHtml(formatPrice(best.old_price_eur))}</div>
-            <div class="text-xs font-medium leading-snug truncate pt-0.5" style="color:#1E5631;">Économie : ${escapeHtml(formatPrice(best.savingsEur))} · ${escapeHtml(best.shop)}</div>
+            <div class="text-xs font-medium leading-snug truncate pt-0.5" style="color:#047857;">Économie : ${escapeHtml(formatPrice(best.savingsEur))} · ${escapeHtml(best.shop)}</div>
           </div>
 
           <div class="pt-3 mt-auto border-t border-[var(--border)] flex flex-col gap-1">
@@ -2362,8 +2362,9 @@
     document.querySelectorAll("[data-home-search-input]").forEach((inp) => {
       if (inp.value !== state.homeSearch) inp.value = state.homeSearch;
     });
-    const headerSearch = document.getElementById("header-search-group");
-    if (headerSearch) headerSearch.classList.toggle("is-off", state.view !== "home");
+    document.body.classList.toggle("is-searching", hasHomeQuery);
+    const universHead = document.getElementById("home-univers-head");
+    if (universHead) universHead.classList.toggle("hidden", hasHomeQuery);
 
     const resultsSection = document.getElementById("home-search-results-section");
     const categoriesGrid = document.getElementById("home-categories-grid");
@@ -2562,6 +2563,7 @@
     const homeView = document.getElementById("view-home");
     const universeView = document.getElementById("view-universe");
     if (homeView) homeView.classList.toggle("hidden", showUnavailable || state.view !== "home");
+    document.body.classList.toggle("is-home", Boolean(homeView) && !showUnavailable && state.view === "home");
     if (universeView) universeView.classList.toggle("hidden", showUnavailable || state.view !== "universe");
 
     if (showUnavailable) {
