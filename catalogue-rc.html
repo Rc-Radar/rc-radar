@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="favicon.png?v=2" />
+  <title>Tout le catalogue RC : comparateur de prix — RC Radar</title>
+  <link rel="canonical" href="https://rc-radar.github.io/rc-radar/catalogue-rc.html" />
+  <meta name="description" content="Voitures, bateaux, avions, drones, camions et engins radiocommandés : tout le catalogue RC Radar, trié par prix, marque ou échelle, en boutiques françaises." />
+  <meta property="og:url" content="https://rc-radar.github.io/rc-radar/catalogue-rc.html" />
+  <meta property="og:site_name" content="RC Radar" />
+  <meta property="og:title" content="Tout le catalogue RC : comparateur de prix — RC Radar" />
+  <meta property="og:description" content="Voitures, bateaux, avions, drones, camions et engins radiocommandés : tout le catalogue RC Radar, trié par prix, marque ou échelle, en boutiques françaises." />
+  <meta property="og:image" content="https://rc-radar.github.io/rc-radar/apercu.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="RC Radar, comparateur de prix du modélisme RC" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tout le catalogue RC : comparateur de prix — RC Radar" />
+  <meta name="twitter:description" content="Voitures, bateaux, avions, drones, camions et engins radiocommandés : tout le catalogue RC Radar, trié par prix, marque ou échelle, en boutiques françaises." />
+  <meta name="twitter:image" content="https://rc-radar.github.io/rc-radar/apercu.jpg" />
+
+  <!-- Polices éditoriales : Barlow Condensed (titres) & Inter (corps 15 px) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            display: ["Barlow Condensed", "Impact", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="rc-radar.css?v=12" />
+</head>
+<body data-rc-page="category" data-rc-category="all" data-rc-base="./">
+
+  <!-- BANDEAU ROUGE FIXE NON FERMABLE EN MODE APERÇU DÉMO -->
+  <div id="demo-fixed-banner" role="alert" class="hidden ed-demo-fixed-banner">
+    DONNÉES FICTIVES : aperçu de développement, ne pas publier
+  </div>
+
+  <!-- BANDEAU EN-TÊTE COLLÉ AU PLUS HAUT DE LA PAGE -->
+  <header class="ed-topbar w-full" aria-label="En-tête RC Radar">
+    <div class="ed-topbar-inner w-full px-4 sm:px-6 lg:px-8 flex items-center gap-3 lg:gap-5">
+      <a href="./" class="shrink-0 inline-flex items-center" aria-label="RC Radar, retour à l'accueil">
+        <img src="logo.svg" alt="RC Radar" width="187" height="44" class="block h-8 sm:h-9 w-auto" />
+      </a>
+      <span class="ed-topbar-title font-display font-bold tracking-tight leading-none">Comparateur modélisme RC</span>
+      <div class="flex-1"></div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="./" class="ed-topbar-btn ed-topbar-home" aria-label="Accueil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 10v10h13V10"/></svg><span>Accueil</span></a>
+        <a href="guide-choisir-vehicule-rc.html" class="ed-topbar-btn">Guide<span class="ed-topbar-more"> d'achat</span></a>
+        <button id="header-about-btn" type="button" class="ed-topbar-btn">À propos</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main id="main-content" class="w-full px-4 sm:px-6 lg:px-8 pt-5 pb-14">
+    <section class="ed-band" aria-labelledby="category-h1">
+      <svg class="ed-band-radar" viewBox="0 0 600 280" fill="none" aria-hidden="true"><g stroke="#1D4ED8" stroke-width="22"><circle cx="470" cy="70" r="80"/><circle cx="470" cy="70" r="150" opacity=".6"/><circle cx="470" cy="70" r="220" opacity=".32"/><circle cx="470" cy="70" r="290" opacity=".15"/></g><circle cx="470" cy="70" r="24" fill="#FACC15"/></svg>
+      <nav aria-label="Fil d'Ariane" class="ed-breadcrumb">
+        <a href="./">Accueil RC Radar</a>
+        <span aria-hidden="true"> › </span>
+        <span aria-current="page">Tout le catalogue</span>
+      </nav>
+      <h1 id="category-h1">Tout le catalogue RC<span class="ed-vh"> : comparateur de prix</span></h1>
+      <p class="ed-band-desc">Tous les modèles, toutes catégories : filtrez par prix, type, échelle ou marque.</p>
+      <p class="ed-band-desc-m">Comparez les prix de <span id="band-shop-count">boutiques françaises</span></p>
+      <div id="band-search"></div>
+    </section>
+
+    <noscript>
+      <p class="text-sm ed-dim mb-5 max-w-3xl">
+        Activez JavaScript dans votre navigateur pour charger le catalogue, filtrer les modèles et comparer les prix entre boutiques françaises.
+      </p>
+    </noscript>
+
+    <!-- Bandeau cache périmé si l'API échoue et MODE_APERCU_DEMO est false -->
+    <div id="stale-cache-banner" role="status" class="hidden ed-stale-cache-banner mb-5 px-4 py-3 flex items-center justify-between gap-4 flex-wrap text-xs sm:text-sm">
+      <span id="stale-cache-banner-text" class="font-medium"></span>
+      <button id="stale-cache-retry-btn" type="button" class="ed-btn px-3.5 py-1.5 text-xs sm:text-sm font-semibold shrink-0">
+        Réessayer
+      </button>
+    </div>
+
+    <!-- Écran d'indisponibilité si l'API échoue, MODE_APERCU_DEMO est false et aucun cache n'existe -->
+    <section id="catalog-unavailable-screen" aria-live="polite" class="hidden ed-surface max-w-xl mx-auto my-12 px-6 py-12 text-center space-y-4">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        Le catalogue est momentanément indisponible
+      </h2>
+      <p class="text-sm ed-muted">
+        Connexion au serveur impossible pour le moment. Veuillez réessayer dans quelques instants.
+      </p>
+      <div class="pt-2">
+        <button id="unavailable-retry-btn" type="button" class="ed-btn-catalog px-6 py-2.5 text-sm font-semibold">
+          Réessayer
+        </button>
+      </div>
+    </section>
+
+    <section id="view-universe" aria-label="Tout le catalogue">
+      <div id="rc-catalog-mount"></div>
+    </section>
+
+    <nav aria-label="Parcourir par catégorie" class="ed-related-cats">
+      <h2 class="font-display text-xl font-bold tracking-tight mb-3">Parcourir par catégorie</h2>
+      <ul class="flex flex-wrap gap-2.5">
+        <li><a href="voitures-rc.html" class="ed-related-cat-link">Voitures RC</a></li>
+        <li><a href="motos-rc.html" class="ed-related-cat-link">Motos RC</a></li>
+        <li><a href="camions-rc.html" class="ed-related-cat-link">Camions RC</a></li>
+        <li><a href="engins-rc.html" class="ed-related-cat-link">Engins de chantier RC</a></li>
+        <li><a href="bateaux-rc.html" class="ed-related-cat-link">Bateaux RC</a></li>
+        <li><a href="avions-rc.html" class="ed-related-cat-link">Avions RC</a></li>
+        <li><a href="helicopteres-rc.html" class="ed-related-cat-link">Hélicoptères RC</a></li>
+        <li><a href="drones-fpv.html" class="ed-related-cat-link">Drones FPV</a></li>
+        <li><a href="promos-rc.html" class="ed-related-cat-link">Toutes les promos</a></li>
+      </ul>
+    </nav>
+
+    <section class="ed-seo-text" aria-label="À propos de cette page">
+      <p>Cette page réunit tous les véhicules suivis par RC Radar : voitures, motos, camions, engins de chantier, bateaux, avions, hélicoptères et drones. Quand plusieurs boutiques vendent le même modèle, leurs offres sont regroupées sur une seule fiche, la moins chère en stock d'abord. Les prix sont relevés automatiquement chez des boutiques françaises et s'entendent hors frais de port quand ceux-ci ne sont pas connus. Pour choisir le bon type de véhicule, voir le <a href="guide-choisir-vehicule-rc.html">guide d'achat</a>.</p>
+    </section>
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="border-t border-[var(--border)] mt-10">
+    <div class="w-full px-4 sm:px-6 lg:px-8 pt-5">
+      <p class="text-xs ed-dim max-w-4xl leading-relaxed">
+        RC Radar est un comparateur de prix de modélisme RC : il rassemble les offres de boutiques françaises sélectionnées pour des voitures, camions, motos, drones FPV, avions, hélicoptères, bateaux et engins de chantier radiocommandés. Comparez les prix, la disponibilité et les caractéristiques (RTR, RTF, BNF), repérez les bons plans, puis rejoignez directement la boutique de votre choix. Gratuit et indépendant.
+      </p>
+    </div>
+    <nav aria-label="Catégories RC" class="w-full px-4 sm:px-6 lg:px-8 pt-3">
+      <ul class="ed-footer-cat-list flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs ed-muted">
+        <li><a href="./" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Accueil</a></li>
+        <li><a href="voitures-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Voitures RC</a></li>
+        <li><a href="motos-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Motos RC</a></li>
+        <li><a href="camions-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Camions RC</a></li>
+        <li><a href="avions-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Avions RC</a></li>
+        <li><a href="drones-fpv.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Drones FPV</a></li>
+        <li><a href="bateaux-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Bateaux RC</a></li>
+        <li><a href="helicopteres-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Hélicoptères RC</a></li>
+        <li><a href="engins-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Engins de chantier RC</a></li>
+      </ul>
+    </nav>
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4 flex-wrap text-xs ed-dim">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-1">
+        <span>RC Radar — Comparateur de modélisme RC prêt à rouler (RTR) et prêt à voler (RTF) · <span id="footer-shop-count">boutiques françaises</span>.</span>
+      </div>
+      <div class="ed-foot-links flex flex-col items-start sm:items-end sm:ml-auto gap-2">
+        <div class="flex items-center gap-4 flex-wrap">
+          <button type="button" id="footer-shops-btn" class="hover:underline">Boutiques FR</button>
+          <button type="button" data-legal="mentions" class="hover:underline">Mentions légales</button>
+          <button type="button" data-legal="privacy" class="hover:underline">Confidentialité</button>
+          <button type="button" data-legal="transparency" class="hover:underline">Transparence</button>
+        </div>
+        <span id="footer-catalog-date" class="hidden font-medium text-[var(--text-secondary)]"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="rc-radar.js?v=12" defer></script>
+</body>
+</html>

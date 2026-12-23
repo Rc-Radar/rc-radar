@@ -41,7 +41,7 @@
   </script>
 
   <link rel="preload" as="image" href="accueil.webp" media="(min-width: 768px)" fetchpriority="high" />
-  <link rel="stylesheet" href="rc-radar.css?v=11" />
+  <link rel="stylesheet" href="rc-radar.css?v=12" />
 </head>
 <body class="is-home">
 
@@ -58,7 +58,8 @@
       </a>
       <span class="ed-topbar-title font-display font-bold tracking-tight leading-none">Comparateur modélisme RC</span>
       <div class="ed-topbar-actions ml-auto flex items-center gap-2 shrink-0">
-        <a href="guide-choisir-vehicule-rc.html" aria-label="Guide : quel véhicule choisir" class="ed-topbar-btn">Guide<span class="ed-topbar-more"> d'achat</span></a>
+        <a id="home-fav-link" href="catalogue-rc.html?favoris=1" aria-label="Favoris" class="ed-topbar-btn ed-topbar-fav is-empty"><span class="ed-topbar-heart" aria-hidden="true">♥</span><span class="ed-topbar-fav-txt">Favoris</span><span id="home-fav-count"></span></a>
+        <a href="guide-choisir-vehicule-rc.html" class="ed-topbar-btn">Guide<span class="ed-topbar-more"> d'achat</span></a>
         <button id="header-about-btn" type="button" class="ed-topbar-btn">À propos</button>
       </div>
     </div>
@@ -168,6 +169,7 @@
         <p id="home-catalog-date" class="hidden ed-price-freshness-pill"><span class="ed-price-freshness-dot" aria-hidden="true"></span><span class="ed-price-freshness-text"></span></p>
 
         <div id="home-search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-stretch"></div>
+        <div id="home-search-more"></div>
 
         <div id="home-search-empty" class="hidden ed-surface py-10 px-6 text-center">
           <p class="font-medium text-base mb-1.5">Aucun modèle trouvé pour cette recherche</p>
@@ -179,7 +181,7 @@
       <!-- 8 catégories en accès direct (mosaïque : Voitures et Bateaux en grand) -->
       <div id="home-univers-head" class="ed-home-head">
         <h2 class="ed-home-h2">Nos univers</h2>
-        <button id="home-browse-all-btn" type="button" class="ed-home-cta"><span>Voir tout le catalogue</span><svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" /></svg></button>
+        <a href="catalogue-rc.html" class="ed-home-cta"><span>Voir tout le catalogue</span><svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" /></svg></a>
       </div>
       <div id="home-categories-grid" aria-label="Choisir une catégorie" class="ed-cat-mosaic w-full grid gap-[0.6rem]">
         <!-- Ligne 1 : 1. Voitures -->
@@ -323,7 +325,7 @@
       <section id="home-daily-deals-section" class="ed-gaz" aria-labelledby="home-deals-title">
         <div class="ed-gaz-head">
           <h2 id="home-deals-title" class="ed-gaz-title">Plein gaz<br class="ed-br-m" /> sur les prix</h2>
-          <button id="home-all-deals-btn" type="button" class="ed-home-cta ed-gaz-cta"><span>Voir toutes les promos</span><svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" /></svg></button>
+          <a href="promos-rc.html" class="ed-home-cta ed-gaz-cta"><span>Voir toutes les promos</span><svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" /></svg></a>
         </div>
 
         <div id="home-daily-deals-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-stretch"></div>
@@ -332,229 +334,6 @@
           <p class="font-medium text-sm">Aucune promotion sur un modèle complet pour le moment.</p>
         </div>
       </section>
-    </section>
-
-    <!-- ======================================================================
-         VUE CATALOGUE DE CATÉGORIE
-         ====================================================================== -->
-    <section id="view-universe" class="hidden" aria-label="Catalogue de la catégorie">
-      <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
-        <div class="flex items-baseline gap-3 flex-wrap">
-          <h2 id="results-title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Voitures</h2>
-          <span id="results-count" class="text-sm ed-dim" aria-live="polite">Chargement...</span>
-        </div>
-
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <button id="mobile-filters-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-sidebar" class="md:hidden ed-btn h-10 px-3.5 text-sm font-medium inline-flex items-center gap-1.5">
-            <span>Filtres</span>
-            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1D4ED8] text-white rounded-[5px] font-semibold leading-none">0</span>
-          </button>
-          <button id="favorites-toggle-btn" type="button" class="ed-btn h-10 px-3 text-sm font-medium inline-flex items-center gap-1.5" aria-pressed="false">
-            <span>Favoris</span>
-            <span id="favorites-count" class="hidden text-xs font-semibold">0</span>
-          </button>
-          <button id="quick-reset-btn" type="button" class="hidden text-sm ed-muted underline underline-offset-4">
-            Effacer les filtres
-          </button>
-        </div>
-      </div>
-
-      <!-- Recherche rapide dans la catégorie -->
-      <div class="relative mb-5">
-        <svg class="w-4 h-4 ed-dim absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7.5" />
-          <path d="M20.5 20.5L16.2 16.2" stroke-linecap="round" />
-        </svg>
-        <input
-          id="search-input"
-          type="search"
-          autocomplete="off"
-          placeholder="Rechercher un modèle, une marque, une référence dans cette catégorie..."
-          aria-label="Rechercher un modèle RC"
-          class="ed-control w-full h-11 pl-10 pr-9 text-sm"
-        />
-        <button
-          id="clear-search-btn"
-          type="button"
-          class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 items-center justify-center rounded-[5px] ed-muted hover:opacity-80 text-sm"
-          aria-label="Effacer la recherche"
-        >✕</button>
-      </div>
-
-      <!-- Disposition 2 colonnes : Colonne gauche (Bouton Accueil + Filtres) + Produits à droite -->
-      <div class="flex flex-col md:flex-row gap-6 items-start">
-        <!-- Colonne gauche : Bouton Accueil agrandi + Panneau Filtres (suit le défilement) -->
-        <div id="universe-left-column" class="w-full md:w-[250px] lg:w-[275px] shrink-0 md:sticky md:top-4 flex flex-col gap-3">
-          <button id="back-home-btn" type="button" class="ed-btn w-full h-12 px-4 text-base font-semibold inline-flex items-center justify-center gap-2 shadow-sm">
-            <span aria-hidden="true" class="text-lg leading-none">←</span>
-            <span id="back-home-label">Accueil</span>
-          </button>
-
-          <aside id="filters-sidebar" aria-label="Filtres de recherche" class="hidden md:block w-full md:max-h-[calc(100vh-6rem)] md:overflow-y-auto md:overscroll-contain ed-filters-scroll md:pr-1">
-            <div class="ed-surface p-4 sm:p-5 space-y-5">
-              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                <h2 class="text-base font-bold text-[var(--text-primary)]">Filtres</h2>
-                <button id="reset-filters-btn" type="button" class="text-xs font-semibold text-[#1D4ED8] hover:underline underline-offset-4">
-                  Réinitialiser
-                </button>
-              </div>
-
-              <!-- Type / Style (masqué automatiquement s'il n'y a qu'un seul style dans la famille) -->
-              <div id="wrap-filter-style">
-                <label for="filter-style" class="block ed-filter-section-title">Type / Style</label>
-                <select id="filter-style" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Style : tous</option>
-                </select>
-              </div>
-
-              <!-- Marque -->
-              <div>
-                <label for="filter-brand" class="block ed-filter-section-title">Marque</label>
-                <select id="filter-brand" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Marque : toutes</option>
-                </select>
-              </div>
-
-              <!-- Prix / Budget -->
-              <div>
-                <label for="filter-budget" class="block ed-filter-section-title">Prix</label>
-                <select id="filter-budget" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Budget : tous</option>
-                  <option value="UNDER_100">Moins de 100 €</option>
-                  <option value="100_200">100 € à 199,99 €</option>
-                  <option value="200_400">200 € à 399,99 €</option>
-                  <option value="400_600">400 € à 599,99 €</option>
-                  <option value="600_800">600 € à 799,99 €</option>
-                  <option value="800_1000">800 € à 999,99 €</option>
-                  <option value="1000_1300">1 000 € à 1 299,99 €</option>
-                  <option value="OVER_1300">1 300 € et plus</option>
-                  <option value="UNKNOWN">Prix non communiqué</option>
-                </select>
-              </div>
-
-              <!-- Échelle (placée entre Prix et Boutique) -->
-              <div id="wrap-filter-scale">
-                <label for="filter-scale" class="block ed-filter-section-title">Échelle</label>
-                <select id="filter-scale" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Toutes échelles</option>
-                </select>
-              </div>
-
-              <!-- Boutique -->
-              <div>
-                <label for="filter-shop" class="block ed-filter-section-title">Boutique</label>
-                <select id="filter-shop" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Toutes les boutiques</option>
-                </select>
-              </div>
-
-              <!-- Disponibilité & Équipements inclus -->
-              <div class="pt-4 border-t border-[var(--border)]">
-                <div class="ed-filter-section-title">Disponibilité &amp; Inclus</div>
-                <div class="space-y-2.5 text-sm">
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-stock" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>En stock uniquement</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-battery" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>Batterie incluse</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>Chargeur inclus</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-ready-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>Prêt à rouler (RTR, RTF)</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-kit-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>À monter (kit)</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>Pièces uniquement</span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Caractéristiques techniques -->
-              <div class="pt-4 border-t border-[var(--border)] space-y-3.5">
-                <div class="ed-filter-section-title !mb-1">Caractéristiques</div>
-
-                <div>
-                  <label for="filter-motor" class="block text-xs font-medium ed-muted mb-1">Motorisation</label>
-                  <select id="filter-motor" class="ed-control w-full h-10 px-3 text-sm font-medium">
-                    <option value="ALL">Toutes</option>
-                    <option value="Brushless">Brushless</option>
-                    <option value="Brushed">Brushed</option>
-                    <option value="Thermique">Thermique (essence, nitro)</option>
-                  </select>
-                </div>
-
-                <div id="wrap-filter-speed">
-                  <label for="filter-speed" class="block text-xs font-medium ed-muted mb-1">Vitesse minimale</label>
-                  <select id="filter-speed" class="ed-control w-full h-10 px-3 text-sm font-medium">
-                    <option value="0">Toutes vitesses</option>
-                    <option value="30">30 km/h et +</option>
-                    <option value="50">50 km/h et +</option>
-                    <option value="70">70 km/h et +</option>
-                    <option value="90">90 km/h et +</option>
-                  </select>
-                </div>
-
-                <div id="wrap-filter-fpv" class="hidden">
-                  <label for="filter-fpv" class="block text-xs font-medium ed-muted mb-1">Retour vidéo FPV</label>
-                  <select id="filter-fpv" class="ed-control w-full h-10 px-3 text-sm font-medium">
-                    <option value="ALL">Tous</option>
-                    <option value="YES">FPV uniquement</option>
-                    <option value="NO">Sans FPV</option>
-                  </select>
-                </div>
-
-                <div id="wrap-filter-autonomy" class="hidden">
-                  <label for="filter-autonomy" class="block text-xs font-medium ed-muted mb-1">Autonomie minimale</label>
-                  <select id="filter-autonomy" class="ed-control w-full h-10 px-3 text-sm font-medium">
-                    <option value="0">Toutes autonomies</option>
-                    <option value="5">5 min et +</option>
-                    <option value="10">10 min et +</option>
-                    <option value="15">15 min et +</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <!-- Colonne droite : Pastilles de filtres actifs + Tri + Grille 3 colonnes + Pagination -->
-        <div class="flex-1 min-w-0 w-full">
-          <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-            <div id="active-filters-bar" class="flex items-center gap-2 flex-wrap min-h-[2rem]"></div>
-
-            <div class="flex items-center gap-2 shrink-0 ml-auto">
-              <label for="sort-select" class="text-xs font-medium ed-muted whitespace-nowrap">Trier par</label>
-              <select id="sort-select" class="ed-control h-10 px-3 text-sm font-medium">
-                <option value="relevance">Pertinence</option>
-                <option value="price_asc">Prix croissant</option>
-                <option value="price_desc">Prix décroissant</option>
-                <option value="shops_desc">Plus de boutiques</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch" aria-hidden="true"></div>
-          <div id="models-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"></div>
-
-          <nav id="pagination-wrap" aria-label="Pagination" class="hidden mt-8 flex items-center justify-center gap-2 flex-wrap"></nav>
-
-          <div id="empty-state" class="hidden ed-surface py-12 px-6 text-center">
-            <p class="font-medium text-base mb-1.5">Aucun modèle ne correspond à ces critères</p>
-            <p class="text-sm ed-muted max-w-md mx-auto mb-5">Essayez d'élargir le budget, de changer de marque ou de réinitialiser vos filtres.</p>
-            <button id="empty-reset-btn" type="button" class="ed-btn px-4 py-2 text-sm font-medium">Réinitialiser les filtres</button>
-          </div>
-        </div>
-      </div>
     </section>
   </main>
 
@@ -581,7 +360,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-1">
         <span>RC Radar — Comparateur de modélisme RC prêt à rouler (RTR) et prêt à voler (RTF) · <span id="footer-shop-count">boutiques françaises</span>.</span>
       </div>
-      <div class="flex flex-col items-start sm:items-end gap-2">
+      <div class="ed-foot-links flex flex-col items-start sm:items-end sm:ml-auto gap-2">
         <div class="flex items-center gap-4 flex-wrap">
           <button type="button" id="footer-shops-btn" class="hover:underline">Boutiques FR</button>
           <button type="button" data-legal="mentions" class="hover:underline">Mentions légales</button>
@@ -606,17 +385,6 @@
       </div>
     </div>
   </aside>
-
-  <!-- BOUTON FLOTTANT RETOUR ACCUEIL MOBILE (visible à gauche uniquement au défilement sur mobile) -->
-  <button
-    id="floating-back-home-btn"
-    type="button"
-    aria-label="Retourner à l'accueil"
-    class="hidden md:hidden fixed top-3 left-4 z-40 bg-white/95 backdrop-blur-sm border border-[var(--border-strong)] shadow-md hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] h-11 px-4 rounded-[5px] text-base font-semibold inline-flex items-center gap-2 transition-all duration-150"
-  >
-    <span aria-hidden="true" class="text-lg leading-none">←</span>
-    <span>Accueil</span>
-  </button>
 
   <!-- TIROIR LATÉRAL DROIT : FICHE DÉTAILLÉE -->
   <div id="detail-drawer-modal" class="fixed inset-0 z-50 hidden bg-black/40 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="detail-drawer-title" tabindex="-1">
@@ -654,7 +422,7 @@
         <button id="shops-close-btn" type="button" class="ed-btn w-8 h-8 inline-flex items-center justify-center text-sm" aria-label="Fermer">✕</button>
       </div>
       <p class="text-sm ed-muted mt-3 mb-4">
-        Les offres sont relevées automatiquement chaque nuit auprès de boutiques spécialisées en France, uniquement sur les modèles prêts à rouler (RTR) ou prêts à voler (RTF).
+        Les offres sont relevées automatiquement chaque nuit auprès de boutiques spécialisées en France, puis triées par type : prêt à l'emploi, kit à monter, pièce ou carrosserie seule.
       </p>
       <div id="shops-modal-list" class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]"></div>
     </div>
@@ -679,6 +447,6 @@
   <!-- NOTIFICATION DISCRÈTE -->
   <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 ed-surface px-4 py-2.5 text-sm font-medium"></div>
 
-  <script src="rc-radar.js?v=11" defer></script>
+  <script src="rc-radar.js?v=12" defer></script>
 </body>
 </html>

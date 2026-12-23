@@ -446,7 +446,42 @@
       "corally": "Team Corally", "team corally": "Team Corally", "yokomo": "Team Yokomo", "team yokomo": "Team Yokomo",
       "losi": "Losi", "team losi": "Losi", "fg": "FG", "fms": "FMS", "cen": "CEN", "cen racing": "CEN", "hpi": "HPI", "mst": "MST", "mjx": "MJX",
       "hb racing": "HB Racing", "rc4wd": "RC4WD", "xray": "XRAY", "atomic rc mini": "Atomic RC", "cross rc": "Cross RC",
-      "action": "Action", "rastar": "Rastar", "siva": "Siva", "df models": "DF Models", "killer body": "Killerbody", "killerbody": "Killerbody"
+      "action": "Action", "rastar": "Rastar", "siva": "Siva", "df models": "DF Models", "killer body": "Killerbody", "killerbody": "Killerbody",
+      "eflite": "E-flite", "e flite": "E-flite", "max speed technology": "MST", "pro boat": "Pro Boat", "proboat": "Pro Boat", "revell": "Revell",
+      "ez wings": "EZ-Wings", "doublee": "Double E", "double e": "Double E"
+    },
+    // Marque absente de la boutique mais écrite dans le titre
+    TITLE_BRANDS: [
+      [/\b(team )?corally\b/, "Team Corally"], [/\bcross[ -]?rc\b/, "Cross RC"], [/\bpro ?boat\b/, "Pro Boat"], [/\be-?flite\b/, "E-flite"],
+      [/\bfm[ -]electrics?\b/, "FM Electrics"], [/\bdouble ?e\b/, "Double E"], [/\bdf[ -]models\b/, "DF Models"], [/\bturbo racing\b/, "Turbo Racing"],
+      [/\bheng long\b/, "Heng Long"], [/\bmhd(pro|fly|3s)?\b/, "MHD"], [/\bblackzon\b/, "Blackzon"], [/\byikong\b/, "Yikong"], [/\bhoshi\b/, "Hoshi"],
+      [/\bpichler\b/, "Pichler"], [/\bkavan\b/, "Kavan"], [/\bbilling\b/, "Billing Boats"], [/\bdumas\b/, "Dumas"], [/\bturkmodel\b/, "Turkmodel"],
+      [/\bkrick\b/, "Krick"], [/\bromarin\b/, "Romarin"], [/\bmantua\b/, "Mantua"], [/\bvolantex\b/, "Volantex"], [/\bjoysway\b/, "Joysway"],
+      [/\bhobby ?plus\b/, "Hobby Plus"], [/\bfuntek\b/, "Funtek"], [/\be-?zee\b/, "E-Zee"], [/\bsparko\b/, "Sparko"], [/\bveko\b/, "Veko"],
+      [/\bcarisma\b/, "Carisma"], [/\bhobao\b/, "Hobao"], [/\budi\b/, "UDI"], [/\bamewi\b/, "Amewi"], [/\bhuina\b/, "Huina"], [/\bderbee\b/, "Derbee"],
+      [/\bzd racing\b/, "ZD Racing"], [/\btfl\b/, "TFL"], [/\bkootai\b/, "Kootai"], [/\bcarrera\b/, "Carrera"], [/\bafx\b/, "AFX"],
+      [/\bftx\b/, "FTX"], [/\bfms\b/, "FMS"], [/\bmjx\b/, "MJX"], [/\bxray\b/, "XRAY"], [/\bcen\b/, "CEN"], [/\bhbz\d+/, "HobbyZone"],
+      [/\b(scx10|scx24|scx30|ax24|axi-?\d+)\b/, "Axial"], [/\btraxxas\b/, "Traxxas"], [/\btamiya\b/, "Tamiya"], [/\bkyosho\b/, "Kyosho"], [/\bt2m\b/, "T2M"], [/\bhpi\b/, "HPI"]
+    ],
+    // Marque propre : celle de la boutique, sinon celle du titre
+    brandOf(m) {
+      const clean = this.cleanBrand(m.brand);
+      if (clean) return clean;
+      const t = this.normalizeText(m.model);
+      const hit = this.TITLE_BRANDS.find(([re]) => re.test(t));
+      return hit ? hit[1] : null;
+    },
+    // Échelle écrite dans le titre (« 1/10 », « 1:14 ») ou évidente d'après la gamme
+    scaleOf(m) {
+      const t = this.normalizeText(`${m.model || ""}`);
+      const found = Array.from(t.matchAll(/(?:^|[^\d.,\/])1\s?[\/:]\s?(\d{1,3})(?![\d\/]|[.,]\d)/g)).map((x) => Number(x[1])).filter((n) => n >= 4 && n <= 150);
+      if (new Set(found).size === 1) return `1/${found[0]}`;
+      if (m.scale) return m.scale;
+      if (/\b(trx-?4mt?|txc-4m)\b/.test(t)) return "1/18";
+      if (/\b(scx24|ax24)\b/.test(t)) return "1/24";
+      if (/\bscx30\b/.test(t)) return "1/30";
+      if (/\bmini-?z\b/.test(t) && !/\b(buggy|4x4|moto|monster|jimny|jeep|wrangler|4runner|hilux|optima|inferno|mx-01|mb-010)\b/.test(t)) return "1/28";
+      return null;
     },
     brandKey(raw) {
       return this.normalizeText(raw).replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
@@ -467,6 +502,7 @@
 
     isMerchOrNonRcProduct(m) {
       const title = this.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+      if (/\b(test product|produit test|produit de test|pokemon)\b/.test(title)) return true;
       const meta = this.normalizeText(`${m.style || ""} ${m.kit_type || ""}`);
 
       if (/\b(merch|merchandising|vetement|vetements|textile|apparel|clothing|goodies|lifestyle|wear)\b/.test(meta)) {
@@ -502,8 +538,10 @@
     // Garde-fou : une voiture étiquetée « Air » par erreur repasse en « Terre »
     fixCategory(m) {
       const cat = m.category === "Air" || m.category === "Eau" ? m.category : "Terre";
-      if (cat !== "Air") return cat;
       const t = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+      if (cat !== "Eau" && /\b(bateau|race boat|wave chopper|rc surfer|chalutier|turkmodel|traxxas disruptor)\b/.test(t)) return "Eau";
+      if (cat === "Terre" && (/\b(sky ?watcher)\b/.test(t) || (/\bmultiplex\b/.test(t) && !/\b(voiture|crawler|buggy|truck)\b/.test(t)))) return "Air";
+      if (cat !== "Air") return cat;
       if (/\b(bateau|racent atomic)\b/.test(t)) return "Eau";
       const carCue = /\b(voiture|hobao|hyper vse?|hyper vte?|buggy|truggy|monster truck|monster|crawler|short course|touring|drift|2wd|4wd|4x4|6x6|6wd|carrosserie|porsche|gt3|rally|rallye)\b/.test(t);
       const airCue = /\b(avion|planeur|drone|fpv|helico|helicoptere|quadri|quadricoptere|whoop|cinewhoop|tinywhoop|warbird|glider|biplan|spitfire|cessna|aile volante|multirotor|hexacopter|jet|edf|vtol)\b/.test(t);
@@ -520,9 +558,16 @@
         return null;
       }
       const category = CatalogService.fixCategory(m);
+      if (category === "Eau" && m.category !== "Eau") return /\b(race boat|disruptor)\b/.test(t) ? "Offshore / Vitesse" : "Bateau";
       if (category === "Eau") return CatalogService.fixBoatStyle(t, style);
-      if (category === "Air") return CatalogService.fixPlaneStyle(t, style);
-      return CatalogService.fixTruckStyle(t, style, SearchEngine.computeTerreSub(m));
+      if (category === "Air") {
+        const sub = SearchEngine.classifyAirSub(m);
+        if (sub === "drone") return "Drone / FPV";
+        if (sub === "helicoptere") return "Hélicoptère";
+        return CatalogService.fixPlaneStyle(t, /^(avion|planeur)/i.test(style || "") ? style : "Avion");
+      }
+      const sub = SearchEngine.computeTerreSub(m);
+      return sub === "voiture" ? CatalogService.fixCarStyle(t, style) : CatalogService.fixTruckStyle(t, style, sub);
     },
     fixBoatStyle(t, style) {
       if (/\b(voilier|dragon rc|dragon 1\/12|polar ship fram|colin archer)\b/.test(t)) return "Voilier";
@@ -540,17 +585,45 @@
       if (/\b(planeur|motoplaneur|glider|freeman|radian|conscendo)\b/.test(t)) return "Planeur / Motoplaneur";
       if (/\b(boeing|787|beechcraft|ec-?1500|air tractor)\b/.test(t)) return "Avion";
       // Jets et avions de chasse
-      if (/\b(edf|jet|viper|f-?16|f-?86|mig|rafale|scorpion|l-?39|habu|marlin|v1200|b-?25|raf fighter|usaaf fighter)\b/.test(t)) return "Avion Voltige / Warbird";
+      if (/\b(edf|jet|viper|f-?16|f-?86|mig|rafale|scorpion|l-?39|habu|marlin|v1200|b-?25|raf fighter|usaaf fighter|acromaster|learjet|slick x360|parkmaster)\b/.test(t)) return "Avion Voltige / Warbird";
       // Ailes hautes et avions-écoles : le même modèle garde le même type dans toutes les boutiques
-      if (/\b(skytrainer|gyro trainer|sport cub|mini cub|carbon cub|super cub|pa-?18|champ|aeroscout|apprentice|trainstar|sport flyer|school fighter|funcub|maule|ranger|timber(?! x\b))\b/.test(t)) return "Avion Débutant";
+      if (/\b(skytrainer|gyro trainer|sport cub|mini cub|carbon cub|super cub|pa-?18|champ|aeroscout|apprentice|trainstar|sport flyer|school fighter|funcub|funnycub|beaver|maule|ranger|timber(?! x\b))\b/.test(t)) return "Avion Débutant";
       if (/\bstol\b/.test(t)) return "Avion";
       return style;
     },
+    // Types évidents d'après le nom du modèle : le même modèle garde le même type dans toutes les boutiques
+    fixCarStyle(t, style) {
+      if (/\b(maxx slash|slash)\b/.test(t)) return "Short Course";
+      if (/\b(savage|xrt|widemaxx|wide-maxx)\b/.test(t)) return "Monster Truck";
+      if (/\b(infraction|felony|vendetta|limitless)\b/.test(t)) return "Piste / Touring";
+      if (/\b(fazer|rs4|sport 3)\b/.test(t) && !/\b(drift|mad van|madvan)\b/.test(t)) return "Piste / Touring";
+      if (/\binferno\b/.test(t) && !/\b(truggy|mp10t|st)\b/.test(t)) return "Buggy";
+      if (style === "Truggy" && /\bbuggy\b/.test(t) && !/\btruggy\b/.test(t)) return "Buggy";
+      if (style === "Buggy" && /\btruggy\b/.test(t) && !/\bbuggy\b/.test(t)) return "Truggy";
+      if (style) return style;
+      const rules = [
+        ["Rallye", /\b(wrc|rally|rallye)\b/],
+        ["Short Course", /\b(short course|desert truck|sc[ -]?truck|sc|jumpshot|raptor|apache|x-sc|vyper|pirate shooter|kb10l)\b/],
+        ["Truggy", /\b(truggy|fightertruggy|stadium truck|rustler|furago|carnage|rc10t|t7|spryte st|bullet st|venom)\b/],
+        ["Crawler", /\b(crawler|land cruiser|bronco|venture18|gs02f?|buffalo|vrd|g63|axp8|jeep|willys|mogrich|rock racer|trail truck|fcx10\w*|lc80|g6-01)\b/],
+        ["Monster Truck", /\b(monster\w*|mt|m\. ?truck|mt10|mt18|bigfoot|stampede|hoss|hooss|maxx|punisher|kagama|quantum|gorgon|ramraider|drakuro|khaos|fasttruck\w*|tb8|midnight pumpkin|lunch box|wild willy|clod buster|mad zombie|bad beetle|crusher|gunner|hyper rapide|df-?06|stx)\b/],
+        ["Buggy", /\b(buggy|desert b\.?|sand car|sand master|axxe|hornet|grasshopper|frog|astute|avante|hotshot|spark xb-?6|syncro-?\d?|asuga|jato|hyper vs\w*|vse|8ight\w*|spirit nxt|rc10|fun cross|marder|fast attack|snake|mad ?max|reeper|hyper go|frenzy|raptor ii|stinger|kansas|pirate|mud mad|n51[78])\b/],
+        ["Piste / Touring", /\b(nano[ -]?ttr|rs4|sport 3|fazer|micro sport|micro muscle|1\/76\w*|1\/87|rookie speed|tcr(-m)?|rc28r|rc12l|a12x|f-?104|formule 1|x1 2027|sportsline|sportline|challenge line|tt-?01e?|xm-01|c11|imsa|gt3\w*|gt24|plazma|fantom|vte2|amg|on road|ravaglia|warsteiner|porsche|subaru|panther racing|g4 e-class|disruptor)\b/]
+      ];
+      const hit = rules.find(([, re]) => re.test(t));
+      return hit ? hit[0] : null;
+    },
     fixTruckStyle(t, style, sub) {
       if (/\bxrt\b/.test(t) && style === "Camion de course") return "Monster Truck";
-      if (sub === "chantier" && style === "Crawler") return "Engin de chantier";
+      if (sub === "chantier") {
+        // Un camion routier à benne reste un camion ; un tombereau est une machine de chantier
+        if (/\b(tombereaux?|a40g|a60h|articule)\b/.test(t)) return "Engin de chantier";
+        if (/\b(bennes?|kipper|dump truck|camion-benne)\b/.test(t) && !/\b(pelleteuse|chargeuse)\b/.test(t)) return "Camion benne";
+        return style === "Crawler" || !style ? "Engin de chantier" : style;
+      }
       if (sub !== "camion") return style;
-      if (/\b(reinert|hahn|tankpool|buggyra)\b/.test(t)) return "Camion de course";
+      if (/\bkipper\b/.test(t)) return "Camion benne";
+      if (/\b(reinert|hahn|tankpool\d*|buggyra)\b/.test(t)) return "Camion de course";
       // Camions militaires et tout-terrain
       if (/\b(militaire|cross[ -]?rc|unimog|hummer)\b/.test(t)) return style === "Crawler" && !/\bmc8\b/.test(t) ? style : "Camion";
       // Un camion routier n'est pas un engin de chantier
@@ -703,6 +776,8 @@
         .map((o) => {
           const byTitle = this.kindFromTitle(model.brand, o.title_raw || model.model, o.url, o.shop);
           const byShop = this.kindFromShopType(o);
+          // FG : une voiture complète rangée par la boutique avec les pièces
+          if (byShop === "part" && byTitle === "unknown" && /^fg (challenge|sport)s?[ -]?line \d{3}e?\b/.test(CatalogService.normalizeText(`${model.brand || ""} ${model.model || ""}`))) return "unknown";
           if (!byShop) return byTitle;
           // Le rayon « pièces / carrosserie » de la boutique l'emporte, sauf preuve écrite dans le titre
           if (byShop === "body" || byShop === "part") return byTitle === "ready" || byTitle === "kit" ? (byShop === "body" && byTitle === "kit" ? "body" : byTitle) : byTitle === "body" ? "body" : byShop;
@@ -733,7 +808,7 @@
     },
     sanitizeModels(rawList) {
       if (!Array.isArray(rawList)) return [];
-      return rawList
+      const models = rawList
         .filter((m) => m && typeof m === "object" && Array.isArray(m.offers) && m.offers.length > 0)
         .filter((m) => !this.isMerchOrNonRcProduct(m))
         .map((m) => {
@@ -766,6 +841,7 @@
                 in_stock: inStock,
                 url: ConfigStore.isAllowedStoreUrl(o.url, o.shop),
                 image_url: ConfigStore.isAllowedImageUrl(o.image_url, o.url),
+                variant: this.colorOf(o.title_raw),
                 battery_included: typeof o.battery_included === "boolean" ? o.battery_included : null,
                 charger_included: typeof o.charger_included === "boolean" ? o.charger_included : null,
                 // Le backend met « true » par défaut : on ne l'affiche que pour un modèle prouvé prêt à l'emploi
@@ -781,8 +857,9 @@
           if (offers.length === 0) return null;
           const allImages = Array.from(new Set(offers.map((o) => o.image_url).filter(Boolean)));
           const primaryImg = allImages[0] || null;
+          const brand = this.brandOf(m);
           const searchIndex = this.normalizeText([
-            m.brand, this.cleanBrand(m.brand), m.model, m.sku, CatalogService.fixStyle(m), m.motor, m.scale, m.category,
+            m.brand, brand, m.model, m.sku, CatalogService.fixStyle(m), m.motor, m.scale, m.category,
             offers.map((o) => o.shop).join(" ")
           ].filter(Boolean).join(" "));
 
@@ -810,13 +887,13 @@
             _kind: kind,
             id: String(m.id || Math.random().toString(36).slice(2)),
             category: CatalogService.fixCategory(m),
-            brand: this.isBrandNoise(m.brand) ? null : m.brand,
-            _brand: this.cleanBrand(m.brand),
+            brand,
+            _brand: brand,
             model: m.model || "Modèle RC",
             sku: m.sku || null,
             kit_type: m.kit_type || null,
             style: CatalogService.fixStyle(m),
-            scale: m.scale || null,
+            scale: this.scaleOf(m),
             size_mm: typeof m.size_mm === "number" ? m.size_mm : null,
             motor: kind === "body" || kind === "part" ? null
               : m.motor === "Thermique" ? m.motor
@@ -834,10 +911,116 @@
             offers,
             _primaryImg: primaryImg,
             _allImages: allImages,
-            _searchIndex: searchIndex
+            _refs: this.refsOf(m),
+            ...this.searchKeys(searchIndex)
           };
         })
         .filter(Boolean);
+      return this.mergeSameProducts(models);
+    },
+
+    searchKeys(index) {
+      return {
+        _searchIndex: index,
+        _searchWords: ` ${index.replace(/[^a-z0-9\/]+/g, " ")} `,
+        _searchJoined: index.replace(/-/g, "")
+      };
+    },
+
+    /* ------------------------------------------------------------------
+       MÊME PRODUIT, PLUSIEURS BOUTIQUES
+       Le backend relie les offres par le numéro de la boutique ; deux boutiques
+       l'écrivent souvent autrement (« TRX97054-1-GRN », « 97054-1 »). Ici on lit la
+       référence du fabricant et on réunit les fiches, coloris compris.
+       ------------------------------------------------------------------ */
+    refsOf(m) {
+      const txt = [m.brand, m.model, m.sku].concat((m.offers || []).flatMap((o) => [o.title_raw, o.offer_sku])).filter(Boolean).join(" | ").toUpperCase();
+      const refs = new Set();
+      const add = (prefix, re, clean) => {
+        for (const x of txt.matchAll(re)) refs.add(prefix + (clean ? clean(x[1]) : x[1]));
+      };
+      if (/TRAXXAS|\bTRX/.test(txt)) add("TRX", /(?:^|[^\dA-Z]|TRX)(\d{5,6}-\d{1,2})(?!\d)/g);
+      if (/TAMIYA/.test(txt)) add("TAM", /(?:^|[^\dA-Z])(4[67]\d{3}|5[678]\d{3})(?![\dA-Z])/g);
+      if (/\bHPI\b/.test(txt)) add("HPI", /(?:^|[^\dA-Z]|HP)(1[0-6]\d{4})(?!\d)/g);
+      if (/\bT2M\b/.test(txt)) add("T2M", /\b(T\d{3,4}[A-Z]{0,3})\b/g, (r) => r.replace(/(OR|GR|GY|RD|BK)$/, ""));
+      if (/CORALLY/.test(txt)) add("COR", /\bC-?(00\d{3})(?!\d)/g);
+      if (/KYOSHO/.test(txt)) add("KYO", /(?:^|[^\dA-Z]|K\.)(3\d{4}(?:T\d)?[A-Z]{0,6})(?![\dA-Z])/g, (r) => r.replace(/(T\d)[BSM]$/, "$1").replace(/(\d)[BT]$/, "$1"));
+      if (/\bXRAY\b/.test(txt)) add("XRY", /(?:^|[^\dA-Z])(3\d{5})(?!\d)/g);
+      if (/\bMST\b|MAX SPEED/.test(txt)) add("MST", /(?:^|[^\dA-Z])(53[0-9]{4})(?![\dA-Z])/g);
+      if (/\bMJX\b|HYPER GO/.test(txt)) add("MJX", /(?:^|[^\dA-Z]|MX-?)(1[0-6]\d{3}|43\d{3})(?!\d)/g);
+      add("", /\b((?:ARA|AXI|LOS|PRB|HBZ|EFLU|EFL|BLH)-?\d{4,6}(?:[A-SU-Z]{1,2}(?!\d))?(?:V\d)?)(?=T\d|[^A-Z0-9]|$)/g, (r) => r.replace(/-/g, ""));
+      add("", /\b(CRO\d{8}|HBP\d{7}|YK-?\d{4}|VK\d{5}|CA\d{5})(?!\d)/g, (r) => r.replace(/-/g, ""));
+      return Array.from(refs);
+    },
+    COLOR_RE: /\b(rouge|bleu ciel|bleu|vert|verte|noir|noire|orange|jaune|gris|grise|rose|fushia|fuchsia|blanc|blanche|violet|violette|marron|sable|tan|camo|rock ?.?n.?roll|40th)\b/i,
+    colorOf(title) {
+      const x = String(title || "").match(this.COLOR_RE);
+      return x ? x[1].toLowerCase() : null;
+    },
+    mergeSameProducts(models) {
+      const byRef = new Map();
+      models.forEach((m) => m._refs.forEach((r) => byRef.set(r, (byRef.get(r) || []).concat(m))));
+      const isBundle = (m) => /\b(combo|pack|bundle|premium)\b/.test(CatalogService.normalizeText(m.model));
+      const replacedBy = new Map();
+      const gone = new Set();
+      byRef.forEach((list) => {
+        // Un lot avec batteries, un kit et un prêt à rouler ne sont pas le même achat
+        const groups = new Map();
+        list.filter((m) => !gone.has(m) && !replacedBy.has(m) && m._kind !== "part" && m._kind !== "body").forEach((m) => {
+          const key = isBundle(m) ? "lot" : m._kind;
+          groups.set(key, (groups.get(key) || []).concat(m));
+        });
+        const unsure = groups.get("unknown");
+        const known = ["ready", "bind", "kit"].filter((k) => groups.has(k));
+        if (unsure && known.length === 1) {
+          groups.set(known[0], groups.get(known[0]).concat(unsure));
+          groups.delete("unknown");
+        }
+        groups.forEach((cards, key) => {
+          if (key === "lot" || cards.length < 2) return;
+          if (countShops(cards.flatMap((m) => m.offers)) < 2) return; // coloris d'une seule boutique : fiches gardées
+          if (new Set(cards.map((m) => SearchEngine.sectionOf(m))).size > 1) return;
+          if (this.namesConflict(cards)) return;
+          const prices = cards.flatMap((m) => m.offers).filter((o) => o.priceKnown).map((o) => o.price_eur);
+          if (prices.length > 1 && Math.max(...prices) > 2 * Math.min(...prices)) return; // écart suspect : sans doute deux versions
+          const merged = this.mergeCards(cards);
+          cards.forEach((m) => gone.add(m));
+          replacedBy.set(cards.reduce((a, b) => (models.indexOf(a) <= models.indexOf(b) ? a : b)), merged);
+        });
+      });
+      return models.map((m) => replacedBy.get(m) || (gone.has(m) ? null : m)).filter(Boolean);
+    },
+    // Même numéro mais carrosserie ou version différente (Corvette / Mustang, « PE » / « Pro ») : on ne réunit pas
+    namesConflict(cards) {
+      const re = /\b(mustang|corvette|camaro|porsche|bmw|supra|bronco|defender|chevy|chevrolet|ford|jeep|wrangler|gladiator|cherokee|tacoma|tundra|4runner|land cruiser|hilux|nissan|mazda|honda|subaru|mercedes|audi|dodge|toyota|cadillac|lancia|citroen|volkswagen)\b/g;
+      const sets = cards.map((m) => new Set(CatalogService.normalizeText(m.model).match(re) || [])).filter((x) => x.size);
+      const texts = cards.map((m) => CatalogService.normalizeText(m.model));
+      if (texts.some((t) => /\bpe\b/.test(t)) && texts.some((t) => /\bpro\b/.test(t))) return true;
+      return sets.some((a, i) => sets.slice(i + 1).some((b) => !Array.from(a).some((x) => b.has(x))));
+    },
+    mergeCards(cards) {
+      const score = (m) => (this.COLOR_RE.test(m.model) ? 0 : 4) + (m.scale ? 1 : 0) + (m._kind === "ready" || m._kind === "kit" ? 1 : 0)
+        + (m.model === m.model.toUpperCase() ? 0 : 1) + (m.model.length > 24 ? 1 : 0) - (m.model.length > 75 ? 1 : 0);
+      const base = cards.slice().sort((a, b) => score(b) - score(a))[0];
+      const common = (key) => {
+        const counts = new Map();
+        cards.forEach((m) => { if (m[key] !== null && m[key] !== undefined) counts.set(m[key], (counts.get(m[key]) || 0) + 1); });
+        const top = Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || (b[0] === base[key]) - (a[0] === base[key]))[0];
+        return top ? top[0] : null;
+      };
+      const merged = Object.assign({}, base);
+      ["brand", "_brand", "style", "scale", "size_mm", "motor", "drive", "battery_type", "speed_claim_kmh", "speed_condition", "waterproof", "level", "fpv", "range_m", "autonomy_min", "video_quality"]
+        .forEach((key) => { merged[key] = common(key); });
+      merged._kind = cards.map((m) => m._kind).find((k) => k !== "unknown") || "unknown";
+      merged._ids = cards.map((m) => m.id);
+      merged.sku = cards.map((m) => m.sku).filter(Boolean).sort((x, y) => x.length - y.length)[0] || null; // sans le code du coloris
+      // Plusieurs coloris sur la fiche : le titre n'en cite plus un seul
+      const colors = new Set(cards.flatMap((m) => m.offers).map((o) => o.variant).filter(Boolean));
+      if (colors.size > 1) merged.model = merged.model.replace(new RegExp(`\\s+(?:${this.COLOR_RE.source.slice(3, -3)}|blue|red|green|black)(?=\\s|$)`, "gi"), "").trim() || merged.model;
+      merged.offers = cards.flatMap((m) => m.offers).sort((a, b) => this.compareOffers(a, b));
+      merged._allImages = Array.from(new Set(base.offers.concat(merged.offers).map((o) => o.image_url).filter(Boolean)));
+      merged._primaryImg = merged._allImages[0] || null;
+      return Object.assign(merged, this.searchKeys(cards.map((m) => m._searchIndex).join(" ")));
     },
 
     extractCatalogDate(data, rawModels) {
@@ -983,18 +1166,9 @@
     bateau: { slug: "bateau", category: "Eau", terreSub: "ALL", airSub: "ALL", dealsOnly: false, title: "Bateaux" }
   };
 
-  const CATEGORY_DESC = {
-    all: "Comparez les prix de voitures, motos, camions, drones, avions, hélicoptères, bateaux et engins de chantier radiocommandés dans des boutiques françaises.",
-    deals: "Les meilleures promotions du moment sur des modèles radiocommandés complets, relevées dans des boutiques françaises.",
-    voiture: "Comparateur de prix de voitures RC : buggys, monster trucks, crawlers, drift et short course, en électrique ou thermique, chez des boutiques françaises.",
-    camion: "Comparateur de prix de camions RC : semi-remorques, tracteurs routiers et camions de course à l'échelle, chez des boutiques françaises.",
-    chantier: "Comparateur de prix d'engins de chantier RC : pelleteuses, camions bennes et chargeuses radiocommandés, chez des boutiques françaises.",
-    moto: "Comparateur de prix de motos RC : modèles électriques brushless de cross et de route, chez des boutiques françaises.",
-    avion: "Comparateur de prix d'avions RC prêts à voler (RTF, BNF, PNP), pour débutants comme pilotes confirmés, chez des boutiques françaises.",
-    helicoptere: "Comparateur de prix d'hélicoptères RC : modèles d'initiation, 6 voies et grandes échelles, chez des boutiques françaises.",
-    drone: "Comparateur de prix de drones FPV : drones de course, cinewhoops et kits prêts à voler (RTF, BNF), chez des boutiques françaises.",
-    bateau: "Comparateur de prix de bateaux RC : catamarans, vedettes et modèles brushless prêts à naviguer, chez des boutiques françaises."
-  };
+  function countShops(offers) {
+    return new Set((offers || []).map((o) => o.shop)).size;
+  }
 
   const NO_VALUE = "__AUCUN__"; // option « Non précisé » d'un filtre
 
@@ -1055,7 +1229,26 @@
 
       return null;
     },
+    // Page où le modèle est rangé
+    sectionOf(m) {
+      return m.category === "Terre" ? this.classifyTerreSub(m) : m.category === "Air" ? this.classifyAirSub(m) : "bateau";
+    },
+    // Un camion benne se trouve dans « Engins de chantier » et dans « Camions »
+    inCategory(m, c) {
+      if (c.category === "ALL") return true;
+      if (m.category !== c.category) return false;
+      if (c.category === "Terre" && c.terreSub !== "ALL") {
+        const sub = this.classifyTerreSub(m);
+        return sub === c.terreSub || (c.terreSub === "camion" && sub === "chantier" && m.style === "Camion benne");
+      }
+      if (c.category === "Air" && c.airSub !== "ALL") return this.classifyAirSub(m) === c.airSub;
+      return true;
+    },
     classifyAirSub(m) {
+      const title = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+      if (/\b(spyrit|sky ?watcher)\b/.test(title)) return "drone";
+      // Le titre parle d'un avion : il l'emporte sur l'étiquette de la boutique
+      if (/\b(avions?|aile volante|opterra|kingfisher|beaver|super cub|planeur|motoplaneur)\b/.test(title) && !/\b(drone|quadricoptere|helicoptere|helico)\b/.test(title)) return "avion";
       const txt = CatalogService.normalizeText(`${m.style || ""} ${m.brand || ""} ${m.model || ""}`);
       if (/\b(helicoptere|helico|goosky|omphobby|flywing)\b/.test(txt)) return "helicoptere";
       if (/\b(drone|fpv|whoop|betafpv|dji)\b/.test(txt) || m.fpv === true) return "drone";
@@ -1083,14 +1276,14 @@
     },
     // Offres du modèle qui passent tous les critères, ou null si le modèle est écarté
     matchModel(m, c, tokens, favSet, hideParts) {
-      if ((c.dealsOnly || hideParts) && this.isPartOrAccessory(m)) return null;
+      // Les favoris sont toujours montrés en entier, quelle que soit la page ouverte
+      const inScope = !favSet;
+      if (favSet && !favSet.has(m.id)) return null;
+      if (inScope && (c.dealsOnly || hideParts) && this.isPartOrAccessory(m)) return null;
       if (c.partsOnly && !this.isPartOrAccessory(m)) return null;
       if (c.readyOnly && this.getCompletenessRank(m) !== 0) return null;
       if (c.kitOnly && !this.isKit(m)) return null;
-      if (c.category !== "ALL" && m.category !== c.category) return null;
-      if (c.category === "Terre" && c.terreSub !== "ALL" && this.classifyTerreSub(m) !== c.terreSub) return null;
-      if (c.category === "Air" && c.airSub !== "ALL" && this.classifyAirSub(m) !== c.airSub) return null;
-      if (favSet && !favSet.has(m.id)) return null;
+      if (inScope && !this.inCategory(m, c)) return null;
       if (c.style !== "ALL" && !this.matchesChoice(c.style, m.style)) return null;
       if (c.brand !== "ALL" && !this.matchesChoice(c.brand, m._brand)) return null;
       if (c.motor !== "ALL" && m.motor !== c.motor) return null;
@@ -1098,7 +1291,7 @@
       if (c.category !== "Air") {
         if (c.speedMin > 0 && (typeof m.speed_claim_kmh !== "number" || m.speed_claim_kmh < c.speedMin)) return null;
         if ((c.category === "Terre" || c.category === "ALL") && c.drive !== "ALL" && m.drive !== c.drive) return null;
-        if (c.scale !== "ALL" && m.scale !== c.scale) return null;
+        if (c.scale !== "ALL" && !this.matchesChoice(c.scale, m.scale)) return null;
         if (c.waterproofOnly && m.waterproof !== true) return null;
       }
       if (c.category === "Air" || c.category === "ALL") {
@@ -1106,10 +1299,11 @@
         if (c.fpv === "NO" && m.fpv !== false) return null;
         if (c.autonomyMin > 0 && (typeof m.autonomy_min !== "number" || m.autonomy_min < c.autonomyMin)) return null;
       }
-      if (tokens.length > 0 && !tokens.every((t) => m._searchIndex.includes(t))) return null;
+      if (tokens.length > 0 && !tokens.every((t) => this.matchesToken(m, t, tokens.length))
+        && !(tokens.length > 1 && m._searchJoined.includes(tokens.join("").replace(/-/g, "")))) return null;
 
       const matchingOffers = m.offers.filter((o) => {
-        if (c.dealsOnly && (!o.hasDiscount || o.in_stock === false)) return false;
+        if (inScope && c.dealsOnly && (!o.hasDiscount || o.in_stock === false)) return false;
         if (c.shop !== "ALL" && o.shop !== c.shop) return false;
         if (c.inStockOnly && o.in_stock !== true) return false;
         if (c.batteryIncluded && o.battery_included !== true) return false;
@@ -1118,6 +1312,14 @@
         return true;
       });
       return matchingOffers.length > 0 ? matchingOffers : null;
+    },
+    // « x-maxx », « xmaxx » et « mini z » trouvent les mêmes modèles, avec ou sans tiret
+    matchesToken(m, t, tokenCount) {
+      const plain = t.replace(/-/g, "");
+      if (!plain) return true;
+      if (plain.length === 1 && tokenCount > 1) return m._searchWords.includes(` ${plain} `);
+      if (plain.length <= 2) return m._searchWords.includes(` ${plain}`);
+      return m._searchIndex.includes(t) || m._searchJoined.includes(plain);
     },
     searchContext(c) {
       return {
@@ -1152,19 +1354,26 @@
           model: m,
           matchingOffers,
           bestOffer,
+          shopCount: countShops(matchingOffers),
           completenessRank: this.getCompletenessRank(m)
         });
       }
 
       entries.sort((a, b) => {
-        if (!c.partsOnly && a.completenessRank !== b.completenessRank) return a.completenessRank - b.completenessRank;
-        if (c.sort === "price_asc") return a.bestOffer.deliveredPrice - b.bestOffer.deliveredPrice;
-        if (c.sort === "price_desc") return (b.bestOffer.priceKnown ? b.bestOffer.deliveredPrice : -1) - (a.bestOffer.priceKnown ? a.bestOffer.deliveredPrice : -1);
-        if (c.sort === "shops_desc") return b.matchingOffers.length - a.matchingOffers.length;
+        // Seules les pièces et carrosseries restent après les véhicules ; sinon le tri choisi s'applique à toute la liste
+        const looseA = a.completenessRank >= 2 ? 1 : 0;
+        const looseB = b.completenessRank >= 2 ? 1 : 0;
+        if (!c.partsOnly && looseA !== looseB) return looseA - looseB;
+        if (c.sort === "price_asc" && a.bestOffer.catalogPrice !== b.bestOffer.catalogPrice) return a.bestOffer.catalogPrice - b.bestOffer.catalogPrice;
+        if (c.sort === "price_desc") {
+          const diff = (b.bestOffer.priceKnown ? b.bestOffer.price_eur : -1) - (a.bestOffer.priceKnown ? a.bestOffer.price_eur : -1);
+          if (diff) return diff;
+        }
+        if (c.sort === "shops_desc" && a.shopCount !== b.shopCount) return b.shopCount - a.shopCount;
         if (c.dealsOnly) return b.bestOffer.discountRatio - a.bestOffer.discountRatio;
         if (a.completenessRank !== b.completenessRank) return a.completenessRank - b.completenessRank;
         if (a.bestOffer.stockRank !== b.bestOffer.stockRank) return a.bestOffer.stockRank - b.bestOffer.stockRank;
-        if (b.matchingOffers.length !== a.matchingOffers.length) return b.matchingOffers.length - a.matchingOffers.length;
+        if (b.shopCount !== a.shopCount) return b.shopCount - a.shopCount;
         return a.bestOffer.deliveredPrice - b.bestOffer.deliveredPrice;
       });
 
@@ -1206,6 +1415,7 @@
     isRetrying: false,
     lastFetchError: null,
     homeSearch: "",
+    homeShown: 24, // résultats affichés sous la recherche de l'accueil
     search: "",
     style: "ALL",
     brand: "ALL",
@@ -1297,22 +1507,19 @@
   }
 
   function getDisplayTitle(m) {
-    let brand = String(m.brand || "").trim();
-    let model = String(m.model || "").trim();
-    // Marque absente ou "Non renseigné" : on n'affiche pas ce mot
-    if (/^(non renseign[eé]e?|inconnue?|n\/a|na|unknown|-+)$/i.test(brand)) brand = "";
-    // Marque répétée en fin de titre (ex. "... 1/14 TAMIYA")
-    if (brand.length > 2) {
-      const tail = new RegExp("\\s+" + brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*$", "i");
-      if (tail.test(model) && model.toLowerCase().indexOf(brand.toLowerCase()) === 0) {
-        model = model.replace(tail, "").trim();
-      }
+    const brand = String(m.brand || "").trim();
+    let model = String(m.model || "").trim().replace(/^non renseign[eé]e?\s+/i, "");
+    if (!brand) return model;
+    // La marque n'est écrite qu'une fois, avec sa bonne orthographe
+    const names = [brand].concat(brand.replace(/^Team /, ""), brand.replace(/ Boats$/, "")).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[ -]/g, "[ -]?"));
+    const word = `(?:${Array.from(new Set(names)).join("|")})`;
+    model = model.replace(new RegExp(`(\\S.*?\\S)\\s+(?:de\\s+)?${word}\\s*$`, "i"), "$1").trim();
+    const first = new RegExp(`^${word}(?=$|[^A-Za-z0-9])\\s*(?:[-\u2013\u2014]\\s+)?`, "i");
+    if (first.test(model)) {
+      const rest = model.replace(first, "").replace(new RegExp(`(^|\\s)${word}(?=\\s)`, "ig"), "$1").replace(/\s{2,}/g, " ").trim();
+      return `${brand} ${rest}`.trim();
     }
-    // Préfixe "Non renseigné" collé au titre
-    model = model.replace(/^non renseign[eé]e?\s+/i, "");
-    return brand && model.toLowerCase().indexOf(brand.toLowerCase()) !== 0
-      ? `${brand} ${model}`
-      : model;
+    return new RegExp(`(^|[^A-Za-z0-9])${word}($|[^A-Za-z0-9])`, "i").test(model) ? model : `${brand} ${model}`;
   }
 
   // Titre allégé pour les cartes : retire la référence placée après un tiret en fin de titre
@@ -1435,32 +1642,35 @@
         ? `<span class="ed-stock-out">Rupture</span>`
         : `<span class="ed-stock-out">Stock à vérifier</span>`;
 
-    const subInfoText = best.hasDiscount
-      ? `Économie : ${formatPrice(best.savingsEur)} · ${best.shop}`
-      : m.offers.length > 1
-        ? `${m.offers.length} boutiques comparées`
+    const shops = countShops(m.offers);
+    // Une promo en rupture n'est plus une promo : prix neutre
+    const isPromo = best.hasDiscount && best.in_stock !== false;
+    const subInfoText = isPromo
+      ? `Économie : ${formatPrice(best.savingsEur)} · ${shops > 1 ? `${shops} boutiques` : best.shop}`
+      : shops > 1
+        ? `${shops} boutiques comparées`
         : best.shop;
 
     return `
       <article class="ed-surface h-full overflow-hidden flex flex-col cursor-pointer transition-all hover:border-[var(--border-strong)] hover:shadow-md ${isDetailsOpen ? "ring-2 ring-[var(--text-primary)]" : ""}" data-model-id="${escapeHtml(m.id)}">
         <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
           ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply", "text-xs ed-dim")}
-          ${best.hasDiscount ? `<div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>` : ""}
+          ${isPromo ? `<div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>` : ""}
           ${renderKindBadge(m)}
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="line-clamp-2 w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
             <div class="flex items-baseline justify-between gap-x-2 gap-y-1 flex-wrap">
               <div class="ed-price">
-                ${best.hasDiscount ? `<span class="ed-price-promo">${escapeHtml(formatPrice(best.price_eur))}</span>` : escapeHtml(formatPrice(best.price_eur))}
+                ${isPromo ? `<span class="ed-price-promo">${escapeHtml(formatPrice(best.price_eur))}</span>` : escapeHtml(formatPrice(best.price_eur))}
               </div>
               ${stockBadge}
             </div>
-            ${best.hasDiscount ? `<div class="text-sm ed-dim line-through leading-tight">${escapeHtml(formatPrice(best.old_price_eur))}</div>` : ""}
-            <div class="text-xs ed-muted leading-snug truncate pt-0.5">${escapeHtml(subInfoText)}</div>
+            ${isPromo ? `<div class="text-sm ed-dim line-through leading-tight">${escapeHtml(formatPrice(best.old_price_eur))}</div>` : ""}
+            <div class="text-xs ${isPromo ? "ed-saving" : "ed-muted"} leading-snug truncate pt-0.5">${escapeHtml(subInfoText)}</div>
           </div>
 
           <div class="pt-3 mt-auto border-t border-[var(--border)] flex flex-col gap-1">
@@ -1496,7 +1706,7 @@
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] line-clamp-2 min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="line-clamp-2 w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
 
           <div class="space-y-1">
             <div class="flex items-baseline justify-between gap-x-2 gap-y-1 flex-wrap">
@@ -1506,7 +1716,7 @@
               <span class="ed-stock-badge">En stock</span>
             </div>
             <div class="text-sm ed-dim line-through leading-tight">${escapeHtml(formatPrice(best.old_price_eur))}</div>
-            <div class="text-xs font-medium leading-snug truncate pt-0.5" style="color:#047857;">Économie : ${escapeHtml(formatPrice(best.savingsEur))} · ${escapeHtml(best.shop)}</div>
+            <div class="text-xs ed-saving leading-snug truncate pt-0.5">Économie : ${escapeHtml(formatPrice(best.savingsEur))} · ${escapeHtml(best.shop)}</div>
           </div>
 
           <div class="pt-3 mt-auto border-t border-[var(--border)] flex flex-col gap-1">
@@ -1531,7 +1741,7 @@
     const bodyEl = document.getElementById("detail-drawer-body");
 
     titleEl.textContent = getDisplayTitle(m);
-    subEl.textContent = [m.sku ? `Réf. ${m.sku}` : null, `${m.offers.length} offre(s) comparée(s)`].filter(Boolean).join(" · ");
+    subEl.textContent = [m.sku ? `Réf. ${m.sku}` : null, countShops(m.offers) > 1 ? `${countShops(m.offers)} boutiques comparées` : "1 boutique"].filter(Boolean).join(" · ");
 
     const equipBadge = (val, label) => {
       if (val === true) return `<span class="ed-equip-yes text-xs px-2.5 py-1 rounded-[5px] font-medium">✓ ${label} incluse</span>`;
@@ -1621,17 +1831,18 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   ${i === 0 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-[5px] bg-[#1D4ED8] text-white">Meilleure offre</span>` : ""}
-                  ${o.in_stock === true ? `<span class="ed-stock-badge">En stock</span>` : `<span class="ed-stock-out">Rupture</span>`}
+                  ${o.in_stock === true ? `<span class="ed-stock-badge">En stock</span>` : `<span class="ed-stock-out">${o.in_stock === false ? "Rupture" : "Stock à vérifier"}</span>`}
+                  ${o.variant && m.offers.some((x) => x !== o && x.shop === o.shop) ? `<span class="text-sm ed-muted">Coloris ${escapeHtml(o.variant)}</span>` : ""}
                 </div>
                 <div class="text-xs ed-dim mt-1">
                   ${o.shipping_eur === 0 ? "Livraison offerte" : o.shipping_eur ? `Livraison : ${formatPrice(o.shipping_eur)}` : "Frais de port à vérifier"}
                   ${o.shipping_note ? ` · ${escapeHtml(o.shipping_note)}` : ""}
                 </div>
               </div>
-              <div class="flex items-center gap-3 ml-auto">
-                <div class="text-right">
-                  <div class="ed-price ed-price-sm">${o.hasDiscount ? `<span class="ed-price-promo">${escapeHtml(formatPrice(o.price_eur))}</span>` : escapeHtml(formatPrice(o.price_eur))}</div>
-                  ${o.hasDiscount ? `<div class="text-xs ed-dim line-through">${escapeHtml(formatPrice(o.old_price_eur))}</div>` : ""}
+              <div class="ed-offer-side flex items-center gap-3 ml-auto">
+                <div class="ed-offer-price text-right">
+                  <div class="ed-price ed-price-sm">${o.hasDiscount && o.in_stock !== false ? `<span class="ed-price-promo">${escapeHtml(formatPrice(o.price_eur))}</span>` : escapeHtml(formatPrice(o.price_eur))}</div>
+                  ${o.hasDiscount && o.in_stock !== false ? `<div class="text-xs ed-dim line-through">${escapeHtml(formatPrice(o.old_price_eur))}</div>` : ""}
                 </div>
                 ${(() => {
                   const detailHref = buildOutboundLink(o, { modelId: m.id, category: m.category, price: o.price_eur, source: "detail" });
@@ -1855,6 +2066,14 @@
 
   const modalReturnFocus = new Map();
 
+  function lockPageScroll() {
+    const open = Boolean(document.querySelector('[role="dialog"]:not(.hidden)'));
+    if (open === document.body.classList.contains("ed-modal-lock")) return;
+    const bar = window.innerWidth - document.documentElement.clientWidth;
+    document.body.classList.toggle("ed-modal-lock", open);
+    document.body.style.paddingRight = open && bar > 0 ? `${bar}px` : "";
+  }
+
   function showModalDialog(id, initialFocusSelector, returnFocusEl) {
     const modal = document.getElementById(id);
     if (!modal || !modal.classList.contains("hidden")) return;
@@ -1865,6 +2084,7 @@
       modelId: card ? card.getAttribute("data-model-id") : ""
     });
     modal.classList.remove("hidden");
+    lockPageScroll();
     const target = (initialFocusSelector && modal.querySelector(initialFocusSelector)) || modal;
     requestAnimationFrame(() => { if (target && typeof target.focus === "function") target.focus(); });
   }
@@ -1872,6 +2092,7 @@
   function closeModal(id, restoreFocus) {
     const el = document.getElementById(id);
     if (el) el.classList.add("hidden");
+    lockPageScroll();
     if (id === "detail-drawer-modal") {
       state.activeDetailModelId = null;
       renderAll();
@@ -1920,7 +2141,7 @@
       { label: "Camion", styles: "Camion", img: "tuile-camion-militaire.webp", tint: "#BBD9F2" },
       { label: "Camion de course", styles: "Camion de course", img: "tuile-camion-course.webp", tint: "#E3D2BC" },
       { label: "Crawler", styles: "Crawler", img: "tuile-camion-crawler.webp", tint: "#CFE0B4" },
-      { label: "Routier / Benne", styles: "Routier / Benne", img: "tuile-camion-routier.webp", tint: "#FBE08A" }
+      { label: "Routier / Benne", styles: "Routier / Benne|Camion benne", img: "tuile-camion-routier.webp", tint: "#FBE08A" }
     ]
   };
 
@@ -1989,7 +2210,7 @@
     fill("filter-budget", "budget", "Tous les prix", BUDGET_LABELS, (_m, offers) =>
       BUDGET_LABELS.map((b) => b[0]).filter((b) => offers.some((o) => SearchEngine.matchesBudget(o, b))), false);
     fill("filter-style", "style", "Tous les types", styles, (m) => [m.style || NO_VALUE], false);
-    fill("filter-scale", "scale", "Toutes les échelles", same(facetValues.scale), (m) => [m.scale], true);
+    fill("filter-scale", "scale", "Toutes les échelles", same(facetValues.scale), (m) => [m.scale || NO_VALUE], true);
     fill("filter-brand", "brand", "Toutes les marques", same(facetValues.brand), (m) => [m._brand || NO_VALUE], true);
     fill("filter-motor", "motor", "Toutes", MOTOR_LABELS, (m) => [m.motor], false);
     fill("filter-shop", "shop", "Toutes les boutiques", same(facetValues.shop), (_m, offers) => offers.map((o) => o.shop), false);
@@ -2071,12 +2292,10 @@
   function populateFilters() {
     const hideParts = SearchEngine.hidesParts(state);
     const scoped = state.models.filter((m) => {
+      if (state.favoritesOnly) return state.favorites.includes(m.id);
       if (hideParts && SearchEngine.isPartOrAccessory(m)) return false;
       if (state.dealsOnly && (SearchEngine.isPartOrAccessory(m) || !m.offers.some((o) => o.hasDiscount && o.in_stock !== false))) return false;
-      if (state.category !== "ALL" && m.category !== state.category) return false;
-      if (state.category === "Terre" && state.terreSub !== "ALL" && SearchEngine.classifyTerreSub(m) !== state.terreSub) return false;
-      if (state.category === "Air" && state.airSub !== "ALL" && SearchEngine.classifyAirSub(m) !== state.airSub) return false;
-      return true;
+      return SearchEngine.inCategory(m, state);
     });
 
     // Le choix en cours est gardé s'il existe encore dans cette catégorie
@@ -2151,9 +2370,9 @@
     } else {
       const rows = [
         ["Meilleur prix", (m) => `${formatPrice(m.offers[0].price_eur)} (${m.offers[0].shop})`],
-        ["Boutiques", (m) => String(m.offers.length)],
+        ["Boutiques", (m) => String(countShops(m.offers))],
         ["Marque", (m) => m.brand || "—"],
-        ["Style", (m) => m.style || "—"],
+        ["Type", (m) => m.style || "—"],
         ["Échelle / Taille", (m) => m.scale || (m.size_mm ? `${m.size_mm} mm` : "—")],
         ["Motorisation", (m) => m.motor || "—"],
         ["Transmission", (m) => m.drive || "—"],
@@ -2433,16 +2652,22 @@
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Classement des offres</h3>
-          <p>Pour chaque modèle, les offres sont classées par disponibilité en stock puis par prix livré croissant. Par défaut, les produits prêts à l'emploi (RTR/RTF) sont présentés en priorité.</p>
+          <p>Pour chaque modèle, les offres sont classées par disponibilité en stock puis par prix croissant. Les frais de port ne sont pas toujours connus : ils sont indiqués dans la fiche, ou notés « à vérifier ». Par défaut, les produits prêts à l'emploi (RTR/RTF) sont présentés en priorité.</p>
         </section>
       `;
     }
     showModalDialog("info-modal", "button");
   }
 
+  // Liens « À propos » et mentions du guide : ils ouvrent la bonne fenêtre sur l'accueil
+  function openInfoFromHash() {
+    const tab = { "#a-propos": "mentions", "#mentions": "mentions", "#confidentialite": "privacy", "#transparence": "transparency" }[window.location.hash];
+    if (tab) openInfoModal(tab);
+  }
+
   function getActiveFilterChips() {
     const chips = [];
-    if (state.favoritesOnly) chips.push({ key: "favoritesOnly", label: "Favoris uniquement" });
+    if (state.favoritesOnly) chips.push({ key: "favoritesOnly", label: "Mes favoris, toutes catégories" });
     if (state.search.trim()) chips.push({ key: "search", label: `Recherche : "${state.search.trim()}"` });
     if (state.style !== "ALL") chips.push({ key: "style", label: `Type : ${styleChoiceLabel(state.style)}` });
     if (state.brand !== "ALL") chips.push({ key: "brand", label: `Marque : ${state.brand === NO_VALUE ? "non précisée" : state.brand}` });
@@ -2450,7 +2675,7 @@
       const known = BUDGET_LABELS.find((b) => b[0] === state.budget);
       chips.push({ key: "budget", label: `Prix : ${known ? known[1] : state.budget}` });
     }
-    if (state.scale !== "ALL") chips.push({ key: "scale", label: `Échelle : ${state.scale}` });
+    if (state.scale !== "ALL") chips.push({ key: "scale", label: `Échelle : ${state.scale === NO_VALUE ? "non précisée" : state.scale}` });
     if (state.shop !== "ALL") chips.push({ key: "shop", label: `Boutique : ${state.shop}` });
     if (state.inStockOnly) chips.push({ key: "inStockOnly", label: "En stock uniquement" });
     if (state.batteryIncluded) chips.push({ key: "batteryIncluded", label: "Batterie incluse" });
@@ -2467,7 +2692,10 @@
   }
 
   function clearSingleFilter(key) {
-    if (key === "favoritesOnly") state.favoritesOnly = false;
+    if (key === "favoritesOnly") {
+      state.favoritesOnly = false;
+      populateFilters();
+    }
     else if (key === "search") state.search = "";
     else if (key === "style") state.style = "ALL";
     else if (key === "brand") state.brand = "ALL";
@@ -2547,13 +2775,6 @@
     }
   }
 
-  function updateFloatingBackHomeButton() {
-    const btn = document.getElementById("floating-back-home-btn");
-    if (!btn) return;
-    const shouldShow = state.view === "universe" && window.scrollY > 140;
-    btn.classList.toggle("hidden", !shouldShow);
-  }
-
   function syncFilterControlsFromState() {
     const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = String(val); };
     const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = Boolean(val); };
@@ -2619,7 +2840,7 @@
     }
     const n = SearchEngine.filterAndSort(state.models, phraseCriteria()).length;
     btn.disabled = n === 0;
-    btn.textContent = n === 0 ? "Aucun modèle trouvé" : n === 1 ? "Voir le modèle →" : `Voir les ${n} modèles →`;
+    btn.textContent = n === 0 ? "Aucun modèle trouvé" : n === 1 ? "Voir le modèle →" : `Voir les ${formatCount(n)} modèles →`;
   }
 
   function syncPhraseUi() {
@@ -2638,6 +2859,14 @@
   }
 
   function renderHome() {
+    const favLink = document.getElementById("home-fav-link");
+    if (favLink) {
+      const favCount = countSavedFavorites();
+      favLink.classList.toggle("is-empty", favCount === 0);
+      const favCountEl = document.getElementById("home-fav-count");
+      if (favCountEl) favCountEl.textContent = favCount ? String(favCount) : "";
+      favLink.setAttribute("aria-label", favCount ? `Favoris (${favCount})` : "Favoris");
+    }
     updatePhraseCount();
     const catSlugs = ["voiture", "moto", "camion", "avion", "bateau", "drone", "helicoptere", "chantier"];
     for (const slug of catSlugs) {
@@ -2649,13 +2878,9 @@
       }
       const meta = CATEGORY_META[slug];
       const count = state.models.filter((m) => {
-        if (SearchEngine.isPartOrAccessory(m)) return false;
-        if (meta.category !== "ALL" && m.category !== meta.category) return false;
-        if (meta.category === "Terre" && meta.terreSub !== "ALL" && SearchEngine.classifyTerreSub(m) !== meta.terreSub) return false;
-        if (meta.category === "Air" && meta.airSub !== "ALL" && SearchEngine.classifyAirSub(m) !== meta.airSub) return false;
-        return true;
+        return !SearchEngine.isPartOrAccessory(m) && SearchEngine.inCategory(m, meta);
       }).length;
-      el.textContent = `${count} modèle${count > 1 ? "s" : ""}`;
+      el.textContent = `${formatCount(count)} modèle${count > 1 ? "s" : ""}`;
     }
 
     const hasHomeQuery = Boolean(state.homeSearch.trim());
@@ -2708,14 +2933,22 @@
       const countEl = document.getElementById("home-search-results-count");
       const gridEl = document.getElementById("home-search-results-grid");
       const emptyEl = document.getElementById("home-search-empty");
-      if (countEl) countEl.textContent = `${matches.length} modèle${matches.length > 1 ? "s" : ""}`;
+      if (countEl) countEl.textContent = `${formatCount(matches.length)} modèle${matches.length > 1 ? "s" : ""}`;
+
+      const moreEl = document.getElementById("home-search-more");
+      if (moreEl) {
+        const shown = Math.min(matches.length, state.homeShown);
+        moreEl.innerHTML = shown < matches.length
+          ? `<div class="ed-more"><p>${shown} modèles affichés sur ${formatCount(matches.length)}</p><button type="button" data-home-more class="ed-more-btn">Voir plus de modèles</button></div>`
+          : "";
+      }
 
       if (matches.length === 0) {
         if (gridEl) gridEl.innerHTML = "";
         if (emptyEl) emptyEl.classList.remove("hidden");
       } else {
         if (emptyEl) emptyEl.classList.add("hidden");
-        if (gridEl) gridEl.innerHTML = matches.slice(0, 24).map(renderModelCard).join("");
+        if (gridEl) gridEl.innerHTML = matches.slice(0, state.homeShown).map(renderModelCard).join("");
       }
     } else {
       if (resultsSection) resultsSection.classList.add("hidden");
@@ -2756,8 +2989,9 @@
       favBtn.setAttribute("aria-pressed", String(state.favoritesOnly));
     }
     if (favCountEl) {
-      favCountEl.textContent = String(state.favorites.length);
-      favCountEl.classList.toggle("hidden", state.favorites.length === 0);
+      const favCount = countSavedFavorites();
+      favCountEl.textContent = String(favCount);
+      favCountEl.classList.toggle("hidden", favCount === 0);
     }
 
     const loadingEl = document.getElementById("loading-state");
@@ -2800,7 +3034,19 @@
 
     if (entries.length === 0) {
       if (gridEl) patchGrid(gridEl, []);
-      if (emptyEl) emptyEl.classList.remove("hidden");
+      if (emptyEl) {
+        const noFavorites = state.favoritesOnly && getActiveFilterChips().length === 1;
+        const texts = emptyEl.querySelectorAll("p");
+        if (texts.length > 1) {
+          texts[0].textContent = noFavorites ? "Vous n'avez pas encore de favoris" : "Aucun modèle ne correspond à ces critères";
+          texts[1].textContent = noFavorites
+            ? "Touchez le cœur d'une fiche pour la retrouver ici, quelle que soit sa catégorie."
+            : "Essayez d'élargir le budget, de changer de marque ou de réinitialiser vos filtres.";
+        }
+        const emptyBtn = document.getElementById("empty-reset-btn");
+        if (emptyBtn) emptyBtn.textContent = noFavorites ? "Revenir aux modèles" : "Réinitialiser les filtres";
+        emptyEl.classList.remove("hidden");
+      }
       renderPagination(0);
       return;
     }
@@ -2871,9 +3117,7 @@
 
     if (showUnavailable) {
       const compareBar = document.getElementById("compare-floating-bar");
-      const floatingBackBtn = document.getElementById("floating-back-home-btn");
       if (compareBar) compareBar.classList.add("hidden");
-      if (floatingBackBtn) floatingBackBtn.classList.add("hidden");
       return;
     }
 
@@ -2884,7 +3128,7 @@
     }
 
     renderCompareBar();
-    updateFloatingBackHomeButton();
+    syncUrl();
   }
 
   function resetFilters(silent = false) {
@@ -2915,37 +3159,79 @@
   }
 
   const CATEGORY_PAGES = {
+    all: "catalogue-rc.html", deals: "promos-rc.html",
     voiture: "voitures-rc.html", moto: "motos-rc.html", camion: "camions-rc.html", avion: "avions-rc.html",
     drone: "drones-fpv.html", bateau: "bateaux-rc.html", helicoptere: "helicopteres-rc.html", chantier: "engins-rc.html"
   };
-  const BUDGET_KEYS = ["UNDER_100", "100_200", "200_400", "400_600", "600_800", "800_1000", "1000_1300", "OVER_1300"];
 
-  function navigateToCategory(slug) {
-    const meta = CATEGORY_META[slug] || CATEGORY_META.all;
-    state.view = "universe";
-    state.categorySlug = meta.slug;
-    state.category = meta.category;
-    state.terreSub = meta.terreSub;
-    state.airSub = meta.airSub;
-    state.dealsOnly = meta.dealsOnly;
+  // Filtres gardés dans l'adresse : la page se recharge, se partage et se retrouve avec « Retour »
+  const URL_TEXT = { q: "search", type: "style", marque: "brand", budget: "budget", echelle: "scale", boutique: "shop", moteur: "motor", fpv: "fpv", tri: "sort" };
+  const URL_NUMBER = { vitesse: "speedMin", autonomie: "autonomyMin", lot: "currentPage" };
+  const URL_FLAG = { ready: "readyOnly", kit: "kitOnly", stock: "inStockOnly", batterie: "batteryIncluded", chargeur: "chargerIncluded", pieces: "partsOnly", favoris: "favoritesOnly" };
+  const URL_DEFAULTS = { search: "", sort: "relevance", speedMin: 0, autonomyMin: 0, currentPage: 1 };
+  const URL_ALLOWED = {
+    budget: () => BUDGET_LABELS.map((b) => b[0]),
+    moteur: () => MOTOR_LABELS.map((b) => b[0]),
+    fpv: () => ["YES", "NO"],
+    tri: () => ["price_asc", "price_desc", "shops_desc"]
+  };
 
-    const titleEl = document.getElementById("results-title");
-    if (titleEl) titleEl.textContent = meta.title;
-    const descEl = document.getElementById("results-desc");
-    if (descEl) descEl.textContent = CATEGORY_DESC[meta.slug] || CATEGORY_DESC.all;
-
-    resetFilters(true);
-    populateFilters();
-    renderAll();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  function readUrlState() {
+    try {
+      const qp = new URLSearchParams(window.location.search);
+      if (!IS_CATEGORY_PAGE) {
+        state.homeSearch = (qp.get("q") || "").slice(0, 100);
+        return;
+      }
+      Object.keys(URL_TEXT).forEach((p) => {
+        const v = (qp.get(p) || "").slice(0, 100);
+        if (v && (!URL_ALLOWED[p] || URL_ALLOWED[p]().includes(v))) state[URL_TEXT[p]] = v;
+      });
+      Object.keys(URL_NUMBER).forEach((p) => {
+        const n = parseInt(qp.get(p), 10);
+        if (n > 0) state[URL_NUMBER[p]] = Math.min(n, 100);
+      });
+      Object.keys(URL_FLAG).forEach((p) => { if (qp.get(p) === "1") state[URL_FLAG[p]] = true; });
+      if (state.readyOnly) state.kitOnly = false;
+    } catch (_e) { /* adresse illisible : page sans filtre */ }
   }
 
-  function navigateHome() {
-    state.view = "home";
-    state.favoritesOnly = false;
-    setFiltersOpen(false);
-    renderAll();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  function syncUrl() {
+    if (state.isLoading) return;
+    try {
+      const qp = new URLSearchParams(window.location.search);
+      const put = (p, value, neutral) => (value === neutral ? qp.delete(p) : qp.set(p, String(value)));
+      if (IS_CATEGORY_PAGE) {
+        [URL_TEXT, URL_NUMBER].forEach((map) => Object.keys(map).forEach((p) => {
+          const key = map[p];
+          put(p, key === "search" ? state.search.trim() : state[key], key in URL_DEFAULTS ? URL_DEFAULTS[key] : "ALL");
+        }));
+        Object.keys(URL_FLAG).forEach((p) => put(p, state[URL_FLAG[p]] ? "1" : "", ""));
+      } else {
+        put("q", state.homeSearch.trim(), "");
+      }
+      const qs = qp.toString();
+      const next = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+      if (next !== window.location.pathname + window.location.search + window.location.hash) window.history.replaceState(null, "", next);
+    } catch (_e) { /* navigateur qui limite les changements d'adresse */ }
+  }
+
+  // Favoris encore présents dans le catalogue du jour
+  function countSavedFavorites() {
+    if (state.models.length === 0) return state.favorites.length;
+    return state.models.reduce((n, m) => n + (state.favorites.includes(m.id) ? 1 : 0), 0);
+  }
+
+  // Une fiche regroupée garde les favoris et comparaisons enregistrés sous ses anciens numéros
+  function migrateSavedIds() {
+    const alias = new Map();
+    state.models.forEach((m) => (m._ids || []).forEach((id) => alias.set(id, m.id)));
+    [["favorites", ConfigStore.KEYS.FAVORITES], ["compareIds", ConfigStore.KEYS.COMPARE]].forEach(([key, storageKey]) => {
+      const next = Array.from(new Set(state[key].map((id) => alias.get(id) || id)));
+      if (next.join("|") === state[key].join("|")) return;
+      state[key] = next;
+      ConfigStore.saveJson(storageKey, next);
+    });
   }
 
   function toggleFavorite(modelId) {
@@ -2997,6 +3283,7 @@
 
         if (!res.failed && Array.isArray(res.models) && res.models.length > 0) {
           state.models = res.models;
+          migrateSavedIds();
           state.isPreviewDemo = false;
           state.isStaleCache = false;
           state.isUnavailable = false;
@@ -3199,6 +3486,7 @@
 
     const clearHomeSearch = () => {
       state.homeSearch = "";
+      state.homeShown = 24;
       homeSearchInputs.forEach((inp) => { inp.value = ""; });
       renderAll();
     };
@@ -3214,6 +3502,7 @@
     homeSearchInputs.forEach((inp) => {
       inp.addEventListener("input", () => {
         state.homeSearch = inp.value;
+        state.homeShown = 24;
         renderAll();
       });
     });
@@ -3230,47 +3519,16 @@
     if (phraseBudget) phraseBudget.addEventListener("change", () => { PHRASE.budget = phraseBudget.value; syncPhraseUi(); });
     if (phraseGo) {
       phraseGo.addEventListener("click", () => {
-        const page = CATEGORY_PAGES[PHRASE.cat];
-        if (page) {
-          const qs = new URLSearchParams();
-          if (PHRASE.budget !== "ALL") qs.set("budget", PHRASE.budget);
-          if (PHRASE.equip === "READY") qs.set("ready", "1");
-          if (PHRASE.equip === "KIT") qs.set("kit", "1");
-          const q = qs.toString();
-          window.location.href = page + (q ? "?" + q : "");
-          return;
-        }
-        navigateToCategory(PHRASE.cat === "ALL" ? "all" : PHRASE.cat);
-        state.budget = PHRASE.budget;
-        state.readyOnly = PHRASE.equip === "READY";
-        state.kitOnly = PHRASE.equip === "KIT";
-        syncFilterControlsFromState();
-        renderAll();
+        const page = CATEGORY_PAGES[PHRASE.cat] || CATEGORY_PAGES.all;
+        const qs = new URLSearchParams();
+        if (PHRASE.budget !== "ALL") qs.set("budget", PHRASE.budget);
+        if (PHRASE.equip === "READY") qs.set("ready", "1");
+        if (PHRASE.equip === "KIT") qs.set("kit", "1");
+        const q = qs.toString();
+        window.location.href = page + (q ? "?" + q : "");
       });
     }
     syncPhraseUi();
-
-    const browseAllBtn = document.getElementById("home-browse-all-btn");
-    if (browseAllBtn) browseAllBtn.addEventListener("click", () => navigateToCategory("all"));
-
-    const allDealsBtn = document.getElementById("home-all-deals-btn");
-    if (allDealsBtn) allDealsBtn.addEventListener("click", () => navigateToCategory("deals"));
-
-    document.querySelectorAll("[data-open-category]").forEach((btn) => {
-      if (btn.tagName === "A") return;
-      btn.addEventListener("click", () => {
-        const slug = btn.getAttribute("data-open-category");
-        if (slug) navigateToCategory(slug);
-      });
-    });
-
-    const backHomeBtn = document.getElementById("back-home-btn");
-    const floatingBackHomeBtn = document.getElementById("floating-back-home-btn");
-    if (!IS_CATEGORY_PAGE) {
-      if (backHomeBtn) backHomeBtn.addEventListener("click", navigateHome);
-      if (floatingBackHomeBtn) floatingBackHomeBtn.addEventListener("click", navigateHome);
-    }
-    window.addEventListener("scroll", updateFloatingBackHomeButton, { passive: true });
 
     const mobileFiltersBtn = document.getElementById("mobile-filters-toggle-btn");
     if (mobileFiltersBtn) mobileFiltersBtn.addEventListener("click", () => setFiltersOpen(true));
@@ -3289,8 +3547,10 @@
     const favToggleBtn = document.getElementById("favorites-toggle-btn");
     if (favToggleBtn) {
       favToggleBtn.addEventListener("click", () => {
-        state.favoritesOnly = !state.favoritesOnly;
-        state.currentPage = 1;
+        const show = !state.favoritesOnly;
+        resetFilters(true);
+        state.favoritesOnly = show;
+        populateFilters();
         renderAll();
       });
     }
@@ -3392,6 +3652,17 @@
       if (clearChipBtn) {
         e.preventDefault();
         clearSingleFilter(clearChipBtn.getAttribute("data-clear-filter"));
+        return;
+      }
+
+      if (e.target.closest("[data-home-more]")) {
+        e.preventDefault();
+        const homeGrid = document.getElementById("home-search-results-grid");
+        const before = homeGrid ? homeGrid.children.length : 0;
+        state.homeShown += 24;
+        renderAll();
+        const next = homeGrid && homeGrid.children[before] && homeGrid.children[before].querySelector('[data-action="open-details"]');
+        if (next) next.focus({ preventScroll: true });
         return;
       }
 
@@ -3579,19 +3850,15 @@
       state.dealsOnly = meta.dealsOnly;
       mountFiltersPanel();
       populateFilters();
-      try {
-        const qp = new URLSearchParams(window.location.search);
-        const b = qp.get("budget");
-        if (b && BUDGET_KEYS.includes(b)) state.budget = b;
-        if (qp.get("ready") === "1") state.readyOnly = true;
-        else if (qp.get("kit") === "1") state.kitOnly = true;
-      } catch (e) { /* paramètres ignorés */ }
-      if (state.readyOnly || state.kitOnly) setMoreFilters(true);
+      readUrlState();
+      if (state.readyOnly || state.kitOnly || state.partsOnly || state.batteryIncluded || state.chargerIncluded || state.motor !== "ALL"
+        || state.shop !== "ALL" || state.fpv !== "ALL" || state.speedMin > 0 || state.autonomyMin > 0) setMoreFilters(true);
       syncFilterControlsFromState();
     } else {
-      mountFiltersPanel();
+      readUrlState();
     }
     bindEvents();
+    openInfoFromHash();
     state.isLoading = true;
     state.loadingStatusText = "Chargement...";
     renderAll();
@@ -3601,6 +3868,7 @@
       const cachedModels = CatalogService.sanitizeModels(cached.rawModels);
       if (cachedModels.length > 0) {
         state.models = cachedModels;
+        migrateSavedIds();
         state.hasCache = true;
         state.cacheDate = cached.savedAt || cached.updatedAt || null;
         state.catalogUpdatedAt = cached.updatedAt || cached.savedAt || null;

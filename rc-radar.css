@@ -180,19 +180,7 @@ a.ed-btn-offer:focus-visible,
   padding: 0.5rem 0.875rem;
 }
 
-.ed-btn-petrol {
-  background-color: var(--cobalt);
-  border: 1px solid var(--cobalt);
-  border-radius: 5px;
-  color: #FFFFFF;
-  font-weight: 500;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
 
-.ed-btn-petrol:hover {
-  background-color: #143A52;
-  border-color: #143A52;
-}
 
 .ed-btn-catalog {
   background-color: var(--cobalt);
@@ -243,42 +231,8 @@ a.ed-btn-offer:focus-visible,
   line-height: 1.15;
 }
 
-.ed-deal-pill-red {
-  display: inline-block;
-  background-color: #FACC15;
-  color: #0F172A;
-  border-radius: 5px;
-  padding: 7px 14px;
-  font-family: "Barlow Condensed", Impact, sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  line-height: 1.1;
-}
 
-.ed-racing-hero {
-  background-color: #1B4965;
-  color: #FFFFFF;
-  border-radius: 0;
-  position: relative;
-  overflow: hidden;
-  border: none;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(8, 20, 32, 0.46) 0%,
-      rgba(10, 26, 38, 0.28) 25%,
-      rgba(12, 32, 46, 0.12) 55%,
-      rgba(12, 32, 46, 0.06) 100%
-    ),
-    repeating-conic-gradient(#1B4965 0% 25%, #2B5F7E 0% 50%);
-  background-size: 100% 100%, 32px 32px;
-}
 
-.ed-racing-hero-text {
-  text-shadow: 0 2px 8px rgba(8, 20, 32, 0.55), 0 1px 2px rgba(8, 20, 32, 0.45);
-}
 
 .ed-category-card {
   position: relative;
@@ -323,30 +277,8 @@ a.ed-btn-offer:focus-visible,
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
-.ed-category-count {
-  background-color: rgba(22, 23, 26, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #FFFFFF;
-  backdrop-filter: blur(4px);
-}
 
-.ed-category-icon-wrap {
-  width: 38px;
-  height: 38px;
-  border-radius: 5px;
-  background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.25s ease, background-color 0.25s ease;
-}
 
-.ed-category-card:hover .ed-category-icon-wrap {
-  transform: scale(1.06);
-  background-color: rgba(255, 255, 255, 0.22);
-}
 
 button:focus-visible,
 a:focus-visible,
@@ -356,10 +288,6 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-.ed-racing-hero button:focus-visible,
-.ed-racing-hero a:focus-visible {
-  outline-color: #FFFFFF;
-}
 
 .line-clamp-2 {
   display: -webkit-box;
@@ -439,38 +367,9 @@ select:focus-visible {
   border-color: #B4CFE8;
 }
 
-.ed-page-btn {
-  min-width: 2.25rem;
-  height: 2.25rem;
-  padding: 0 0.75rem;
-  border-radius: 5px;
-  border: 1px solid var(--border);
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
 
-.ed-page-btn:hover:not(:disabled) {
-  border-color: var(--border-strong);
-  background-color: var(--bg-subtle);
-}
 
-.ed-page-btn-active {
-  background-color: var(--cobalt);
-  border-color: var(--cobalt);
-  color: #FFFFFF;
-  font-weight: 600;
-}
 
-.ed-page-btn-active:hover {
-  background-color: #143A52;
-  border-color: #143A52;
-}
 
 @media (min-width: 768px) {
   .ed-filters-scroll {
@@ -709,71 +608,20 @@ select:focus-visible {
 .ed-guide-danger .ed-guide-danger-title { font-weight: 700; font-size: 1.1rem; color: #B71C1C; margin-bottom: 0.35rem; text-align: left; }
 
 /* Bouton Accueil (retour) : blanc à contour noir, action secondaire */
-#back-home-btn.ed-btn, #back-home-btn-mobile, .ed-back-btn {
-  background-color: #FFFFFF;
-  border: 1.5px solid #0F172A;
-  color: #0F172A;
-  box-shadow: none;
-}
-#back-home-btn.ed-btn:hover, #back-home-btn-mobile:hover, .ed-back-btn:hover {
-  background-color: #0F172A;
-  border-color: #0F172A;
-  color: #FFFFFF;
-}
 .ed-back-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; height: 3rem; padding: 0 1rem; font-size: 1rem; font-weight: 600; border-radius: 5px; text-decoration: none; }
 
 /* Guide : bouton Accueil qui suit le défilement */
 .ed-guide-layout { display: flex; flex-direction: column; gap: 1rem; align-items: stretch; }
-.ed-guide-side { position: sticky; top: 0; z-index: 30; padding: 0.5rem 0; background: var(--bg-page, #FAFAF8); }
-.ed-guide-side .ed-back-btn { height: 2.75rem; }
 .ed-guide-main { min-width: 0; flex: 1; }
 @media (min-width: 1024px) {
   .ed-guide-layout { flex-direction: row; gap: 1.5rem; align-items: flex-start; }
-  .ed-guide-side { position: sticky; top: 1rem; width: 14rem; flex-shrink: 0; padding: 0; background: none; }
-  .ed-guide-side .ed-back-btn { height: 3rem; }
 }
 
-#floating-back-home-btn {
-  background-color: #FFFFFF !important;
-  border: 1.5px solid #0F172A !important;
-  color: #0F172A !important;
-  backdrop-filter: none !important;
-}
 
 /* Bandeau en-tête, mobile uniquement (< 640 px) : logo, titre sur une ligne, boutons à droite en colonne */
-@media (max-width: 639px) {
-  .ed-racing-hero-text { align-items: flex-start !important; }
-  .ed-racing-hero-text > div:first-child {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    flex-wrap: nowrap !important;
-    gap: 0.45rem !important;
-    min-width: 0;
-  }
-  .ed-racing-hero-text > div:first-child h1 {
-    font-size: 1.28rem !important;
-    white-space: nowrap;
-    letter-spacing: 0;
-  }
-  .ed-racing-hero-text > div:first-child > span { font-size: 1.2rem !important; }
-  .ed-racing-hero-text > div:first-child > span > span[aria-hidden="true"] { display: none; }
-  .ed-racing-hero-text > div:last-child {
-    flex-direction: column-reverse !important;
-    align-items: stretch !important;
-    gap: 0.5rem !important;
-    width: 6.9rem;
-  }
-  .ed-racing-hero-text > div:last-child > * {
-    justify-content: center !important;
-    padding: 0.6rem 0.5rem !important;
-    font-size: 1.05rem !important;
-  }
-  .ed-racing-hero-text > div:last-child a span.hidden { display: inline !important; }
-}
 
 
 /* Accueil : phrase de réassurance sous la barre de recherche */
-.ed-home-reassure { margin: 0.6rem 0 0 0; font-size: 0.98rem; color: var(--text-secondary); }
 
 /* Guide : texte à largeur de lecture, sommaire cliquable à droite sur grand écran */
 .ed-guide-toc-col { display: none; }
@@ -806,9 +654,7 @@ select:focus-visible {
 .ed-topbar { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; color: #0F172A; }
 .ed-topbar-inner { min-height: 3.75rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
 .ed-topbar-title { font-size: 1.7rem; color: #0F172A; white-space: nowrap; margin: 0; }
-.ed-topbar-search { display: none; }
 @media (min-width: 768px) { .ed-topbar-search { display: flex; } }
-.ed-topbar-search.is-off { display: none !important; }
 .ed-topbar-btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1rem;
   border: 1.5px solid var(--cobalt); border-radius: 5px; background: transparent; color: var(--cobalt);
@@ -822,7 +668,6 @@ select:focus-visible {
 }
 
 /* ===== Accueil : phrase « Je cherche… » (téléphone) ===== */
-.ed-home-reassure { margin: 0.75rem 0 0.6rem 0; }
 .ed-phrase { display: block; padding: 0.5rem 0 0.25rem 0; }
 .ed-phrase-sentence {
   margin: 0; font-family: "Barlow Condensed", Impact, sans-serif; font-weight: 700;
@@ -842,7 +687,6 @@ select:focus-visible {
 @media (min-width: 768px) { .ed-phrase { display: none; } }
 @media (max-width: 767px) {
   #home-categories-grid { display: none !important; }
-  .ed-home-reassure { display: none; }
 }
 
 /* Mobile : placeholder entier, titre masqué sous 1024 px */
@@ -857,10 +701,7 @@ select:focus-visible {
   .ed-topbar-inner { min-height: 4.6rem; }
   .ed-topbar img { height: 2.75rem; }
   .ed-topbar-title { font-size: 1.95rem; }
-  .ed-topbar-search input { height: 3rem; }
   .ed-topbar-btn { min-height: 3rem; font-size: 1.05rem; padding: 0 1.1rem; }
-  .ed-topbar-search #home-browse-all-btn { min-height: 3rem; font-size: 1.05rem; }
-  .ed-home-reassure { font-size: 1.11rem; margin-top: -0.25rem; }
 }
 
 a.ed-category-card { display: flex; text-decoration: none; color: inherit; }
@@ -1198,4 +1039,73 @@ button.ed-cmp-item { display: none; }
   #compare-floating-bar { left: 10px; right: 10px; max-width: none; transform: none; }
   #compare-floating-bar .ed-compare-bar { min-width: 0; padding: 10px 12px; gap: 10px; }
   #compare-floating-bar #compare-open-btn { padding: 0.65rem 1rem; }
+}
+
+
+/* ==========================================================================
+   Corrections du 24 décembre 2026
+   ========================================================================== */
+
+/* Prix jamais coupé avant le symbole € */
+.ed-price { white-space: nowrap; }
+
+/* « Économie » : même vert partout */
+.ed-saving { color: #047857; font-weight: 500; }
+
+/* Boutons et champs : mêmes coins partout (les cartes et les photos restent carrées) */
+a.ed-btn-offer, button.ed-btn-offer, .ed-btn-catalog, button.ed-btn-cobalt, .ed-home-cta, .ed-phrase-go, button.ed-flt-apply { border-radius: 5px !important; }
+.ed-hero-search, .ed-phrase-search input.ed-search-m { border-radius: 5px !important; }
+.ed-hero-search input { border-radius: 5px 0 0 5px !important; }
+.ed-hero-submit { border-radius: 0 5px 5px 0; }
+a.ed-home-cta { text-decoration: none; }
+
+/* Fiche produit : boutons de même largeur, prix en colonne */
+@media (min-width: 640px) {
+  #detail-drawer-body .ed-btn-offer-compact { min-width: 18.5rem; }
+}
+@media (max-width: 639px) {
+  #detail-drawer-body .ed-offer-side { width: 100%; flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  #detail-drawer-body .ed-offer-price { display: flex; align-items: center; gap: 0.6rem; text-align: left; }
+  #detail-drawer-body .ed-btn-offer-compact { width: 100%; min-height: 44px; }
+}
+
+/* Fenêtre ouverte : la page derrière ne défile plus */
+body.ed-modal-lock { overflow: hidden; }
+
+/* Recherche de l'accueil sur téléphone : texte d'exemple lisible */
+input.ed-search-m::placeholder { color: #64748B; opacity: 1; }
+
+/* Favoris dans l'en-tête de l'accueil */
+.ed-topbar-fav { gap: 0.4rem; }
+.ed-topbar-heart { display: none; color: #C81E2D; font-size: 1.15em; line-height: 1; }
+.ed-topbar-btn:hover .ed-topbar-heart { color: inherit; }
+
+/* L'en-tête du guide reste visible : « Accueil » est toujours à portée de clic */
+[data-rc-page="guide"] .ed-topbar { position: sticky; top: 0; z-index: 35; }
+[data-rc-page="guide"] .ed-guide h2, [data-rc-page="guide"] .ed-guide section { scroll-margin-top: 5.5rem; }
+[data-rc-page="guide"] .ed-guide-toc-col { top: 6rem; }
+
+@media (max-width: 767px) {
+  a.ed-topbar-btn, button.ed-topbar-btn { min-height: 44px; }
+  a.ed-btn-offer, button.ed-btn-offer { font-size: 15px; }
+  .ed-topbar-heart { display: inline; }
+  .ed-topbar-fav-txt { display: none; }
+  .ed-topbar-fav.is-empty { display: none; }
+  .ed-foot-links button, .ed-foot-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+  .ed-foot-links > div { row-gap: 0; }
+  .ed-guide p, .ed-guide li { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+}
+@media (max-width: 400px) {
+  .ed-topbar-inner { gap: 0.4rem; padding-left: 0.8rem; padding-right: 0.8rem; }
+  .ed-topbar-btn:not(.ed-topbar-home) { padding: 0 0.6rem; }
+}
+@media (max-width: 350px) {
+  .ed-topbar img { height: 1.5rem; }
+  .ed-topbar-btn { font-size: 0.86rem; }
+  .ed-topbar-btn:not(.ed-topbar-home) { padding: 0 0.45rem; }
+}
+
+/* Bandeau de « Tout le catalogue » et « Tous les bons plans » : le titre ne passe pas sur le point jaune */
+@media (max-width: 767px) {
+  [data-rc-category="all"] .ed-band h1, [data-rc-category="deals"] .ed-band h1 { max-width: 270px; }
 }
