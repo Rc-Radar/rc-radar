@@ -25,7 +25,7 @@
   <!-- Polices éditoriales : Barlow Condensed (titres) & Inter (corps 15 px) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -40,7 +40,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="rc-radar.css?v=7" />
+  <link rel="stylesheet" href="rc-radar.css?v=9" />
 </head>
 <body data-rc-page="category" data-rc-category="helicoptere" data-rc-base="./">
 
@@ -58,7 +58,7 @@
       <span class="ed-topbar-title font-display font-bold tracking-tight leading-none">Comparateur modélisme RC</span>
       <div class="flex-1"></div>
       <div class="flex items-center gap-2 shrink-0">
-        <a href="./" class="ed-topbar-btn ed-topbar-hide-m">Accueil</a>
+        <a href="./" class="ed-topbar-btn ed-topbar-home" aria-label="Accueil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 10v10h13V10"/></svg><span>Accueil</span></a>
         <a href="guide-choisir-vehicule-rc.html" class="ed-topbar-btn">Guide<span class="ed-topbar-more"> d'achat</span></a>
         <button id="header-about-btn" type="button" class="ed-topbar-btn">À propos</button>
       </div>
@@ -67,19 +67,17 @@
 
   <!-- CONTENU PRINCIPAL -->
   <main id="main-content" class="w-full px-4 sm:px-6 lg:px-8 pt-5 pb-14">
-    <nav aria-label="Fil d'Ariane" class="ed-breadcrumb">
-      <a href="./">Accueil RC Radar</a>
-      <span aria-hidden="true"> › </span>
-      <span aria-current="page">Hélicoptères RC</span>
-    </nav>
-
-    <section class="ed-category-intro" aria-labelledby="category-h1">
-      <h1 id="category-h1" class="font-display text-3xl sm:text-4xl font-bold tracking-tight">
-        Hélicoptères RC : comparateur de prix
-      </h1>
-      <p class="text-sm sm:text-base">
-        Hélicoptère stabilisé d'initiation ou 6 voies à pas collectif : comparez prix et stock.
-      </p>
+    <section class="ed-band" aria-labelledby="category-h1">
+      <svg class="ed-band-radar" viewBox="0 0 600 280" fill="none" aria-hidden="true"><g stroke="#1D4ED8" stroke-width="22"><circle cx="470" cy="70" r="80"/><circle cx="470" cy="70" r="150" opacity=".6"/><circle cx="470" cy="70" r="220" opacity=".32"/><circle cx="470" cy="70" r="290" opacity=".15"/></g><circle cx="470" cy="70" r="24" fill="#FACC15"/></svg>
+      <nav aria-label="Fil d'Ariane" class="ed-breadcrumb">
+        <a href="./">Accueil RC Radar</a>
+        <span aria-hidden="true"> › </span>
+        <span aria-current="page">Hélicoptères RC</span>
+      </nav>
+      <h1 id="category-h1">Hélicoptères RC<span class="ed-vh"> : comparateur de prix</span></h1>
+      <p class="ed-band-desc">Hélicoptère stabilisé d'initiation ou 6 voies à pas collectif : comparez prix et stock.</p>
+      <p class="ed-band-desc-m">Comparez les prix de <span id="band-shop-count">boutiques françaises</span></p>
+      <div id="band-search"></div>
     </section>
 
     <noscript>
@@ -166,6 +164,6 @@
     </div>
   </footer>
 
-  <script src="rc-radar.js?v=7" defer></script>
+  <script src="rc-radar.js?v=9" defer></script>
 </body>
 </html>

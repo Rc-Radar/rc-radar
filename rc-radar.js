@@ -436,6 +436,35 @@
     normalizeText(str) {
       return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
     },
+    // Rayons de boutique enregistrés par erreur comme des marques : jamais proposés dans le filtre
+    BRAND_NOISE: new Set([
+      "non renseigne", "non renseignee", "inconnu", "inconnue", "n/a", "na", "unknown", "-",
+      "place a prendre", "produits arretes", "produits sur commande", "packs shippingbo", "top produit / modeles rc"
+    ]),
+    // Même marque écrite de plusieurs façons, ou nom à présenter correctement
+    BRAND_LABELS: {
+      "corally": "Team Corally", "team corally": "Team Corally", "yokomo": "Team Yokomo", "team yokomo": "Team Yokomo",
+      "losi": "Losi", "team losi": "Losi", "fg": "FG", "fms": "FMS", "cen": "CEN", "cen racing": "CEN", "hpi": "HPI", "mst": "MST", "mjx": "MJX",
+      "hb racing": "HB Racing", "rc4wd": "RC4WD", "xray": "XRAY", "atomic rc mini": "Atomic RC", "cross rc": "Cross RC",
+      "action": "Action", "rastar": "Rastar", "siva": "Siva", "df models": "DF Models", "killer body": "Killerbody", "killerbody": "Killerbody"
+    },
+    brandKey(raw) {
+      return this.normalizeText(raw).replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    },
+    isBrandNoise(raw) {
+      const n = this.normalizeText(raw);
+      return !n || this.BRAND_NOISE.has(n);
+    },
+    // Nom de marque unique, utilisé par le filtre « Marque »
+    cleanBrand(raw) {
+      if (this.isBrandNoise(raw)) return null;
+      const txt = String(raw).trim();
+      const known = this.BRAND_LABELS[this.brandKey(txt)];
+      if (known) return known;
+      if (txt !== txt.toLowerCase()) return txt;
+      return txt.replace(/[-_]+/g, " ").replace(/(^|\s)(\S)/g, (_m, sp, c) => sp + c.toUpperCase());
+    },
+
     isMerchOrNonRcProduct(m) {
       const title = this.normalizeText(`${m.brand || ""} ${m.model || ""}`);
       const meta = this.normalizeText(`${m.style || ""} ${m.kit_type || ""}`);
@@ -703,7 +732,7 @@
           const allImages = Array.from(new Set(offers.map((o) => o.image_url).filter(Boolean)));
           const primaryImg = allImages[0] || null;
           const searchIndex = this.normalizeText([
-            m.brand, m.model, m.sku, m.style, m.motor, m.scale, m.category,
+            m.brand, this.cleanBrand(m.brand), m.model, m.sku, m.style, m.motor, m.scale, m.category,
             offers.map((o) => o.shop).join(" ")
           ].filter(Boolean).join(" "));
 
@@ -731,7 +760,8 @@
             _kind: kind,
             id: String(m.id || Math.random().toString(36).slice(2)),
             category: CatalogService.fixCategory(m),
-            brand: m.brand || null,
+            brand: this.isBrandNoise(m.brand) ? null : m.brand,
+            _brand: this.cleanBrand(m.brand),
             model: m.model || "Modèle RC",
             sku: m.sku || null,
             kit_type: m.kit_type || null,
@@ -916,6 +946,8 @@
     bateau: "Comparateur de prix de bateaux RC : catamarans, vedettes et modèles brushless prêts à naviguer, chez des boutiques françaises."
   };
 
+  const NO_VALUE = "__AUCUN__"; // option « Non précisé » d'un filtre
+
   const SearchEngine = {
     isPartOrAccessory(model) {
       return CatalogService.isPartOrAccessory(model);
@@ -935,7 +967,16 @@
       return !c.partsOnly && !c.favoritesOnly && !CatalogService.normalizeText(c.search);
     },
 
+    _terreSubCache: new WeakMap(),
     classifyTerreSub(m) {
+      let sub = this._terreSubCache.get(m);
+      if (!sub) {
+        sub = this.computeTerreSub(m);
+        this._terreSubCache.set(m, sub);
+      }
+      return sub;
+    },
+    computeTerreSub(m) {
       // Le titre (marque + modèle) prime ; le champ "style" ne sert qu'en secours.
       const titleTxt = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
       const styleTxt = CatalogService.normalizeText(m.style || "");
@@ -984,49 +1025,75 @@
       if (budget === "OVER_1300") return p >= 1300;
       return true;
     },
+    // Une valeur de filtre peut regrouper plusieurs types (« Rallye|Buggy »)
+    matchesChoice(choice, value) {
+      if (choice === NO_VALUE) return !value;
+      return choice.indexOf("|") === -1 ? value === choice : choice.split("|").includes(value);
+    },
+    // Offres du modèle qui passent tous les critères, ou null si le modèle est écarté
+    matchModel(m, c, tokens, favSet, hideParts) {
+      if ((c.dealsOnly || hideParts) && this.isPartOrAccessory(m)) return null;
+      if (c.partsOnly && !this.isPartOrAccessory(m)) return null;
+      if (c.readyOnly && this.getCompletenessRank(m) !== 0) return null;
+      if (c.kitOnly && !this.isKit(m)) return null;
+      if (c.category !== "ALL" && m.category !== c.category) return null;
+      if (c.category === "Terre" && c.terreSub !== "ALL" && this.classifyTerreSub(m) !== c.terreSub) return null;
+      if (c.category === "Air" && c.airSub !== "ALL" && this.classifyAirSub(m) !== c.airSub) return null;
+      if (favSet && !favSet.has(m.id)) return null;
+      if (c.style !== "ALL" && !this.matchesChoice(c.style, m.style)) return null;
+      if (c.brand !== "ALL" && !this.matchesChoice(c.brand, m._brand)) return null;
+      if (c.motor !== "ALL" && m.motor !== c.motor) return null;
+
+      if (c.category !== "Air") {
+        if (c.speedMin > 0 && (typeof m.speed_claim_kmh !== "number" || m.speed_claim_kmh < c.speedMin)) return null;
+        if ((c.category === "Terre" || c.category === "ALL") && c.drive !== "ALL" && m.drive !== c.drive) return null;
+        if (c.scale !== "ALL" && m.scale !== c.scale) return null;
+        if (c.waterproofOnly && m.waterproof !== true) return null;
+      }
+      if (c.category === "Air" || c.category === "ALL") {
+        if (c.fpv === "YES" && m.fpv !== true) return null;
+        if (c.fpv === "NO" && m.fpv !== false) return null;
+        if (c.autonomyMin > 0 && (typeof m.autonomy_min !== "number" || m.autonomy_min < c.autonomyMin)) return null;
+      }
+      if (tokens.length > 0 && !tokens.every((t) => m._searchIndex.includes(t))) return null;
+
+      const matchingOffers = m.offers.filter((o) => {
+        if (c.dealsOnly && (!o.hasDiscount || o.in_stock === false)) return false;
+        if (c.shop !== "ALL" && o.shop !== c.shop) return false;
+        if (c.inStockOnly && o.in_stock !== true) return false;
+        if (c.batteryIncluded && o.battery_included !== true) return false;
+        if (c.chargerIncluded && o.charger_included !== true) return false;
+        if (!this.matchesBudget(o, c.budget)) return false;
+        return true;
+      });
+      return matchingOffers.length > 0 ? matchingOffers : null;
+    },
+    searchContext(c) {
+      return {
+        tokens: CatalogService.normalizeText(c.search).split(" ").filter(Boolean),
+        favSet: c.favoritesOnly ? new Set(c.favorites) : null,
+        hideParts: this.hidesParts(c)
+      };
+    },
+    // Nombre de modèles derrière chaque option d'un filtre, tous les autres filtres restant actifs
+    countBy(models, c, key, neutral, valuesOf) {
+      const criteria = Object.assign({}, c, { [key]: neutral });
+      const ctx = this.searchContext(criteria);
+      const counts = new Map();
+      for (const m of models) {
+        const offers = this.matchModel(m, criteria, ctx.tokens, ctx.favSet, ctx.hideParts);
+        if (!offers) continue;
+        new Set(valuesOf(m, offers)).forEach((v) => counts.set(v, (counts.get(v) || 0) + 1));
+      }
+      return counts;
+    },
     filterAndSort(models, c) {
-      const tokens = CatalogService.normalizeText(c.search).split(" ").filter(Boolean);
-      const favSet = c.favoritesOnly ? new Set(c.favorites) : null;
-      const hideParts = this.hidesParts(c);
+      const ctx = this.searchContext(c);
       const entries = [];
 
       for (const m of models) {
-        if ((c.dealsOnly || hideParts) && this.isPartOrAccessory(m)) continue;
-        if (c.partsOnly && !this.isPartOrAccessory(m)) continue;
-        if (c.readyOnly && this.getCompletenessRank(m) !== 0) continue;
-        if (c.kitOnly && !this.isKit(m)) continue;
-        if (c.category !== "ALL" && m.category !== c.category) continue;
-        if (c.category === "Terre" && c.terreSub !== "ALL" && this.classifyTerreSub(m) !== c.terreSub) continue;
-        if (c.category === "Air" && c.airSub !== "ALL" && this.classifyAirSub(m) !== c.airSub) continue;
-        if (favSet && !favSet.has(m.id)) continue;
-        if (c.style !== "ALL" && m.style !== c.style) continue;
-        if (c.brand !== "ALL" && m.brand !== c.brand) continue;
-        if (c.motor !== "ALL" && m.motor !== c.motor) continue;
-
-        if (c.category !== "Air") {
-          if (c.speedMin > 0 && (typeof m.speed_claim_kmh !== "number" || m.speed_claim_kmh < c.speedMin)) continue;
-          if ((c.category === "Terre" || c.category === "ALL") && c.drive !== "ALL" && m.drive !== c.drive) continue;
-          if (c.scale !== "ALL" && m.scale !== c.scale) continue;
-          if (c.waterproofOnly && m.waterproof !== true) continue;
-        }
-        if (c.category === "Air" || c.category === "ALL") {
-          if (c.fpv === "YES" && m.fpv !== true) continue;
-          if (c.fpv === "NO" && m.fpv !== false) continue;
-          if (c.autonomyMin > 0 && (typeof m.autonomy_min !== "number" || m.autonomy_min < c.autonomyMin)) continue;
-        }
-        if (tokens.length > 0 && !tokens.every((t) => m._searchIndex.includes(t))) continue;
-
-        const matchingOffers = m.offers.filter((o) => {
-          if (c.dealsOnly && (!o.hasDiscount || o.in_stock === false)) return false;
-          if (c.shop !== "ALL" && o.shop !== c.shop) return false;
-          if (c.inStockOnly && o.in_stock !== true) return false;
-          if (c.batteryIncluded && o.battery_included !== true) return false;
-          if (c.chargerIncluded && o.charger_included !== true) return false;
-          if (!this.matchesBudget(o, c.budget)) return false;
-          return true;
-        });
-
-        if (matchingOffers.length === 0) continue;
+        const matchingOffers = this.matchModel(m, c, ctx.tokens, ctx.favSet, ctx.hideParts);
+        if (!matchingOffers) continue;
         const bestOffer = c.dealsOnly
           ? matchingOffers.slice().sort((a, b) => b.discountRatio - a.discountRatio)[0]
           : matchingOffers[0];
@@ -1108,8 +1175,8 @@
     waterproofOnly: false,
     favoritesOnly: false,
     sort: "relevance",
-    currentPage: 1,
-    pageSize: 12,
+    currentPage: 1, // nombre de lots affichés (bouton « Voir plus de modèles »)
+    pageSize: window.matchMedia && window.matchMedia("(min-width: 768px)").matches ? 48 : 24,
     activeDetailModelId: null,
     favorites: ConfigStore.loadJson(ConfigStore.KEYS.FAVORITES, []),
     compareIds: ConfigStore.loadJson(ConfigStore.KEYS.COMPARE, [])
@@ -1122,6 +1189,10 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
+  }
+
+  function formatCount(n) {
+    return String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0");
   }
 
   function formatPrice(val) {
@@ -1160,6 +1231,7 @@
     setText("header-shop-count", phrase.toUpperCase());
     setText("home-reassure-count", cap);
     setText("footer-shop-count", phrase);
+    setText("band-shop-count", phrase);
     setText("footer-shops-btn", cap);
     setText("shops-modal-title", `${cap} suivies`);
   }
@@ -1271,7 +1343,7 @@
           aria-disabled="true"
           class="ed-btn-offer ed-btn-offer-disabled text-xs sm:text-sm"
         >
-          <span class="truncate">Voir chez ${escapeHtml(best.shop)}${best.priceKnown ? ` · ${escapeHtml(formatPrice(best.price_eur))}` : ""}</span>
+          <span class="truncate">Voir chez ${escapeHtml(best.shop)}</span>
           <span class="shrink-0" aria-hidden="true">↗</span>
         </button>
       `;
@@ -1289,7 +1361,7 @@
         data-outbound-source="${escapeHtml(source || "")}"
         class="ed-btn-offer text-xs sm:text-sm"
       >
-        <span class="truncate">Voir chez ${escapeHtml(best.shop)}${best.priceKnown ? ` · ${escapeHtml(formatPrice(best.price_eur))}` : ""}</span>
+        <span class="truncate">Voir chez ${escapeHtml(best.shop)}</span>
         <span class="shrink-0" aria-hidden="true">↗</span>
       </a>
     `;
@@ -1764,6 +1836,168 @@
     if (target && target.isConnected && typeof target.focus === "function") target.focus();
   }
 
+  // Valeurs proposées par chaque filtre dans la catégorie ouverte
+  const facetValues = { style: [], brand: [], shop: [], scale: [] };
+
+  // 1/5 avant 1/8 avant 1/10 : de la plus grande à la plus petite voiture
+  function scaleRank(scale) {
+    const m = String(scale).match(/^\s*1\s*[\/:]\s*(\d+(?:[.,]\d+)?)/);
+    return m ? parseFloat(m[1].replace(",", ".")) : 9999;
+  }
+
+  const CATEGORY_TILES = {
+    voiture: [
+      { label: "Monster Truck / Truggy", styles: "Monster Truck|Truggy", img: "tuile-monster-truck.webp", tint: "#F8C9BB", center: true },
+      { label: "Rallye / Buggy", styles: "Rallye|Buggy", img: "tuile-rallye.webp", tint: "#FBE08A" },
+      { label: "Crawler", styles: "Crawler", img: "tuile-crawler.webp", tint: "#CFE0B4" },
+      { label: "Short Course", styles: "Short Course", img: "tuile-short-course.webp", tint: "#BBD9F2" },
+      { label: "Piste / Drift", styles: "Piste / Touring|Drift", img: "tuile-piste-drift.webp", tint: "#E3D2BC" }
+    ]
+  };
+
+  function currentTiles() {
+    return (IS_CATEGORY_PAGE && CATEGORY_TILES[state.categorySlug]) || [];
+  }
+
+  function readyLabel() {
+    const byCategory = { Terre: "Prêt à rouler", Air: "Prêt à voler", Eau: "Prêt à naviguer" };
+    return (IS_CATEGORY_PAGE && byCategory[state.category]) || "Prêt à l'emploi";
+  }
+
+  function styleChoiceLabel(choice) {
+    if (choice === NO_VALUE) return "Non précisé";
+    const tile = currentTiles().find((t) => t.styles === choice);
+    return tile ? tile.label : choice.split("|").join(" / ");
+  }
+
+  function renderCategoryTiles() {
+    const wrap = document.getElementById("category-tiles");
+    if (!wrap) return;
+    const tiles = currentTiles();
+    if (!wrap.children.length && tiles.length) {
+      wrap.innerHTML = tiles.map((t) => `
+        <button type="button" class="ed-tile${t.center ? " ed-tile-center" : ""}" data-tile-style="${escapeHtml(t.styles)}" aria-pressed="false" style="--tint:${t.tint}">
+          <span>${escapeHtml(t.label)}</span>
+          <img src="${escapeHtml(BASE_HREF + t.img)}" alt="" width="190" height="86" />
+        </button>`).join("");
+    }
+    wrap.querySelectorAll("[data-tile-style]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-tile-style") === state.style));
+    });
+  }
+
+  const BUDGET_LABELS = [
+    ["UNDER_100", "Moins de 100 €"], ["100_200", "100 € à 199,99 €"], ["200_400", "200 € à 399,99 €"], ["400_600", "400 € à 599,99 €"],
+    ["600_800", "600 € à 799,99 €"], ["800_1000", "800 € à 999,99 €"], ["1000_1300", "1 000 € à 1 299,99 €"], ["OVER_1300", "1 300 € et plus"],
+    ["UNKNOWN", "Prix non communiqué"]
+  ];
+  const MOTOR_LABELS = [["Brushless", "Brushless"], ["Brushed", "Brushed"], ["Thermique", "Thermique (essence, nitro)"]];
+
+  // Remplit les listes avec le nombre de modèles derrière chaque choix
+  function updateFacetOptions() {
+    if (state.models.length === 0) return;
+    const fill = (id, key, allLabel, options, valuesOf, hideEmpty) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const counts = SearchEngine.countBy(state.models, state, key, "ALL", valuesOf);
+      const rows = options.slice();
+      if (counts.get(NO_VALUE) || state[key] === NO_VALUE) rows.push([NO_VALUE, "Non précisé"]);
+      const html = [`<option value="ALL">${escapeHtml(allLabel)}</option>`].concat(rows
+        .map(([value, label]) => [value, label, value.split("|").reduce((n, v) => n + (counts.get(v) || 0), 0)])
+        .filter(([value, , n]) => n > 0 || !hideEmpty || value === state[key])
+        .map(([value, label, n]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)} (${n})</option>`)).join("");
+      if (sel._rcHtml !== html) {
+        sel.innerHTML = html;
+        sel._rcHtml = html;
+      }
+      sel.value = state[key];
+    };
+    const same = (list) => list.map((v) => [v, v]);
+    const styles = same(facetValues.style);
+    if (state.style.indexOf("|") !== -1) styles.unshift([state.style, styleChoiceLabel(state.style)]);
+
+    fill("filter-budget", "budget", "Tous les prix", BUDGET_LABELS, (_m, offers) =>
+      BUDGET_LABELS.map((b) => b[0]).filter((b) => offers.some((o) => SearchEngine.matchesBudget(o, b))), false);
+    fill("filter-style", "style", "Tous les types", styles, (m) => [m.style || NO_VALUE], false);
+    fill("filter-scale", "scale", "Toutes les échelles", same(facetValues.scale), (m) => [m.scale], true);
+    fill("filter-brand", "brand", "Toutes les marques", same(facetValues.brand), (m) => [m._brand || NO_VALUE], true);
+    fill("filter-motor", "motor", "Toutes", MOTOR_LABELS, (m) => [m.motor], false);
+    fill("filter-shop", "shop", "Toutes les boutiques", same(facetValues.shop), (_m, offers) => offers.map((o) => o.shop), false);
+  }
+
+  // Panneau de filtres commun aux pages catégorie et à la vue « Tous les modèles » de l'accueil
+  function mountFiltersPanel() {
+    const aside = document.getElementById("filters-sidebar");
+    if (!aside) return;
+    const select = (id, label, options) => `
+      <div id="wrap-${id}">
+        <label for="${id}" class="ed-flt-label">${label}</label>
+        <select id="${id}" class="ed-control ed-flt-select">${options}</select>
+      </div>`;
+    const check = (id, label) => `<label class="ed-flt-check"><input id="${id}" type="checkbox" /><span>${label}</span></label>`;
+    aside.className = "ed-flt";
+    aside.innerHTML = `
+      <div class="ed-flt-head">
+        <h2>Filtres</h2>
+        <button id="reset-filters-btn" type="button" class="ed-flt-link">Réinitialiser</button>
+        <button id="filters-close-btn" type="button" class="ed-flt-close" aria-label="Fermer les filtres">✕</button>
+      </div>
+      <div class="ed-flt-body">
+        ${select("filter-budget", "Prix", `<option value="ALL">Tous les prix</option>`)}
+        ${select("filter-style", "Type", `<option value="ALL">Tous les types</option>`)}
+        ${select("filter-scale", "Échelle", `<option value="ALL">Toutes les échelles</option>`)}
+        ${select("filter-brand", "Marque", `<option value="ALL">Toutes les marques</option>`)}
+        ${check("filter-stock", "En stock uniquement")}
+        <button id="more-filters-btn" type="button" class="ed-flt-more" aria-expanded="false" aria-controls="more-filters"><span>Plus de filtres</span><span aria-hidden="true">+</span></button>
+        <div id="more-filters" class="ed-flt-extra" hidden>
+          <div role="group" aria-labelledby="kind-choice-label">
+            <div id="kind-choice-label" class="ed-flt-label">État du véhicule</div>
+            <div class="ed-seg">
+              <button type="button" data-kind-choice="all" aria-pressed="true">Tous</button>
+              <button type="button" data-kind-choice="ready" aria-pressed="false">${readyLabel()}</button>
+              <button type="button" data-kind-choice="kit" aria-pressed="false">Kit</button>
+            </div>
+          </div>
+          ${select("filter-motor", "Motorisation", `<option value="ALL">Toutes</option>`)}
+          ${select("filter-speed", "Vitesse minimale", `<option value="0">Toutes les vitesses</option><option value="30">30 km/h et plus</option><option value="50">50 km/h et plus</option><option value="70">70 km/h et plus</option><option value="90">90 km/h et plus</option>`)}
+          ${select("filter-fpv", "Retour vidéo FPV", `<option value="ALL">Tous</option><option value="YES">FPV uniquement</option><option value="NO">Sans FPV</option>`)}
+          ${select("filter-autonomy", "Autonomie minimale", `<option value="0">Toutes les autonomies</option><option value="5">5 min et plus</option><option value="10">10 min et plus</option><option value="15">15 min et plus</option>`)}
+          ${select("filter-shop", "Boutique", `<option value="ALL">Toutes les boutiques</option>`)}
+          <div>
+            ${check("filter-battery", "Batterie incluse")}
+            ${check("filter-charger", "Chargeur inclus")}
+            ${check("filter-parts-only", "Pièces uniquement")}
+          </div>
+        </div>
+      </div>
+      <div class="ed-flt-foot"><button id="filters-apply-btn" type="button" class="ed-flt-apply">Voir les modèles</button></div>
+    `;
+  }
+
+  function setMoreFilters(open) {
+    const box = document.getElementById("more-filters");
+    const btn = document.getElementById("more-filters-btn");
+    const aside = document.getElementById("filters-sidebar");
+    if (!box || !btn) return;
+    box.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.children[0].textContent = open ? "Moins de filtres" : "Plus de filtres";
+    btn.children[1].textContent = open ? "−" : "+";
+    if (aside) aside.classList.toggle("is-more", open);
+  }
+
+  // Téléphone : les filtres s'ouvrent en plein écran
+  function setFiltersOpen(open) {
+    const aside = document.getElementById("filters-sidebar");
+    const btn = document.getElementById("mobile-filters-toggle-btn");
+    if (!aside || aside.classList.contains("is-open") === open) return;
+    aside.classList.toggle("is-open", open);
+    document.body.classList.toggle("ed-flt-lock", open);
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    const target = open ? document.getElementById("filters-close-btn") : btn;
+    if (target) target.focus({ preventScroll: true });
+  }
+
   function populateFilters() {
     const hideParts = SearchEngine.hidesParts(state);
     const scoped = state.models.filter((m) => {
@@ -1775,21 +2009,19 @@
       return true;
     });
 
-    const fillSelect = (id, label, values, currentVal) => {
-      const sel = document.getElementById(id);
-      if (!sel) return currentVal;
-      const uniq = Array.from(new Set(values.filter(Boolean))).sort((a, b) => a.localeCompare(b, "fr"));
-      sel.innerHTML = `<option value="ALL">${label}</option>` + uniq.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
-      const next = uniq.includes(currentVal) ? currentVal : "ALL";
-      sel.value = next;
-      return next;
-    };
+    // Le choix en cours est gardé s'il existe encore dans cette catégorie
+    const listOf = (values) => Array.from(new Set(values.filter(Boolean)));
+    const keep = (choice, list) => (choice === "ALL" || choice === NO_VALUE || choice.split("|").some((v) => list.includes(v)) ? choice : "ALL");
+    const byName = (a, b) => a.localeCompare(b, "fr", { sensitivity: "base" });
 
-    const uniqueStyles = Array.from(new Set(scoped.map((m) => m.style).filter(Boolean)));
-    state.style = fillSelect("filter-style", "Style : tous", uniqueStyles, state.style);
-    state.brand = fillSelect("filter-brand", "Marque : toutes", scoped.map((m) => m.brand), state.brand);
-    state.shop = fillSelect("filter-shop", "Toutes les boutiques", scoped.flatMap((m) => m.offers.map((o) => o.shop)), state.shop);
-    state.scale = fillSelect("filter-scale", "Toutes échelles", scoped.map((m) => m.scale), state.scale);
+    const uniqueStyles = listOf(scoped.map((m) => m.style)).sort(byName);
+    facetValues.style = uniqueStyles;
+    facetValues.brand = listOf(scoped.map((m) => m._brand)).sort(byName);
+    facetValues.shop = listOf(scoped.flatMap((m) => m.offers.map((o) => o.shop))).sort(byName);
+    facetValues.scale = listOf(scoped.map((m) => m.scale)).sort((a, b) => scaleRank(a) - scaleRank(b) || byName(a, b));
+    if (state.models.length > 0) {
+      ["style", "brand", "shop", "scale"].forEach((key) => { state[key] = keep(state[key], facetValues[key]); });
+    }
 
     const isAir = state.category === "Air";
     const isAll = state.category === "ALL";
@@ -1799,9 +2031,7 @@
 
     toggle("wrap-filter-style", hasSingleOrNoStyle);
     if (hasSingleOrNoStyle) {
-      state.style = "ALL";
-      const styleSel = document.getElementById("filter-style");
-      if (styleSel) styleSel.value = "ALL";
+      if (state.models.length > 0) state.style = "ALL";
     }
 
     toggle("wrap-filter-speed", isAir);
@@ -1826,21 +2056,20 @@
 
     const selected = state.compareIds.map((id) => state.models.find((m) => m.id === id)).filter(Boolean);
 
-    bar.classList.toggle("hidden", state.view !== "universe" && selected.length === 0);
+    // La barre n'apparaît qu'une fois un premier modèle choisi
+    bar.classList.toggle("hidden", selected.length === 0);
     countEl.textContent = String(selected.length);
-    countEl.classList.toggle("hidden", selected.length === 0);
+    countEl.classList.toggle("hidden", selected.length < 2);
     clearBtn.classList.toggle("hidden", selected.length === 0);
+    const openBtn = document.getElementById("compare-open-btn");
+    if (openBtn) openBtn.disabled = selected.length < 2;
 
-    if (selected.length === 0) {
-      itemsEl.innerHTML = `<span class="text-sm ed-dim pl-1">Sélectionnez jusqu'à 3 modèles</span>`;
-      return;
-    }
+    itemsEl.className = "ed-cmp-items";
     itemsEl.innerHTML = selected.map((m) => `
-      <div class="flex items-center gap-2 bg-[var(--bg-page)] border border-[var(--border)] rounded-[5px] pl-3.5 pr-2.5 py-1 max-w-[185px]">
-        <span class="text-xs font-medium truncate">${escapeHtml(m.model)}</span>
-        <button type="button" data-compare-remove="${escapeHtml(m.id)}" class="text-xs ed-dim hover:text-[var(--text-primary)]">✕</button>
-      </div>
-    `).join("");
+      <button type="button" data-compare-remove="${escapeHtml(m.id)}" class="ed-cmp-item" aria-label="Retirer ${escapeHtml(m.model)}">
+        <span>${escapeHtml(m.model)}</span><span aria-hidden="true">✕</span>
+      </button>
+    `).join("") + (selected.length > 0 ? `<span class="ed-cmp-hint">${selected.length === 1 ? "Ajoutez un 2e modèle" : `${selected.length} modèles sur 3`}</span>` : "");
   }
 
   function openCompareModal() {
@@ -2145,19 +2374,18 @@
     const chips = [];
     if (state.favoritesOnly) chips.push({ key: "favoritesOnly", label: "Favoris uniquement" });
     if (state.search.trim()) chips.push({ key: "search", label: `Recherche : "${state.search.trim()}"` });
-    if (state.style !== "ALL") chips.push({ key: "style", label: `Style : ${state.style}` });
-    if (state.brand !== "ALL") chips.push({ key: "brand", label: `Marque : ${state.brand}` });
+    if (state.style !== "ALL") chips.push({ key: "style", label: `Type : ${styleChoiceLabel(state.style)}` });
+    if (state.brand !== "ALL") chips.push({ key: "brand", label: `Marque : ${state.brand === NO_VALUE ? "non précisée" : state.brand}` });
     if (state.budget !== "ALL") {
-      const sel = document.getElementById("filter-budget");
-      const txt = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : state.budget;
-      chips.push({ key: "budget", label: `Budget : ${txt}` });
+      const known = BUDGET_LABELS.find((b) => b[0] === state.budget);
+      chips.push({ key: "budget", label: `Prix : ${known ? known[1] : state.budget}` });
     }
     if (state.scale !== "ALL") chips.push({ key: "scale", label: `Échelle : ${state.scale}` });
     if (state.shop !== "ALL") chips.push({ key: "shop", label: `Boutique : ${state.shop}` });
     if (state.inStockOnly) chips.push({ key: "inStockOnly", label: "En stock uniquement" });
     if (state.batteryIncluded) chips.push({ key: "batteryIncluded", label: "Batterie incluse" });
     if (state.chargerIncluded) chips.push({ key: "chargerIncluded", label: "Chargeur inclus" });
-    if (state.readyOnly) chips.push({ key: "readyOnly", label: "Prêt à rouler" });
+    if (state.readyOnly) chips.push({ key: "readyOnly", label: readyLabel() });
     if (state.kitOnly) chips.push({ key: "kitOnly", label: "À monter (kit)" });
     if (state.partsOnly) chips.push({ key: "partsOnly", label: "Pièces uniquement" });
     if (state.motor !== "ALL") chips.push({ key: "motor", label: `Motorisation : ${state.motor}` });
@@ -2216,31 +2444,37 @@
   function renderPagination(totalItems) {
     const wrap = document.getElementById("pagination-wrap");
     if (!wrap) return;
-    const totalPages = Math.ceil(totalItems / state.pageSize);
-    if (totalPages <= 1) {
-      wrap.classList.add("hidden");
-      wrap.innerHTML = "";
-      return;
-    }
-    wrap.classList.remove("hidden");
+    const shown = Math.min(totalItems, state.currentPage * state.pageSize);
+    const hasMore = shown < totalItems;
+    wrap.classList.toggle("hidden", !hasMore);
+    wrap.setAttribute("aria-label", "Suite des résultats");
+    wrap.innerHTML = hasMore
+      ? `<div class="ed-more"><p>${shown} modèles affichés sur ${formatCount(totalItems)}</p><button type="button" data-load-more class="ed-more-btn">Voir plus de modèles</button></div>`
+      : "";
+  }
 
-    const pages = [];
-    for (let p = 1; p <= totalPages; p++) {
-      if (p === 1 || p === totalPages || Math.abs(p - state.currentPage) <= 1) {
-        pages.push(p);
-      } else if (pages[pages.length - 1] !== "...") {
-        pages.push("...");
-      }
+  // Met à jour la grille sans redessiner les fiches inchangées (pas de clignotement des photos)
+  function patchGrid(grid, items) {
+    const active = document.activeElement;
+    const focused = active && grid.contains(active) && active.getAttribute("data-action")
+      ? { action: active.getAttribute("data-action"), id: active.getAttribute("data-id") }
+      : null;
+    const previous = grid._rcItems || [];
+    const holder = document.createElement("template");
+    items.forEach((html, i) => {
+      const current = grid.children[i];
+      if (current && previous[i] === html) return;
+      holder.innerHTML = html.trim();
+      const node = holder.content.firstElementChild;
+      if (current) current.replaceWith(node);
+      else grid.appendChild(node);
+    });
+    while (grid.children.length > items.length) grid.lastElementChild.remove();
+    grid._rcItems = items;
+    if (focused && !grid.contains(document.activeElement)) {
+      const again = Array.from(grid.querySelectorAll(`[data-action="${focused.action}"]`)).find((b) => b.getAttribute("data-id") === focused.id);
+      if (again) again.focus({ preventScroll: true });
     }
-
-    wrap.innerHTML = `
-      <button type="button" data-page="${state.currentPage - 1}" ${state.currentPage <= 1 ? "disabled" : ""} class="ed-page-btn disabled:opacity-40">Précédent</button>
-      ${pages.map((p) => p === "..."
-        ? `<span class="px-2 text-xs ed-dim">…</span>`
-        : `<button type="button" data-page="${p}" class="ed-page-btn ${p === state.currentPage ? "ed-page-btn-active" : ""}">${p}</button>`
-      ).join("")}
-      <button type="button" data-page="${state.currentPage + 1}" ${state.currentPage >= totalPages ? "disabled" : ""} class="ed-page-btn disabled:opacity-40">Suivant</button>
-    `;
   }
 
   function updateFloatingBackHomeButton() {
@@ -2275,8 +2509,8 @@
     setChk("filter-stock", state.inStockOnly);
     setChk("filter-battery", state.batteryIncluded);
     setChk("filter-charger", state.chargerIncluded);
-    setChk("filter-ready-only", state.readyOnly);
-    setChk("filter-kit-only", state.kitOnly);
+    const kind = state.readyOnly ? "ready" : state.kitOnly ? "kit" : "all";
+    document.querySelectorAll("[data-kind-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-kind-choice") === kind)));
     setChk("filter-parts-only", state.partsOnly);
   }
 
@@ -2473,7 +2707,7 @@
           </div>
         `).join("");
       }
-      if (gridEl) gridEl.innerHTML = "";
+      if (gridEl) patchGrid(gridEl, []);
       if (emptyEl) emptyEl.classList.add("hidden");
       renderPagination(0);
       return;
@@ -2485,25 +2719,24 @@
     }
 
     const entries = SearchEngine.filterAndSort(state.models, state);
-    if (countEl) countEl.textContent = `${entries.length} modèle${entries.length > 1 ? "s" : ""}`;
+    const countText = `${formatCount(entries.length)} modèle${entries.length > 1 ? "s" : ""}`;
+    if (countEl) countEl.textContent = countText;
+    const applyBtn = document.getElementById("filters-apply-btn");
+    if (applyBtn) applyBtn.textContent = entries.length ? `Voir ${countText}` : "Aucun modèle";
 
+    updateFacetOptions();
+    renderCategoryTiles();
     renderActiveFilterChips();
 
     if (entries.length === 0) {
-      if (gridEl) gridEl.innerHTML = "";
+      if (gridEl) patchGrid(gridEl, []);
       if (emptyEl) emptyEl.classList.remove("hidden");
       renderPagination(0);
       return;
     }
 
     if (emptyEl) emptyEl.classList.add("hidden");
-    const totalPages = Math.max(1, Math.ceil(entries.length / state.pageSize));
-    if (state.currentPage > totalPages) state.currentPage = totalPages;
-    if (state.currentPage < 1) state.currentPage = 1;
-
-    const start = (state.currentPage - 1) * state.pageSize;
-    const pageEntries = entries.slice(start, start + state.pageSize);
-    if (gridEl) gridEl.innerHTML = pageEntries.map(renderModelCard).join("");
+    if (gridEl) patchGrid(gridEl, entries.slice(0, state.currentPage * state.pageSize).map(renderModelCard));
     renderPagination(entries.length);
   }
 
@@ -2640,10 +2873,7 @@
   function navigateHome() {
     state.view = "home";
     state.favoritesOnly = false;
-    const sidebar = document.getElementById("filters-sidebar");
-    const mobBtn = document.getElementById("mobile-filters-toggle-btn");
-    if (sidebar) sidebar.classList.add("hidden");
-    if (mobBtn) mobBtn.setAttribute("aria-expanded", "false");
+    setFiltersOpen(false);
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -2750,205 +2980,45 @@
     const mount = document.getElementById("rc-catalog-mount");
     if (!mount) return;
 
+    // La recherche se place dans le bandeau (repli : au-dessus des résultats)
+    const searchHtml = `
+      <div class="ed-band-search">
+        <div class="ed-band-field">
+          <input id="search-input" type="search" autocomplete="off" placeholder="Rechercher un modèle…" aria-label="Rechercher un modèle RC" />
+          <button id="clear-search-btn" type="button" class="hidden" aria-label="Effacer la recherche">✕</button>
+        </div>
+        <button id="favorites-toggle-btn" type="button" class="ed-band-fav" aria-pressed="false"><span>Favoris</span> <span id="favorites-count" class="hidden">0</span></button>
+      </div>`;
+    const band = document.getElementById("band-search");
+    if (band) band.innerHTML = searchHtml;
+
     mount.innerHTML = `
-      <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
-        <div class="flex items-baseline gap-3 flex-wrap">
-          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Offres comparées</h2>
-          <span id="results-count" class="text-sm ed-dim" aria-live="polite">Chargement...</span>
-        </div>
+      ${band ? "" : searchHtml}
+      <div id="category-tiles" class="ed-tiles" role="group" aria-label="Choisir un type"></div>
+      <div class="ed-cat-layout">
+        <aside id="filters-sidebar" aria-label="Filtres de recherche"></aside>
 
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <button id="mobile-filters-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-sidebar" class="md:hidden ed-btn h-10 px-3.5 text-sm font-medium inline-flex items-center gap-1.5">
-            <span>Filtres</span>
-            <span id="mobile-filters-count" class="hidden px-1.5 py-0.5 text-[11px] bg-[#1D4ED8] text-white rounded-[5px] font-semibold leading-none">0</span>
-          </button>
-          <button id="favorites-toggle-btn" type="button" class="ed-btn h-10 px-3 text-sm font-medium inline-flex items-center gap-1.5" aria-pressed="false">
-            <span>Favoris</span>
-            <span id="favorites-count" class="hidden text-xs font-semibold">0</span>
-          </button>
-          <button id="quick-reset-btn" type="button" class="hidden text-sm ed-muted underline underline-offset-4">
-            Effacer les filtres
-          </button>
-        </div>
-      </div>
-
-      <div class="relative mb-5">
-        <svg class="w-4 h-4 ed-dim absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7.5" />
-          <path d="M20.5 20.5L16.2 16.2" stroke-linecap="round" />
-        </svg>
-        <input
-          id="search-input"
-          type="search"
-          autocomplete="off"
-          placeholder="Rechercher un modèle, une marque, une référence dans cette catégorie..."
-          aria-label="Rechercher un modèle RC"
-          class="ed-control w-full h-11 pl-10 pr-9 text-sm"
-        />
-        <button
-          id="clear-search-btn"
-          type="button"
-          class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 items-center justify-center rounded-[5px] ed-muted hover:opacity-80 text-sm"
-          aria-label="Effacer la recherche"
-        >✕</button>
-      </div>
-
-      <div class="flex flex-col md:flex-row gap-6 items-start">
-        <div id="universe-left-column" class="w-full md:w-[250px] lg:w-[275px] shrink-0 md:sticky md:top-4 flex flex-col gap-3">
-          <a id="back-home-btn" href="${escapeHtml(BASE_HREF)}" class="ed-btn w-full h-12 px-4 text-base font-semibold inline-flex items-center justify-center gap-2 shadow-sm">
-            <span aria-hidden="true" class="text-lg leading-none">←</span>
-            <span id="back-home-label">Accueil</span>
-          </a>
-
-          <aside id="filters-sidebar" aria-label="Filtres de recherche" class="hidden md:block w-full md:max-h-[calc(100vh-6rem)] md:overflow-y-auto md:overscroll-contain ed-filters-scroll md:pr-1">
-            <div class="ed-surface p-4 sm:p-5 space-y-5">
-              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                <h2 class="text-base font-bold text-[var(--text-primary)]">Filtres</h2>
-                <button id="reset-filters-btn" type="button" class="text-xs font-semibold text-[#1D4ED8] hover:underline underline-offset-4">
-                  Réinitialiser
-                </button>
-              </div>
-
-              <div id="wrap-filter-style">
-                <label for="filter-style" class="block ed-filter-section-title">Type / Style</label>
-                <select id="filter-style" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Style : tous</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="filter-brand" class="block ed-filter-section-title">Marque</label>
-                <select id="filter-brand" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Marque : toutes</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="filter-budget" class="block ed-filter-section-title">Prix</label>
-                <select id="filter-budget" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Budget : tous</option>
-                  <option value="UNDER_100">Moins de 100 €</option>
-                  <option value="100_200">100 € à 199,99 €</option>
-                  <option value="200_400">200 € à 399,99 €</option>
-                  <option value="400_600">400 € à 599,99 €</option>
-                  <option value="600_800">600 € à 799,99 €</option>
-                  <option value="800_1000">800 € à 999,99 €</option>
-                  <option value="1000_1300">1 000 € à 1 299,99 €</option>
-                  <option value="OVER_1300">1 300 € et plus</option>
-                  <option value="UNKNOWN">Prix non communiqué</option>
-                </select>
-              </div>
-
-              <div id="wrap-filter-scale">
-                <label for="filter-scale" class="block ed-filter-section-title">Échelle</label>
-                <select id="filter-scale" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Toutes échelles</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="filter-shop" class="block ed-filter-section-title">Boutique</label>
-                <select id="filter-shop" class="ed-control w-full h-11 px-3 text-sm font-medium">
-                  <option value="ALL">Toutes les boutiques</option>
-                </select>
-              </div>
-
-              <div class="pt-4 border-t border-[var(--border)]">
-                <div class="ed-filter-section-title">Disponibilité &amp; Inclus</div>
-                <div class="space-y-2.5 text-sm">
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-stock" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>En stock uniquement</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-battery" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>Batterie incluse</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-charger" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>Chargeur inclus</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-ready-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>Prêt à rouler (RTR, RTF)</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-kit-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>À monter (kit)</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input id="filter-parts-only" type="checkbox" class="w-4 h-4 rounded-[5px] accent-[#1D4ED8]" />
-                    <span>Pièces uniquement</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="pt-4 border-t border-[var(--border)] space-y-3.5">
-                <div class="ed-filter-section-title !mb-1">Caractéristiques</div>
-
-                <div>
-                  <label for="filter-motor" class="block text-xs font-medium ed-muted mb-1">Motorisation</label>
-                  <select id="filter-motor" class="ed-control w-full h-10 px-3 text-sm font-medium">
-                    <option value="ALL">Toutes</option>
-                    <option value="Brushless">Brushless</option>
-                    <option value="Brushed">Brushed</option>
-                    <option value="Thermique">Thermique (essence, nitro)</option>
-                  </select>
-                </div>
-
-                <div id="wrap-filter-speed">
-                  <label for="filter-speed" class="block text-xs font-medium ed-muted mb-1">Vitesse minimale</label>
-                  <select id="filter-speed" class="ed-control w-full h-10 px-3 text-sm font-medium">
-                    <option value="0">Toutes vitesses</option>
-                    <option value="30">30 km/h et +</option>
-                    <option value="50">50 km/h et +</option>
-                    <option value="70">70 km/h et +</option>
-                    <option value="90">90 km/h et +</option>
-                  </select>
-                </div>
-
-                <div id="wrap-filter-fpv" class="hidden">
-                  <label for="filter-fpv" class="block text-xs font-medium ed-muted mb-1">Retour vidéo FPV</label>
-                  <select id="filter-fpv" class="ed-control w-full h-10 px-3 text-sm font-medium">
-                    <option value="ALL">Tous</option>
-                    <option value="YES">FPV uniquement</option>
-                    <option value="NO">Sans FPV</option>
-                  </select>
-                </div>
-
-                <div id="wrap-filter-autonomy" class="hidden">
-                  <label for="filter-autonomy" class="block text-xs font-medium ed-muted mb-1">Autonomie minimale</label>
-                  <select id="filter-autonomy" class="ed-control w-full h-10 px-3 text-sm font-medium">
-                    <option value="0">Toutes autonomies</option>
-                    <option value="5">5 min et +</option>
-                    <option value="10">10 min et +</option>
-                    <option value="15">15 min et +</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div class="flex-1 min-w-0 w-full">
-          <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-            <div id="active-filters-bar" class="flex items-center gap-2 flex-wrap min-h-[2rem]"></div>
-
-            <div class="flex items-center gap-2 shrink-0 ml-auto">
-              <label for="sort-select" class="text-xs font-medium ed-muted whitespace-nowrap">Trier par</label>
-              <select id="sort-select" class="ed-control h-10 px-3 text-sm font-medium">
-                <option value="relevance">Pertinence</option>
-                <option value="price_asc">Prix croissant</option>
-                <option value="price_desc">Prix décroissant</option>
-                <option value="shops_desc">Plus de boutiques</option>
-              </select>
-            </div>
+        <div class="ed-cat-results">
+          <h2 class="ed-vh">Offres comparées</h2>
+          <div class="ed-cat-bar">
+            <button id="mobile-filters-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-sidebar" class="ed-cat-filters-btn">
+              <span>Filtres</span>
+              <span id="mobile-filters-count" class="hidden">0</span>
+            </button>
+            <strong id="results-count" aria-live="polite">Chargement...</strong>
+            <select id="sort-select" class="ed-control ed-flt-select" aria-label="Trier par">
+              <option value="relevance">Tri : pertinence</option>
+              <option value="price_asc">Prix croissant</option>
+              <option value="price_desc">Prix décroissant</option>
+              <option value="shops_desc">Plus de boutiques</option>
+            </select>
           </div>
+          <div id="active-filters-bar" class="ed-cat-chips"></div>
 
           <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch" aria-hidden="true"></div>
           <div id="models-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"></div>
 
-          <nav id="pagination-wrap" aria-label="Pagination" class="hidden mt-8 flex items-center justify-center gap-2 flex-wrap"></nav>
+          <nav id="pagination-wrap" aria-label="Suite des résultats" class="hidden"></nav>
 
           <div id="empty-state" class="hidden ed-surface py-12 px-6 text-center">
             <p class="font-medium text-base mb-1.5">Aucun modèle ne correspond à ces critères</p>
@@ -2958,6 +3028,7 @@
         </div>
       </div>
     `;
+    renderCategoryTiles();
 
     if (!document.getElementById("detail-drawer-modal")) {
       const overlays = document.createElement("div");
@@ -2974,12 +3045,6 @@
             </div>
           </div>
         </aside>
-
-        <a id="floating-back-home-btn" href="${escapeHtml(BASE_HREF)}" aria-label="Retourner à l'accueil" class="hidden md:hidden fixed top-3 left-4 z-40 bg-white/95 backdrop-blur-sm border border-[var(--border-strong)] shadow-md hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] h-11 px-4 rounded-[5px] text-base font-semibold inline-flex items-center gap-2 transition-all duration-150">
-          <span aria-hidden="true" class="text-lg leading-none">←</span>
-          <span>Accueil</span>
-        </a>
-
         <div id="detail-drawer-modal" class="fixed inset-0 z-50 hidden bg-black/40 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="detail-drawer-title" tabindex="-1">
           <div id="detail-drawer-panel" class="ed-drawer-panel w-full max-w-2xl h-full flex flex-col">
             <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-start justify-between gap-3 shrink-0 bg-[var(--bg-surface)]">
@@ -3138,12 +3203,17 @@
     window.addEventListener("scroll", updateFloatingBackHomeButton, { passive: true });
 
     const mobileFiltersBtn = document.getElementById("mobile-filters-toggle-btn");
-    const filtersSidebar = document.getElementById("filters-sidebar");
-    if (mobileFiltersBtn && filtersSidebar) {
-      mobileFiltersBtn.addEventListener("click", () => {
-        const isHidden = filtersSidebar.classList.toggle("hidden");
-        mobileFiltersBtn.setAttribute("aria-expanded", String(!isHidden));
-      });
+    if (mobileFiltersBtn) mobileFiltersBtn.addEventListener("click", () => setFiltersOpen(true));
+    ["filters-close-btn", "filters-apply-btn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", () => setFiltersOpen(false));
+    });
+    const moreFiltersBtn = document.getElementById("more-filters-btn");
+    if (moreFiltersBtn) moreFiltersBtn.addEventListener("click", () => setMoreFilters(moreFiltersBtn.getAttribute("aria-expanded") !== "true"));
+    // Écran agrandi ou téléphone tourné : le panneau plein écran n'a plus lieu d'être
+    if (window.matchMedia) {
+      const wide = window.matchMedia("(min-width: 768px)");
+      if (wide.addEventListener) wide.addEventListener("change", (e) => { if (e.matches) setFiltersOpen(false); });
     }
 
     const favToggleBtn = document.getElementById("favorites-toggle-btn");
@@ -3195,9 +3265,6 @@
       if (!el) return;
       el.addEventListener("change", () => {
         state[key] = el.checked;
-        if (el.checked && key === "readyOnly") state.kitOnly = false;
-        if (el.checked && key === "kitOnly") state.readyOnly = false;
-        if (key === "readyOnly" || key === "kitOnly") syncFilterControlsFromState();
         state.currentPage = 1;
         renderAll();
       });
@@ -3217,8 +3284,6 @@
     bindCheckbox("filter-stock", "inStockOnly");
     bindCheckbox("filter-battery", "batteryIncluded");
     bindCheckbox("filter-charger", "chargerIncluded");
-    bindCheckbox("filter-ready-only", "readyOnly");
-    bindCheckbox("filter-kit-only", "kitOnly");
     bindCheckbox("filter-parts-only", "partsOnly");
 
     document.addEventListener("click", (e) => {
@@ -3260,15 +3325,34 @@
         return;
       }
 
-      const pageBtn = e.target.closest("[data-page]");
-      if (pageBtn && !pageBtn.disabled) {
+      if (e.target.closest("[data-load-more]")) {
         e.preventDefault();
-        const p = Number(pageBtn.getAttribute("data-page"));
-        if (p >= 1) {
-          state.currentPage = p;
-          renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        const grid = document.getElementById("models-grid");
+        const before = grid ? grid.children.length : 0;
+        state.currentPage += 1;
+        renderAll();
+        const next = grid && grid.children[before] && grid.children[before].querySelector('[data-action="open-details"]');
+        if (next) next.focus({ preventScroll: true });
+        return;
+      }
+
+      const tileBtn = e.target.closest("[data-tile-style]");
+      if (tileBtn) {
+        const value = tileBtn.getAttribute("data-tile-style");
+        state.style = state.style === value ? "ALL" : value;
+        state.currentPage = 1;
+        renderAll();
+        return;
+      }
+
+      const kindBtn = e.target.closest("[data-kind-choice]");
+      if (kindBtn) {
+        const kind = kindBtn.getAttribute("data-kind-choice");
+        state.readyOnly = kind === "ready";
+        state.kitOnly = kind === "kit";
+        state.currentPage = 1;
+        syncFilterControlsFromState();
+        renderAll();
         return;
       }
 
@@ -3385,11 +3469,13 @@
 
     document.addEventListener("keydown", (e) => {
       const openModal = [detailModal, compareModal, shopsModal, infoModal]
-        .find((modal) => modal && !modal.classList.contains("hidden"));
+        .find((modal) => modal && !modal.classList.contains("hidden"))
+        || document.querySelector("#filters-sidebar.is-open");
       if (!openModal) return;
       if (e.key === "Escape") {
         e.preventDefault();
-        closeModal(openModal.id);
+        if (openModal.id === "filters-sidebar") setFiltersOpen(false);
+        else closeModal(openModal.id);
         return;
       }
       if (e.key !== "Tab") return;
@@ -3413,14 +3499,15 @@
 
   async function init() {
     if (IS_CATEGORY_PAGE) {
-      mountCategoryPageShell();
       const meta = CATEGORY_META[INITIAL_CATEGORY_KEY] || CATEGORY_META.all;
       state.view = "universe";
       state.categorySlug = meta.slug;
+      mountCategoryPageShell();
       state.category = meta.category;
       state.terreSub = meta.terreSub;
       state.airSub = meta.airSub;
       state.dealsOnly = meta.dealsOnly;
+      mountFiltersPanel();
       populateFilters();
       try {
         const qp = new URLSearchParams(window.location.search);
@@ -3429,7 +3516,10 @@
         if (qp.get("ready") === "1") state.readyOnly = true;
         else if (qp.get("kit") === "1") state.kitOnly = true;
       } catch (e) { /* paramètres ignorés */ }
+      if (state.readyOnly || state.kitOnly) setMoreFilters(true);
       syncFilterControlsFromState();
+    } else {
+      mountFiltersPanel();
     }
     bindEvents();
     state.isLoading = true;
