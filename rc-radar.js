@@ -479,83 +479,173 @@
       const airCue = /\b(avion|planeur|drone|fpv|helico|helicoptere|quadri|quadricoptere|whoop|cinewhoop|tinywhoop|warbird|glider|biplan|spitfire|cessna|aile volante|multirotor|hexacopter|jet|edf|vtol)\b/.test(t);
       return carCue && !airCue ? "Terre" : cat;
     },
-    isPartOrAccessory(model) {
-      if (CatalogService.isMerchOrNonRcProduct(model)) {
-        return true;
-      }
-      const rawModelName = CatalogService.normalizeText(model.model || "");
-      const title = CatalogService.normalizeText(`${model.brand || ""} ${model.model || ""}`);
-      const kit = CatalogService.normalizeText(model.kit_type || "");
-      const style = CatalogService.normalizeText(model.style || "");
+    /* ------------------------------------------------------------------
+       NATURE DU PRODUIT : ce que la boutique vend réellement.
+         ready   = prêt à rouler / voler / naviguer (PROUVÉ)
+         bind    = presque prêt (BNF, PNP, ARTR... : radio ou récepteur à prévoir)
+         kit     = véhicule complet à monter
+         unknown = rien ne prouve le contenu -> « Contenu à vérifier »
+         body    = carrosserie seule
+         part    = pièce, accessoire, outillage, électronique
+       Règle : sans preuve, on ne dit JAMAIS « prêt à rouler ».
+       kit_type, style et remote_included ne sont pas des preuves : le backend
+       les remplit par défaut (RTR / Buggy / true) quand la boutique ne dit rien.
+       ------------------------------------------------------------------ */
+    KIND_LABELS: {
+      ready: "Prêt à l'emploi",
+      bind: "Presque prêt : équipement à prévoir",
+      kit: "Kit à monter",
+      unknown: "Contenu à vérifier",
+      body: "Carrosserie seule",
+      part: "Pièce / accessoire"
+    },
+    // Boutiques dont le catalogue est surtout fait de pièces : sans preuve = pas une voiture
+    PARTS_FIRST_SHOPS: ["driftparadiz"],
+    // Boutiques aux titres trop vagues pour se fier à la marque seule
+    VAGUE_TITLE_SHOPS: ["mymodelisme"],
 
-      if (/\b(piece|pieces|accessoire|option|upgrade|conversion|chassis|carrosserie|spare|part|parts)\b/.test(kit)) {
-        return true;
-      }
-      if (/\b(piece|pieces|accessoire|carrosserie|pneu|electronique|batterie|chargeur|radio|conversion|option)\b/.test(style)) {
-        return true;
-      }
-
-      if (/\b(pour|for|compatible)\s+[a-z0-9]/i.test(title)) {
-        return true;
-      }
-
-      const partPattern = new RegExp(
-        "\\b(" +
-          "station de recharge|hub de charge|charging hub|chargeur|chargeurs|" +
-          "aio|4en1|4-en-1|4in1|controleur de vol|flight controller|stack|pdb|bec|ubec|osd|gps|" +
-          "conversion|graphite|upper deck|lower deck|main deck|chassis nu|kit chassis|" +
-          "carrosserie|body shell|lexan|pneu|pneus|jante|jantes|roue|roues|wheel|tires?|" +
-          "amortisseur|amortisseurs|ressort|ressorts|triangle|triangles|bras de suspension|" +
-          "fusee|porte-fusee|cardan|cardans|noix de cardan|axe de roue|hexagone|" +
-          "pignon|couronne|differentiel|cellule|boite de vitesse|transmission seule|" +
-          "aileron|pare-choc|pare choc|bumper|support moteur|support amortisseur|tour d'amortisseur|" +
-          "biellette|palonnier|sauve-servo|courroie|roulement|roulements|visserie|kit vis|" +
-          "echappement|resonateur|bougie|filtre a air|reservoir|" +
-          "piece|pieces|spare|spares|upgrade|option parts|platine|bulkhead|spur gear|" +
-          "helice|helices|pales|canopy|bulle|fuselage seul|aile de rechange|train d'atterrissage|" +
-          "gouvernail|safran|arbre d'helice|coque nue|peinture|bombe|huile|graisse|outil|tournevis|sac|valise|mallette|etui|" +
-          "adaptateur|adaptateurs|adapter|filtre|filtres|cable|cables|housse|sacoche|dragonne|protege helices|protege-helices|protecteur|support smartphone|support tablette|carte sd|microsd|pare-soleil|kit de nettoyage|rallonge|connecteur|connecteurs" +
-        ")\\b"
-      );
-      if (partPattern.test(title)) {
-        return true;
-      }
-
-      // Le kit_type seul ne compte pas : le backend met RTF/RTR par défaut quand rien n'est précisé.
-      const hasCompleteKitMarker = /\b(rtr|rtf|bnf|pnp|artr|rr|kit complet)\b/.test(title);
-      const startsWithComponent = /^(moteur|variateur|esc|servo|servomoteur|batterie|accu|lipo|lihv|nimh|chargeur|station|radiocommande|radio|recepteur|emetteur|combo|gyro|gyroscope|controleur|camera|vtx|lunettes|masque|antenne|frame|chassis|telecommande|protection|protections|adaptateur|cable|housse|sacoche|etui|filtre|filtres|helice|helices|pales|support|dragonne|hub|set|pack|lot)\b/.test(
-        rawModelName
-      );
-      if (startsWithComponent && !hasCompleteKitMarker) {
-        return true;
-      }
-      // Remorque ou semi-remorque vendue seule : c'est un accessoire, pas un camion complet
-      const trailerOnly = /^(?:[a-z0-9.\-]+\s+){0,2}(semi[ -]?remorques?|remorques?|pole trailer|trailer)\b/.test(rawModelName);
-      if (trailerOnly && !hasCompleteKitMarker) {
-        return true;
-      }
-      const brandThenComponent = /^[a-z0-9-]+\s+(moteur|variateur|esc|servo|servomoteur|batterie|accu|lipo|lihv|chargeur|recepteur|emetteur|gyro|vtx)\b/.test(
-        rawModelName
-      );
-      if (brandThenComponent && !hasCompleteKitMarker) {
-        return true;
-      }
-
-      return false;
+    // Coupe le titre avant la liste de ce qui est fourni ou non (« + Batterie », « sans radio »...)
+    coreTitle(txt) {
+      return txt
+        .replace(/\([^)]*\)?/g, " ")
+        .replace(/\s(\+|avec|sans|pas de|pas batterie|et chargeur)\s.*$/, " ")
+        .replace(/\s[-\u2013\u2014]\s+(moteur|batterie|accu|chargeur|pas|sans|avec)\b.*$/, " ")
+        .replace(/\s+/g, " ")
+        .trim();
     },
 
-    // 0 = prêt (RTR/RTF) · 0.5 = BNF/PNP/ARTR · 1 = châssis complet / autre · 2 = pièces
+    kindFromTitle(brand, title, url, shop) {
+      const norm = (x) => CatalogService.normalizeText(x).replace(/[\u2019`]/g, "'");
+      const shopKey = norm(shop);
+      const partsFirst = this.PARTS_FIRST_SHOPS.includes(shopKey);
+      // « Mustang RTR » est le nom d'un préparateur, pas la mention « prêt à rouler »
+      const dropRtrName = (x) => x.replace(/\bmustang(\s+gt)?\s+rtr\b/g, "mustang").replace(/\brtr\s+(s650|spec)\b/g, "$1");
+      const brandKey = norm(brand).replace(/-/g, " ");
+      // Mots qui ressemblent à des pièces mais n'en sont pas
+      let name = dropRtrName(norm(title)).replace(/^[^a-z0-9]+/, "")
+        .replace(/\b\d+ axes\b/g, " ").replace(/\brouleau compresseur\b/g, "engin rouleau").replace(/\btoyo tires\b/g, "toyo").trim();
+      // La boutique répète souvent la marque au début du titre (« DJI Batterie... »)
+      if (brandKey && name.replace(/-/g, " ").startsWith(brandKey + " ")) name = name.slice(brandKey.length + 1).trim();
+      const full = `${norm(brand)} ${name}`.trim();
+      const core = this.coreTitle(name);
+      const slug = dropRtrName(norm(String(url || "").split(/[?#]/)[0].split("/").filter(Boolean).pop() || "").replace(/[-_]+/g, " "));
+
+      // 1. Le titre commence par le nom d'une pièce : c'est une pièce, quoi qu'il dise ensuite
+      if (/^(carrosserie|carrosseries|body|coque)\b/.test(core) || /\b(carrosserie seule|body set|body shell|autoscale)\b/.test(core)) return "body";
+      const componentStart = /^(moteur|variateur|esc|servo|servomoteur|batterie|accu|lipo|lihv|nimh|chargeur|station|radiocommande|radio|recepteur|emetteur|gyro|gyroscope|controleur|camera|vtx|lunettes|masque|antenne|frame|telecommande|protection|protections|adaptateur|cable|housse|sacoche|etui|filtre|filtres|helice|helices|pales|support|supports|dragonne|hub|platine|amortisseur|amortisseurs|pneu|pneus|jante|jantes|roue|roues|pignon|couronne|cardan|cardans|fusee|fusees|direction|compteur|dongle|cle usb|simulateur|goggles|fuselage|circuit|boite|sac|kit (de|d'|led|\d+ led|vis|roulements?|decoration|liaison|etriers|interieur|treuil|hydra))(?=\s|$|[a-z])/;
+      if (componentStart.test(core)) return "part";
+      // Lot, pack, combo : pièce seulement s'il contient des composants
+      if (/^(set|pack|lot|combo|ensemble)\b/.test(core) && /\b(variateur|moteur|batterie|accu|lipo|servo|servos|outil|outils|tournevis|platines?|couleurs|filtres?|triangles?|pneus?|jantes?|baies?|esc|brushless \d+ ?amp|fusees|souder|transformation)\b/.test(core)) return "part";
+      // Remorque vendue seule
+      if (!/^camion\b/.test(core)) {
+        if (/^(?:\S+\s+){0,3}(semi[ -]?remorques?|remorques?|semi[ -]citerne|semi porte|plateau (remorque|de chantier)|porte-engins|pole trailer|trailer)\b/.test(core) || /\b(semi trailer|pole trailer|tank trailer|flatbed)\b/.test(core)) return "part";
+      }
+
+      // 2. Preuves écrites par la boutique
+      const readyRe = /\b(rtr|rtf|readyset|ready set|ready to run|ready to fly|prete? a (rouler|voler|naviguer|l'emploi)|kit complet|first mini-?z)\b/;
+      const bindRe = /\b(bnf|pnp|artr|arts|artf|arf|atr|rr|bind and fly|plug and play|almost rtr|almost ready)\b/;
+      const kitRe = /\b(kit|kits|roller|arr|a monter|chassis kit|kit chassis|semi-assemble|xsa)\b/;
+      const vehicleRe = /\b(voiture|buggy|truggy|monster|crawler|short course|truck|camion|touring|pan ?car|chassis|moto|bateau|voilier|avion|planeur|helicoptere|drone|pelleteuse|tracteur|scale|on road|4wd|2wd|rwd|awd|fwd)\b/;
+      const partRe = new RegExp(
+        "\\b(" +
+          "station de recharge|hub de charge|charging hub|chargeurs?|aio|4en1|4-en-1|4in1|controleur|flight controller|stack|pdb|bec|ubec|osd|" +
+          "conversion|upper deck|lower deck|main deck|chassis nu|carrosseries?|body|lexan|pneus?|jantes?|roues?|wheel|tires?|" +
+          "amort|amortisseurs?|ressorts?|triangles?|bras (de suspension|inferieurs?|superieurs?)|fusees?|porte-fusees?|moyeux?|cardans?|carden|noix de cardan|axes?|hexagones?|" +
+          "pignons?|couronne|differentiel|cellule|boites? (de|a) vitesses?|aileron|pare-chocs?|pare chocs?|bumper|support|" +
+          "biellettes?|palonnier|sauve-servo|courroie|roulements?|visserie|echappement|echap|resonateur|bougie|filtres?|reservoir|" +
+          "pieces?|spares?|upgrade|option parts|platines?|bulkhead|spur gear|helices?|pales|canopy|bulle|fuselage|train d'atterrissage|" +
+          "gouvernail|safran|peintures?|bombe|huile|graisse|outils?|tournevis|sac|valise|mallette|etui|servos?|variateur|recepteur|gyroscope seul|" +
+          "adaptateurs?|adapter|cables?|housse|sacoche|dragonne|protecteur|carte sd|microsd|pare-soleil|rallonge|connecteurs?|ventilateur|" +
+          "simulateur|realflight|aerofly|game commander|interlink|goggles|rc motion|air unit|accastillages?|grand prix 50|melangeur|mixeur|pince mecanique|" +
+          "decoration|autocollante?s?|stickers?|compresseur|etau|planche de reglage|banc de reglage|vibreurs?|pokemon|coffret|supports? de|low profile" +
+        ")\\b"
+      );
+      const hasPart = partRe.test(core);
+
+      if (partsFirst) {
+        if (/\bartr\b/.test(name)) return "bind";
+        if (readyRe.test(name)) return "ready";
+        if ((hasPart || /\b(graphite|carbone)\b/.test(core)) && !/\bcombo kit over-d10\b/.test(core)) return /\b(carrosseries?|body|lexan)\b/.test(core) ? "body" : "part";
+        if (/\b(chassis kit|kit chassis|kit competition|kit assemble|kit "assemble")\b/.test(`${core} | ${slug}`) || /\b(drift kit|spec kit|kit over-d10|kit rmx)\b/.test(core)) return "kit";
+        if (/^(rc drift|voiture|(mst )?(rmx|fxx|frx|mrx|tcr|cfx)\b(?!.*\b(aluminium|carbone)\b)|stage-d\d+)/.test(core)) return "unknown";
+        // Reste du catalogue : carrosserie si le titre est un nom de voiture, sinon pièce
+        const carName = /\b(nissan|toyota|mazda|bmw|mercedes|audi|porsche|honda|subaru|mitsubishi|lexus|ford|dodge|chevy|chevrolet|chevelle|camaro|lancia|alfa|ferrari|lamborghini|mclaren|volkswagen|vw|volvo|hyundai|suzuki|daihatsu|datsun|infiniti|tesla|silvia|skyline|supra|soarer|chaser|cresta|laurel|cefiro|crown|sprinter|trueno|corolla|celica|impreza|lancer|evo|hilux|mustang|charger|challenger|corvette|pickup|sedan|gtr?|gt-r|gt86|gr86|s1[345]|180sx|240sx|350z|370z|rx-?[378]|mx-?5|jzx\d+|jza\d+|ae86|eg6|ek9|civic|prius|lbmt|jz3|rs73|r3[2345]|e30|e36|e46|e92|delorean)\b/;
+        const bodyBrand = /^(aplastics|addiction|pandora|killer ?body|d'like|tetsujin|bodyart|rc art|abc hobby|team yokomo|yokomo|overdose|shibata|tamiya|kyosho|max speed|rhino|topline|hpi)/.test(norm(brand));
+        if (/^ps-taka/.test(norm(brand))) return "part"; // planches de stickers
+        if (/^aplastics/.test(norm(brand)) || /^pandora/.test(norm(brand)) || /^killer ?body/.test(norm(brand)) || /^addiction/.test(norm(brand))) return "body";
+        return carName.test(name) && !/\b(aluminium|alu|moteur|servo|gyro|yd-?2|rdx|galm|grk\d?)\b/.test(name) && (bodyBrand || !/\d{4,}kv/.test(name)) ? "body" : "part";
+      }
+
+      const partial = /\b(sans radio|sans carrosserie|voiture uniquement|uniquement voiture|seule)\b/.test(name);
+      if (readyRe.test(name) || /\brts\b/.test(name)) return partial ? "bind" : "ready";
+      if (bindRe.test(core)) return kitRe.test(core) && /\barr\b/.test(core) ? "kit" : "bind";
+      if (kitRe.test(core) || (!hasPart && /\bkit( \S+)?$/.test(name))) return hasPart && !vehicleRe.test(core) ? "part" : "kit";
+      // « Porsche 911 (carrosserie pré-peinte) » Tamiya : voiture en kit avec carrosserie peinte
+      if (hasPart) return /\b(carrosseries?|body|lexan)\b/.test(core) ? "body" : "part";
+      if (/^(futaba|spektrum|flysky|sanwa|real-?flight)\b/.test(full) || /\b(futaba|spektrum) (t|r|radio|combo)/.test(name) || /\b(pour|for|compatible)\s+(?!enfants?|debutants?)[a-z0-9]/.test(core)) return "part";
+      if (/\bchassis\b/.test(core)) return "kit";
+      if (readyRe.test(slug)) return partial ? "bind" : "ready";
+
+      // 3. Fabricants dont l'usage est constant quand le titre ne dit rien
+      if (!this.VAGUE_TITLE_SHOPS.includes(shopKey)) {
+        if (/\btamiya\b/.test(full) || /\b(creator edition|edition createur)\b/.test(core)) return "kit";
+        if (/\b(dumas|billing|krick|turkmodel|mantua|romarin|aero-naut|scientific-mhd)\b/.test(full)) return "kit";
+        if (!partial && /\b(traxxas|trx-?4m?|trx-?6|x-maxx|widemaxx|rustler|hoss|unlimited desert racer|arrma|ftx|maverick|huina|mjx|hyper go|volantex|wltoys|funtek|turbo racing|blackzon|amewi|e-zee|double ?e|rastar|hpi|pirate|pro-?boat)\b/.test(full)) return "ready";
+      }
+      return "unknown";
+    },
+
+    // Nature lue par le backend dans le rayon de la boutique (champ shop_kind, backend V3.9)
+    kindFromShopType(offer) {
+      return { pret: "ready", kit: "kit", carrosserie: "body", piece: "part" }[offer.shop_kind] || null;
+    },
+
+    // Motorisation lue dans le titre. Même règle que detectMotorFromTitle_() du backend.
+    titleMotor(title, category) {
+      const t = CatalogService.normalizeText(title);
+      const thermalWord = category === "Air"
+        ? /\b(moteur (thermique|essence|nitro)|avion thermique|nitro|essence|gasoline)\b/
+        : /\b(thermique|nitro|essence|gasoline|gas|gaz)\b/;
+      const electricWord = /\b(electrique|electric|electro|brushless|brushed|lipo)\b/;
+      if (thermalWord.test(t) && !electricWord.test(t) && !/\bdissipateur\b/.test(t)) return "Thermique";
+      if (/\b(zenoah|ke21\w*|picco|2[0-9] ?cc|3[0-9] ?cc|mach 28|savage x(l)? (4\.6|5\.9))\b/.test(t) && !electricWord.test(t)) return "Thermique";
+      if (/\b(brushless|sans charbons?|blx\w*|bl-?\d?s|bl|vxl|vx3|flux|velineon)\b/.test(t)) return "Brushless";
+      if (/\b(brushed|charbons?|mega ?\d{3}|xl-?5|titan)\b/.test(t)) return "Brushed";
+      return null;
+    },
+
+    kindOf(model) {
+      if (model._kind) return model._kind;
+      const offers = Array.isArray(model.offers) && model.offers.length ? model.offers : [{}];
+      const allPartsFirst = offers.every((o) => this.PARTS_FIRST_SHOPS.includes(CatalogService.normalizeText(o.shop)));
+      const kinds = offers
+        // Une boutique « pièces » ne tranche pas seule si une boutique généraliste vend la même référence
+        .filter((o) => allPartsFirst || !this.PARTS_FIRST_SHOPS.includes(CatalogService.normalizeText(o.shop)))
+        .map((o) => {
+          const byTitle = this.kindFromTitle(model.brand, o.title_raw || model.model, o.url, o.shop);
+          const byShop = this.kindFromShopType(o);
+          if (!byShop) return byTitle;
+          // Le rayon « pièces / carrosserie » de la boutique l'emporte, sauf preuve écrite dans le titre
+          if (byShop === "body" || byShop === "part") return byTitle === "ready" || byTitle === "kit" ? (byShop === "body" && byTitle === "kit" ? "body" : byTitle) : byTitle === "body" ? "body" : byShop;
+          return byTitle === "unknown" ? byShop : byTitle;
+        });
+      let kind;
+      const isLoose = (k) => k === "body" || k === "part";
+      if (kinds.every(isLoose)) kind = kinds[0];
+      else if (kinds.some(isLoose)) kind = "unknown"; // les boutiques se contredisent : on ne promet rien
+      else kind = ["kit", "bind", "ready"].find((k) => kinds.includes(k)) || "unknown"; // en cas de désaccord, le moins complet
+      if (this.isMerchOrNonRcProduct(model)) kind = "part";
+      return kind;
+    },
+
+    isPartOrAccessory(model) {
+      const kind = this.kindOf(model);
+      return kind === "part" || kind === "body";
+    },
+
+    // 0 = prêt · 0.5 = presque prêt · 1 = kit · 1.5 = à vérifier · 2 = pièce ou carrosserie
     getCompletenessRank(model) {
-      if (this.isPartOrAccessory(model)) return 2;
-      const kit = CatalogService.normalizeText(model.kit_type || "");
-      const style = CatalogService.normalizeText(model.style || "");
-      const title = CatalogService.normalizeText(`${model.brand || ""} ${model.model || ""}`);
-      if (/\b(rtr|rtf|ready to run|ready to fly|pret a rouler|pret a voler|kit complet)\b/.test(title)) return 0;
-      if (/\b(bnf|pnp|artr|arf|bind and fly|plug and play)\b/.test(title)) return 0.5;
-      if (/\b(chassis|kit|roller|arr|a monter|kit de montage)\b/.test(`${title} ${kit} ${style}`)) return 1;
-      if (kit === "rtr" || kit === "rtf") return 0;
-      if (kit === "bnf" || kit === "pnp" || kit === "artr" || kit === "arf") return 0.5;
-      return 1;
+      return { ready: 0, bind: 0.5, kit: 1, unknown: 1.5, body: 2, part: 2 }[this.kindOf(model)];
     },
     compareOffers(a, b) {
       if (a.stockRank !== b.stockRank) return a.stockRank - b.stockRank;
@@ -599,7 +689,8 @@
                 image_url: ConfigStore.isAllowedImageUrl(o.image_url, o.url),
                 battery_included: typeof o.battery_included === "boolean" ? o.battery_included : null,
                 charger_included: typeof o.charger_included === "boolean" ? o.charger_included : null,
-                remote_included: typeof o.remote_included === "boolean" ? o.remote_included : null,
+                // Le backend met « true » par défaut : on ne l'affiche que pour un modèle prouvé prêt à l'emploi
+                remote_included: typeof o.remote_included === "boolean" && CatalogService.kindOf(m) === "ready" ? o.remote_included : null,
                 priceKnown,
                 catalogPrice: priceKnown ? priceEur : Infinity,
                 deliveredPrice,
@@ -634,7 +725,10 @@
             if (vMatch) parsedVideoQuality = vMatch[1];
           }
 
+          const kind = CatalogService.kindOf(m);
+
           return {
+            _kind: kind,
             id: String(m.id || Math.random().toString(36).slice(2)),
             category: CatalogService.fixCategory(m),
             brand: m.brand || null,
@@ -644,7 +738,9 @@
             style: m.style || null,
             scale: m.scale || null,
             size_mm: typeof m.size_mm === "number" ? m.size_mm : null,
-            motor: m.motor || null,
+            motor: kind === "body" || kind === "part" ? null
+              : m.motor === "Thermique" ? m.motor
+              : this.titleMotor(`${m.model || ""} ${m.offers.map((o) => o.title_raw || "").join(" ")}`, m.category) || m.motor || null,
             drive: m.drive || null,
             battery_type: m.battery_type || null,
             speed_claim_kmh: typeof m.speed_claim_kmh === "number" ? m.speed_claim_kmh : null,
@@ -829,12 +925,14 @@
       return CatalogService.getCompletenessRank(model);
     },
 
-    // Kit à monter : mention explicite (kit, châssis, roller, ARR, à monter) et pas prêt à rouler
     isKit(model) {
-      if (this.isPartOrAccessory(model)) return false;
-      if (this.getCompletenessRank(model) !== 1) return false;
-      const txt = CatalogService.normalizeText(`${model.brand || ""} ${model.model || ""} ${model.kit_type || ""} ${model.style || ""}`);
-      return /\b(kit|kits|chassis|roller|arr|a monter|kit de montage)\b/.test(txt);
+      return CatalogService.kindOf(model) === "kit";
+    },
+
+    // Pièces et carrosseries : jamais mélangées aux véhicules. Elles sortent avec la case
+    // « Pièces uniquement », dans une recherche écrite ou dans les favoris.
+    hidesParts(c) {
+      return !c.partsOnly && !c.favoritesOnly && !CatalogService.normalizeText(c.search);
     },
 
     classifyTerreSub(m) {
@@ -889,10 +987,11 @@
     filterAndSort(models, c) {
       const tokens = CatalogService.normalizeText(c.search).split(" ").filter(Boolean);
       const favSet = c.favoritesOnly ? new Set(c.favorites) : null;
+      const hideParts = this.hidesParts(c);
       const entries = [];
 
       for (const m of models) {
-        if (c.dealsOnly && this.isPartOrAccessory(m)) continue;
+        if ((c.dealsOnly || hideParts) && this.isPartOrAccessory(m)) continue;
         if (c.partsOnly && !this.isPartOrAccessory(m)) continue;
         if (c.readyOnly && this.getCompletenessRank(m) !== 0) continue;
         if (c.kitOnly && !this.isKit(m)) continue;
@@ -1145,6 +1244,16 @@
             <div class="hidden ${placeholderClass || "text-xs ed-dim"}">Photo produit</div>`;
   }
 
+  // Étiquette affichée dès que le produit n'est pas prouvé « prêt à l'emploi »
+  function renderKindBadge(m) {
+    const kind = m._kind;
+    if (!kind || kind === "ready") return "";
+    const colors = kind === "body" || kind === "part"
+      ? "background:#0F172A;color:#FFFFFF;"
+      : "background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1;";
+    return `<div class="absolute bottom-2.5 left-3"><span class="text-xs font-semibold px-2 py-1 rounded-[5px]" style="${colors}">${escapeHtml(CatalogService.KIND_LABELS[kind])}</span></div>`;
+  }
+
   function renderCardOfferCta(best, model, source) {
     const modelId = model ? model.id : null;
     const category = model ? model.category : null;
@@ -1214,6 +1323,7 @@
         <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
           ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply", "text-xs ed-dim")}
           ${best.hasDiscount ? `<div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>` : ""}
+          ${renderKindBadge(m)}
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
@@ -1259,6 +1369,7 @@
         <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
           ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply", "text-xs ed-dim")}
           <div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>
+          ${renderKindBadge(m)}
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
@@ -1321,6 +1432,7 @@
     };
 
     const specsRows = [
+      ["Ce qui est vendu", CatalogService.KIND_LABELS[m._kind] || null],
       ["Marque", m.brand],
       ["Échelle", m.scale],
       ["Taille", m.size_mm ? `${m.size_mm} mm` : null],
@@ -1432,6 +1544,12 @@
         </div>
       </div>
 
+      ${m._kind === "body" || m._kind === "part" ? `
+      <div class="ed-surface p-3.5 space-y-1">
+        <h3 class="font-display text-lg font-bold tracking-tight">${m._kind === "body" ? "CARROSSERIE SEULE" : "PIÈCE OU ACCESSOIRE"}</h3>
+        <p class="text-sm ed-muted">Ce n'est pas un véhicule complet${m._kind === "body" ? " : la photo peut montrer la carrosserie peinte et montée sur un châssis vendu à part" : ""}.</p>
+      </div>
+      ` : `
       <div class="ed-surface p-3.5 space-y-2">
         <h3 class="font-display text-lg font-bold tracking-tight">CONTENU DU COFFRET</h3>
         <div class="flex flex-wrap gap-2">
@@ -1440,6 +1558,7 @@
           ${equipBadge(best.remote_included, "Télécommande")}
         </div>
       </div>
+      `}
 
       ${specsRows.length ? `
         <div class="ed-surface p-3.5 space-y-2">
@@ -1646,7 +1765,9 @@
   }
 
   function populateFilters() {
+    const hideParts = SearchEngine.hidesParts(state);
     const scoped = state.models.filter((m) => {
+      if (hideParts && SearchEngine.isPartOrAccessory(m)) return false;
       if (state.dealsOnly && (SearchEngine.isPartOrAccessory(m) || !m.offers.some((o) => o.hasDiscount && o.in_stock !== false))) return false;
       if (state.category !== "ALL" && m.category !== state.category) return false;
       if (state.category === "Terre" && state.terreSub !== "ALL" && SearchEngine.classifyTerreSub(m) !== state.terreSub) return false;
@@ -2224,6 +2345,7 @@
       }
       const meta = CATEGORY_META[slug];
       const count = state.models.filter((m) => {
+        if (SearchEngine.isPartOrAccessory(m)) return false;
         if (meta.category !== "ALL" && m.category !== meta.category) return false;
         if (meta.category === "Terre" && meta.terreSub !== "ALL" && SearchEngine.classifyTerreSub(m) !== meta.terreSub) return false;
         if (meta.category === "Air" && meta.airSub !== "ALL" && SearchEngine.classifyAirSub(m) !== meta.airSub) return false;
@@ -2768,6 +2890,7 @@
                     <option value="ALL">Toutes</option>
                     <option value="Brushless">Brushless</option>
                     <option value="Brushed">Brushed</option>
+                    <option value="Thermique">Thermique (essence, nitro)</option>
                   </select>
                 </div>
 
@@ -2888,7 +3011,7 @@
               <button id="shops-close-btn" type="button" class="ed-btn w-8 h-8 inline-flex items-center justify-center text-sm" aria-label="Fermer">✕</button>
             </div>
             <p class="text-sm ed-muted mt-3 mb-4">
-              Les offres sont relevées automatiquement chaque nuit auprès de boutiques spécialisées en France, uniquement sur les modèles prêts à rouler (RTR) ou prêts à voler (RTF).
+              Les offres sont relevées automatiquement chaque nuit auprès de boutiques spécialisées en France, puis triées par type : prêt à l'emploi, kit à monter, pièce ou carrosserie seule.
             </p>
             <div id="shops-modal-list" class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]"></div>
           </div>
