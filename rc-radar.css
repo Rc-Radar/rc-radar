@@ -1087,7 +1087,7 @@ button.ed-band-fav:focus-visible { outline: 3px solid #FACC15; outline-offset: 2
 /* Cases de types (ordinateur) */
 .ed-tiles { display: none; }
 @media (min-width: 768px) {
-  .ed-tiles:not(:empty) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 1.6rem; }
+  .ed-tiles:not(:empty) { display: grid; grid-template-columns: repeat(var(--tiles, 5), minmax(0, 1fr)); gap: 14px; margin-bottom: 1.6rem; }
 }
 button.ed-tile { position: relative; height: 132px; overflow: hidden; background: var(--tint); text-align: left; transition: box-shadow 0.15s ease; }
 button.ed-tile span {
@@ -1096,6 +1096,7 @@ button.ed-tile span {
 }
 button.ed-tile img { position: absolute; right: 10px; bottom: 8px; width: 72%; height: 86px; max-width: none; object-fit: contain; object-position: 100% 100%; transition: transform 0.2s ease; }
 button.ed-tile-center img { right: 14%; object-position: 50% 100%; }
+button.ed-tile-tall img { height: 116px; }
 button.ed-tile:hover img { transform: scale(1.04); }
 button.ed-tile:hover { box-shadow: inset 0 0 0 1.5px #0F172A; }
 button.ed-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--cobalt); }
@@ -1106,7 +1107,9 @@ button.ed-tile:focus-visible { outline: 3px solid var(--cobalt); outline-offset:
   button.ed-tile span { left: 10px; font-size: 18px; }
   button.ed-tile img { height: 62px; width: 80%; }
   button.ed-tile-center img { right: 10%; }
+  button.ed-tile-tall img { height: 98px; }
 }
+@media (min-width: 768px) and (max-width: 899px) { button.ed-tile span { left: 8px; right: 4px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { button.ed-tile, button.ed-tile img { transition: none; } button.ed-tile:hover img { transform: none; } }
 
 /* Mise en page : filtres à gauche, résultats à droite */

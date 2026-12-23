@@ -504,9 +504,59 @@
       const cat = m.category === "Air" || m.category === "Eau" ? m.category : "Terre";
       if (cat !== "Air") return cat;
       const t = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
-      const carCue = /\b(voiture|buggy|truggy|monster truck|monster|crawler|short course|touring|drift|2wd|4wd|4x4|6x6|6wd|carrosserie|porsche|gt3|rally|rallye)\b/.test(t);
+      if (/\b(bateau|racent atomic)\b/.test(t)) return "Eau";
+      const carCue = /\b(voiture|hobao|hyper vse?|hyper vte?|buggy|truggy|monster truck|monster|crawler|short course|touring|drift|2wd|4wd|4x4|6x6|6wd|carrosserie|porsche|gt3|rally|rallye)\b/.test(t);
       const airCue = /\b(avion|planeur|drone|fpv|helico|helicoptere|quadri|quadricoptere|whoop|cinewhoop|tinywhoop|warbird|glider|biplan|spitfire|cessna|aile volante|multirotor|hexacopter|jet|edf|vtol)\b/.test(t);
       return carCue && !airCue ? "Terre" : cat;
+    },
+    // Garde-fou : corrige les types que le relevé des boutiques classe mal
+    fixStyle(m) {
+      const style = m.style || null;
+      const t = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+      // Une voiture rangée en « Avion » retrouve un type de voiture
+      if (m.category === "Air" && CatalogService.fixCategory(m) === "Terre" && (!style || /^(avion|planeur)/i.test(style))) {
+        if (/\b(buggy|hyper vse?)\b/.test(t)) return "Buggy";
+        if (/\b(truggy|hyper vte?)\b/.test(t)) return "Truggy";
+        return null;
+      }
+      const category = CatalogService.fixCategory(m);
+      if (category === "Eau") return CatalogService.fixBoatStyle(t, style);
+      if (category === "Air") return CatalogService.fixPlaneStyle(t, style);
+      return CatalogService.fixTruckStyle(t, style, SearchEngine.computeTerreSub(m));
+    },
+    fixBoatStyle(t, style) {
+      if (/\b(voilier|dragon rc|dragon 1\/12|polar ship fram|colin archer)\b/.test(t)) return "Voilier";
+      if (/\b(catamaran|hydroplane|slo[ -]?mo|racent atomic|mad shark|mad flow)\b/.test(t)) return "Catamaran / Hydro";
+      // Une coque en V (deep-V) est un offshore, jamais un catamaran
+      if (style === "Catamaran / Hydro" && /\bdeep[ -]?v\b/.test(t)) return "Offshore / Vitesse";
+      // Bateaux de travail, vedettes et yachts à moteur
+      if (/\b(tug|tug boat|remorqueur|sauvetage|fishing boat|shrimp boat|chalutier|patrol|brise glace|speed yacht|salina yacht|mega yacht|san diego|kit yacht|yacht electrique|najade|katja|lisa m|victoria de krick|fairmount|calypso|mercantic|smit rotterdam|zeeland)\b/.test(t)) return "Bateau";
+      // Ces marques vendent des maquettes navigantes, pas des bateaux de vitesse
+      if (style === "Offshore / Vitesse" && /\b(billing|turkmodel|dumas|romarin|krick)\b/.test(t)) return "Bateau";
+      return style;
+    },
+    fixPlaneStyle(t, style) {
+      if (!/^avion/i.test(style || "")) return style;
+      if (/\b(planeur|motoplaneur|glider|freeman|radian|conscendo)\b/.test(t)) return "Planeur / Motoplaneur";
+      if (/\b(boeing|787|beechcraft|ec-?1500|air tractor)\b/.test(t)) return "Avion";
+      // Jets et avions de chasse
+      if (/\b(edf|jet|viper|f-?16|f-?86|mig|rafale|scorpion|l-?39|habu|marlin|v1200|b-?25|raf fighter|usaaf fighter)\b/.test(t)) return "Avion Voltige / Warbird";
+      // Ailes hautes et avions-écoles : le même modèle garde le même type dans toutes les boutiques
+      if (/\b(skytrainer|gyro trainer|sport cub|mini cub|carbon cub|super cub|pa-?18|champ|aeroscout|apprentice|trainstar|sport flyer|school fighter|funcub|maule|ranger|timber(?! x\b))\b/.test(t)) return "Avion Débutant";
+      if (/\bstol\b/.test(t)) return "Avion";
+      return style;
+    },
+    fixTruckStyle(t, style, sub) {
+      if (/\bxrt\b/.test(t) && style === "Camion de course") return "Monster Truck";
+      if (sub === "chantier" && style === "Crawler") return "Engin de chantier";
+      if (sub !== "camion") return style;
+      if (/\b(reinert|hahn|tankpool|buggyra)\b/.test(t)) return "Camion de course";
+      // Camions militaires et tout-terrain
+      if (/\b(militaire|cross[ -]?rc|unimog|hummer)\b/.test(t)) return style === "Crawler" && !/\bmc8\b/.test(t) ? style : "Camion";
+      // Un camion routier n'est pas un engin de chantier
+      const isRoadTruck = /\b(scania|volvo fh ?\d*|man tg[asx]|actros|arocs|aeromax|globe liner|king hauler|grand hauler|globetrotter|depanneur|depanneuse|semi-remorque|remorque)\b/.test(t);
+      if (isRoadTruck || style === "Engin de chantier") return "Routier / Benne";
+      return style;
     },
     /* ------------------------------------------------------------------
        NATURE DU PRODUIT : ce que la boutique vend réellement.
@@ -732,7 +782,7 @@
           const allImages = Array.from(new Set(offers.map((o) => o.image_url).filter(Boolean)));
           const primaryImg = allImages[0] || null;
           const searchIndex = this.normalizeText([
-            m.brand, this.cleanBrand(m.brand), m.model, m.sku, m.style, m.motor, m.scale, m.category,
+            m.brand, this.cleanBrand(m.brand), m.model, m.sku, CatalogService.fixStyle(m), m.motor, m.scale, m.category,
             offers.map((o) => o.shop).join(" ")
           ].filter(Boolean).join(" "));
 
@@ -765,7 +815,7 @@
             model: m.model || "Modèle RC",
             sku: m.sku || null,
             kit_type: m.kit_type || null,
-            style: m.style || null,
+            style: CatalogService.fixStyle(m),
             scale: m.scale || null,
             size_mm: typeof m.size_mm === "number" ? m.size_mm : null,
             motor: kind === "body" || kind === "part" ? null
@@ -980,13 +1030,14 @@
       // Le titre (marque + modèle) prime ; le champ "style" ne sert qu'en secours.
       const titleTxt = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
       const styleTxt = CatalogService.normalizeText(m.style || "");
-      return this.classifyTerreText(titleTxt) || this.classifyTerreText(styleTxt) || "voiture";
+      const styleSub = styleTxt.startsWith("routier") ? "camion" : this.classifyTerreText(styleTxt);
+      return this.classifyTerreText(titleTxt) || styleSub || "voiture";
     },
     classifyTerreText(txt) {
       if (!txt) return null;
       if (/\b(moto|motocross|supermoto|promoto|dirt bike|superbike)\b/.test(txt)) return "moto";
 
-      if (/\b(crawler|crawlers|truggy|truggies|buggy|buggies|monster truck|stadium truck|short course|desert truck|drift|touring|piste|rallye|rally|basher|voiture|trx-4|trx4|trx-6|trx6|scx10|scx24|capra|kraton|talion|sledge|maxx|x-maxx|e-revo|rustler)\b/.test(txt)) {
+      if (/\b(crawler|crawlers|truggy|truggies|buggy|buggies|monster truck|stadium truck|short course|desert truck|drift|touring|piste|rallye|rally|basher|voiture|trx-4|trx4|trx-6|trx6|xrt|scx10|scx24|capra|kraton|talion|sledge|maxx|x-maxx|e-revo|rustler)\b/.test(txt)) {
         return "voiture";
       }
 
@@ -995,7 +1046,7 @@
       if (isMachine) return "chantier";
 
       // Camions routiers, tracteurs routiers et toutes les remorques / semi-remorques
-      if (/\b(camion|camions|semi-remorque|semi remorque|semi-remorques|remorque|remorques|trailer|plateau|porte-engins|porte engins|porte-char|tracteur routier|tracteurs routiers|poids lourd|race truck|hauler|scania|man tgx|man tgs|man tga|actros|volvo fh|peterbilt|kenworth|freightliner|buggyra|unimog)\b/.test(txt)) {
+      if (/\b(camion|camions|semi-remorque|semi remorque|semi-remorques|remorque|remorques|trailer|plateau|porte-engins|porte engins|porte-char|tracteur routier|tracteurs routiers|poids lourd|race truck|hauler|scania|man tgx|man tgs|man tga|actros|arocs|volvo fh ?\d*|aeromax|globe liner|globetrotter|peterbilt|kenworth|freightliner|buggyra|unimog)\b/.test(txt)) {
         return "camion";
       }
 
@@ -1847,11 +1898,29 @@
 
   const CATEGORY_TILES = {
     voiture: [
-      { label: "Monster Truck / Truggy", styles: "Monster Truck|Truggy", img: "tuile-monster-truck.webp", tint: "#F8C9BB", center: true },
-      { label: "Rallye / Buggy", styles: "Rallye|Buggy", img: "tuile-rallye.webp", tint: "#FBE08A" },
-      { label: "Crawler", styles: "Crawler", img: "tuile-crawler.webp", tint: "#CFE0B4" },
-      { label: "Short Course", styles: "Short Course", img: "tuile-short-course.webp", tint: "#BBD9F2" },
-      { label: "Piste / Drift", styles: "Piste / Touring|Drift", img: "tuile-piste-drift.webp", tint: "#E3D2BC" }
+      { label: "Monster Truck / Truggy", styles: "Monster Truck|Truggy", img: "tuile-monster-truck.webp", tint: "#F8C9BB", place: "center" },
+      { label: "Buggy", styles: "Buggy", img: "tuile-voiture-buggy.webp", tint: "#FBE08A" },
+      { label: "Crawler", styles: "Crawler", img: "tuile-voiture-crawler.webp", tint: "#CFE0B4" },
+      { label: "Short Course / Rallye", styles: "Short Course|Rallye", img: "tuile-voiture-short-course.webp", tint: "#E3D2BC" },
+      { label: "Piste / Drift", styles: "Piste / Touring|Drift", img: "tuile-voiture-piste.webp", tint: "#BBD9F2" }
+    ],
+    bateau: [
+      { label: "Bateau", styles: "Bateau", img: "tuile-bateau-bateau.webp", tint: "#E3D2BC" },
+      { label: "Catamaran / Hydro", styles: "Catamaran / Hydro", img: "tuile-bateau-catamaran.webp", tint: "#F8C9BB" },
+      { label: "Offshore / Vitesse", styles: "Offshore / Vitesse", img: "tuile-bateau-offshore.webp", tint: "#CFE0B4" },
+      { label: "Voilier", styles: "Voilier", img: "tuile-bateau-voilier.webp", tint: "#FBE08A", place: "tall" }
+    ],
+    avion: [
+      { label: "Avion", styles: "Avion", img: "tuile-avion-avion.webp", tint: "#BBD9F2" },
+      { label: "Avion Débutant", styles: "Avion Débutant", img: "tuile-avion-debutant.webp", tint: "#FBE08A" },
+      { label: "Avion Voltige / Warbird", styles: "Avion Voltige / Warbird", img: "tuile-avion-voltige.webp", tint: "#CFE0B4" },
+      { label: "Planeur / Motoplaneur", styles: "Planeur / Motoplaneur", img: "tuile-avion-planeur.webp", tint: "#F8C9BB" }
+    ],
+    camion: [
+      { label: "Camion", styles: "Camion", img: "tuile-camion-militaire.webp", tint: "#BBD9F2" },
+      { label: "Camion de course", styles: "Camion de course", img: "tuile-camion-course.webp", tint: "#E3D2BC" },
+      { label: "Crawler", styles: "Crawler", img: "tuile-camion-crawler.webp", tint: "#CFE0B4" },
+      { label: "Routier / Benne", styles: "Routier / Benne", img: "tuile-camion-routier.webp", tint: "#FBE08A" }
     ]
   };
 
@@ -1875,8 +1944,9 @@
     if (!wrap) return;
     const tiles = currentTiles();
     if (!wrap.children.length && tiles.length) {
+      wrap.style.setProperty("--tiles", tiles.length);
       wrap.innerHTML = tiles.map((t) => `
-        <button type="button" class="ed-tile${t.center ? " ed-tile-center" : ""}" data-tile-style="${escapeHtml(t.styles)}" aria-pressed="false" style="--tint:${t.tint}">
+        <button type="button" class="ed-tile${t.place ? ` ed-tile-${t.place}` : ""}" data-tile-style="${escapeHtml(t.styles)}" aria-pressed="false" style="--tint:${t.tint}">
           <span>${escapeHtml(t.label)}</span>
           <img src="${escapeHtml(BASE_HREF + t.img)}" alt="" width="190" height="86" />
         </button>`).join("");
