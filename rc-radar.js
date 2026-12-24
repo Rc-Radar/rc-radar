@@ -8,6 +8,7 @@
   const PAGE_MODE = (document.body && document.body.dataset && document.body.dataset.rcPage) || "home";
   const INITIAL_CATEGORY_KEY = (document.body && document.body.dataset && document.body.dataset.rcCategory) || "";
   const BASE_HREF = (document.body && document.body.dataset && document.body.dataset.rcBase) || "./";
+  const IS_PARTS_PAGE = PAGE_MODE === "parts";
   const IS_CATEGORY_PAGE = PAGE_MODE === "category" && Boolean(INITIAL_CATEGORY_KEY);
 
   /* ======================================================================
@@ -209,12 +210,7 @@
       "MyModelisme": { param: "", value: "" },
       "DriftParadiZ": { param: "", value: "" },
       "RC Alpha Models": { param: "", value: "" },
-      "Pro RC Modélisme": { param: "", value: "" },
-      "Drone-FPV-Racer (DFR)": { param: "", value: "" },
-      "La Caméra Embarquée": { param: "", value: "" },
-      "All Drones Racers": { param: "", value: "" },
-      "Flash RC": { param: "", value: "" },
-      "Miniplanes": { param: "", value: "" }
+      "Pro RC Modélisme": { param: "", value: "" }
     },
     FRENCH_SHOPS: [
       { name: "RC Team", specialty: "Voitures, Avions, Bateaux RC", url: "https://www.rcteam.com" },
@@ -223,12 +219,7 @@
       { name: "MyModelisme", specialty: "Voitures & Modélisme RC France", url: "https://www.mymodelisme.com" },
       { name: "DriftParadiZ", specialty: "Spécialiste RC Drift France", url: "https://driftparadiz.fr" },
       { name: "RC Alpha Models", specialty: "Modélisme RC France", url: "https://rc-alpha-models.com" },
-      { name: "Pro RC Modélisme", specialty: "Multi-univers RC France", url: "https://skyrungis.myshopify.com" },
-      { name: "Drone-FPV-Racer (DFR)", specialty: "Spécialiste Drone FPV Strasbourg", url: "https://www.drone-fpv-racer.com" },
-      { name: "La Caméra Embarquée", specialty: "Drones FPV & Caméras embarquées", url: "https://www.lacameraembarquee.fr" },
-      { name: "All Drones Racers", specialty: "Spécialiste Drone FPV Nantes", url: "https://all-drones-racers.fr" },
-      { name: "Flash RC", specialty: "Aéromodélisme, Drones & RC", url: "https://www.flashrc.com" },
-      { name: "Miniplanes", specialty: "Avions, Drones, Voitures & Bateaux RC", url: "https://www.miniplanes.fr" }
+      { name: "Pro RC Modélisme", specialty: "Multi-univers RC France", url: "https://skyrungis.myshopify.com" }
     ],
     safeHttpUrl(url) {
       if (!url || typeof url !== "string") return null;
@@ -656,7 +647,8 @@
       kit: "Kit à monter",
       unknown: "Contenu à vérifier chez la boutique",
       body: "Carrosserie seule",
-      part: "Pièce / accessoire"
+      part: "Pièce / accessoire",
+      trailer: "Remorque seule, vendue sans camion"
     },
     // Boutiques dont le catalogue est surtout fait de pièces : sans preuve = pas une voiture
     PARTS_FIRST_SHOPS: ["driftparadiz"],
@@ -695,9 +687,9 @@
       if (componentStart.test(core)) return "part";
       // Lot, pack, combo : pièce seulement s'il contient des composants
       if (/^(set|pack|lot|combo|ensemble)\b/.test(core) && /\b(variateur|moteur|batterie|accu|lipo|servo|servos|outil|outils|tournevis|platines?|couleurs|filtres?|triangles?|pneus?|jantes?|baies?|esc|brushless \d+ ?amp|fusees|souder|transformation)\b/.test(core)) return "part";
-      // Remorque vendue seule
+      // Remorque vendue seule : rangée avec les camions
       if (!/^camion\b/.test(core)) {
-        if (/^(?:\S+\s+){0,3}(semi[ -]?remorques?|remorques?|semi[ -]citerne|semi porte|plateau (remorque|de chantier)|porte-engins|pole trailer|trailer)\b/.test(core) || /\b(semi trailer|pole trailer|tank trailer|flatbed)\b/.test(core)) return "part";
+        if (/^(?:\S+\s+){0,3}(semi[ -]?remorques?|remorques?|semi[ -]citerne|semi porte|plateau (remorque|de chantier)|porte-engins|pole trailer|trailer)\b/.test(core) || /\b(semi trailer|pole trailer|tank trailer|flatbed)\b/.test(core)) return "trailer";
       }
 
       // 2. Preuves écrites par la boutique
@@ -773,6 +765,14 @@
       return null;
     },
 
+    // « Bateau Exocet Graphix », « Drone WiFi CX-10W » : le titre nomme un véhicule, même au rayon pièces.
+    // Même règle que isVehicleTitle_() du backend.
+    namesVehicle(title) {
+      const t = this.normalizeText(title);
+      return /^(?:\S+ ){0,2}(?:drone|dronne|bateau|voiture|helicoptere|avion)\b/.test(t)
+        && !/\b(pour|helices?|batteries?|accus?|chargeurs?|moteurs?|carrosseries?|pieces?|support|sac|valise|radio|radiocommande|telecommande seule|remorque|simulateur)\b/.test(t);
+    },
+
     kindOf(model) {
       if (model._kind) return model._kind;
       const offers = Array.isArray(model.offers) && model.offers.length ? model.offers : [{}];
@@ -784,15 +784,17 @@
           const byTitle = this.kindFromTitle(model.brand, o.title_raw || model.model, o.url, o.shop);
           const byShop = this.kindFromShopType(o);
           // FG : une voiture complète rangée par la boutique avec les pièces
+          if (byShop === "part" && this.namesVehicle(o.title_raw || model.model)) return byTitle === "part" || byTitle === "body" ? "unknown" : byTitle;
           if (byShop === "part" && byTitle === "unknown" && /^fg (challenge|sport)s?[ -]?line \d{3}e?\b/.test(CatalogService.normalizeText(`${model.brand || ""} ${model.model || ""}`))) return "unknown";
-          if (!byShop) return byTitle;
+          if (!byShop || byTitle === "trailer") return byTitle;
           // Le rayon « pièces / carrosserie » de la boutique l'emporte, sauf preuve écrite dans le titre
           if (byShop === "body" || byShop === "part") return byTitle === "ready" || byTitle === "kit" ? (byShop === "body" && byTitle === "kit" ? "body" : byTitle) : byTitle === "body" ? "body" : byShop;
           return byTitle === "unknown" ? byShop : byTitle;
         });
       let kind;
       const isLoose = (k) => k === "body" || k === "part";
-      if (kinds.every(isLoose)) kind = kinds[0];
+      if (kinds.includes("trailer")) kind = "trailer";
+      else if (kinds.every(isLoose)) kind = kinds[0];
       else if (kinds.some(isLoose)) kind = "unknown"; // les boutiques se contredisent : on ne promet rien
       else kind = ["kit", "bind", "ready"].find((k) => kinds.includes(k)) || "unknown"; // en cas de désaccord, le moins complet
       if (this.isMerchOrNonRcProduct(model)) kind = "part";
@@ -806,7 +808,7 @@
 
     // 0 = prêt · 0.5 = presque prêt · 1 = kit · 1.5 = à vérifier · 2 = pièce ou carrosserie
     getCompletenessRank(model) {
-      return { ready: 0, bind: 0.5, kit: 1, unknown: 1.5, body: 2, part: 2 }[this.kindOf(model)];
+      return { ready: 0, bind: 0.5, kit: 1, unknown: 1.5, trailer: 1.8, body: 2, part: 2 }[this.kindOf(model)];
     },
     compareOffers(a, b) {
       if (a.stockRank !== b.stockRank) return a.stockRank - b.stockRank;
@@ -900,10 +902,10 @@
             model: m.model || "Modèle RC",
             sku: m.sku || null,
             kit_type: m.kit_type || null,
-            style: CatalogService.fixStyle(m),
+            style: kind === "trailer" ? "Remorque" : CatalogService.fixStyle(m),
             scale: this.scaleOf(m),
             size_mm: typeof m.size_mm === "number" ? m.size_mm : null,
-            motor: kind === "body" || kind === "part" ? null
+            motor: kind === "body" || kind === "part" || kind === "trailer" ? null
               : m.motor === "Thermique" ? m.motor
               : this.titleMotor(`${m.model || ""} ${m.offers.map((o) => o.title_raw || "").join(" ")}`, m.category) || m.motor || null,
             drive: m.drive || null,
@@ -1199,10 +1201,10 @@
       return CatalogService.kindOf(model) === "kit";
     },
 
-    // Pièces et carrosseries : jamais mélangées aux véhicules. Elles sortent avec la case
-    // « Pièces uniquement », dans une recherche écrite ou dans les favoris.
+    // Pièces et carrosseries : jamais mélangées aux véhicules, elles ont leur propre page.
+    // Seuls d'anciens favoris peuvent encore en contenir.
     hidesParts(c) {
-      return !c.partsOnly && !c.favoritesOnly && !CatalogService.normalizeText(c.search);
+      return !c.favoritesOnly;
     },
 
     _terreSubCache: new WeakMap(),
@@ -1215,6 +1217,7 @@
       return sub;
     },
     computeTerreSub(m) {
+      if (m._kind === "trailer") return "camion";
       // Le titre (marque + modèle) prime ; le champ "style" ne sert qu'en secours.
       const titleTxt = CatalogService.normalizeText(`${m.brand || ""} ${m.model || ""}`);
       const styleTxt = CatalogService.normalizeText(m.style || "");
@@ -1270,6 +1273,7 @@
     },
     matchesBudget(offer, budget) {
       if (budget === "ALL") return true;
+      if (budget.indexOf("|") !== -1) return budget.split("|").some((b) => this.matchesBudget(offer, b));
       if (budget === "UNKNOWN") return !offer.priceKnown;
       if (!offer.priceKnown) return false;
       const p = offer.price_eur;
@@ -1283,10 +1287,9 @@
       if (budget === "OVER_1300") return p >= 1300;
       return true;
     },
-    // Une valeur de filtre peut regrouper plusieurs types (« Rallye|Buggy »)
+    // Un filtre peut porter plusieurs valeurs cochées (« Rallye|Buggy ») : une seule suffit pour garder le modèle
     matchesChoice(choice, value) {
-      if (choice === NO_VALUE) return !value;
-      return choice.indexOf("|") === -1 ? value === choice : choice.split("|").includes(value);
+      return choice === "ALL" || choice.split("|").includes(value || NO_VALUE);
     },
     // Offres du modèle qui passent tous les critères, ou null si le modèle est écarté
     matchModel(m, c, tokens, favSet, hideParts) {
@@ -1294,13 +1297,12 @@
       const inScope = !favSet;
       if (favSet && !favSet.has(m.id)) return null;
       if (inScope && (c.dealsOnly || hideParts) && this.isPartOrAccessory(m)) return null;
-      if (c.partsOnly && !this.isPartOrAccessory(m)) return null;
       if (c.readyOnly && this.getCompletenessRank(m) !== 0) return null;
       if (c.kitOnly && !this.isKit(m)) return null;
       if (inScope && !this.inCategory(m, c)) return null;
       if (c.style !== "ALL" && !this.matchesChoice(c.style, m.style)) return null;
       if (c.brand !== "ALL" && !this.matchesChoice(c.brand, m._brand)) return null;
-      if (c.motor !== "ALL" && m.motor !== c.motor) return null;
+      if (c.motor !== "ALL" && !this.matchesChoice(c.motor, m.motor)) return null;
 
       if (c.category !== "Air") {
         if (c.speedMin > 0 && (typeof m.speed_claim_kmh !== "number" || m.speed_claim_kmh < c.speedMin)) return null;
@@ -1318,7 +1320,7 @@
 
       const matchingOffers = m.offers.filter((o) => {
         if (inScope && c.dealsOnly && (!o.hasDiscount || o.in_stock === false)) return false;
-        if (c.shop !== "ALL" && o.shop !== c.shop) return false;
+        if (c.shop !== "ALL" && !this.matchesChoice(c.shop, o.shop)) return false;
         if (c.inStockOnly && o.in_stock !== true) return false;
         if (c.batteryIncluded && o.battery_included !== true) return false;
         if (c.chargerIncluded && o.charger_included !== true) return false;
@@ -1374,10 +1376,10 @@
       }
 
       entries.sort((a, b) => {
-        // Seules les pièces et carrosseries restent après les véhicules ; sinon le tri choisi s'applique à toute la liste
+        // D'anciens favoris de pièces restent après les véhicules ; sinon le tri choisi s'applique à toute la liste
         const looseA = a.completenessRank >= 2 ? 1 : 0;
         const looseB = b.completenessRank >= 2 ? 1 : 0;
-        if (!c.partsOnly && looseA !== looseB) return looseA - looseB;
+        if (looseA !== looseB) return looseA - looseB;
         if (c.sort === "price_asc" && a.bestOffer.catalogPrice !== b.bestOffer.catalogPrice) return a.bestOffer.catalogPrice - b.bestOffer.catalogPrice;
         if (c.sort === "price_desc") {
           const diff = (b.bestOffer.priceKnown ? b.bestOffer.price_eur : -1) - (a.bestOffer.priceKnown ? a.bestOffer.price_eur : -1);
@@ -1397,7 +1399,7 @@
     getTopDailyDeals(models, limit = 8) {
       const deals = [];
       for (const m of models) {
-        if (this.isPartOrAccessory(m)) continue;
+        if (this.isPartOrAccessory(m) || m._kind === "trailer") continue;
         const best = m.offers
           .filter((o) => o.hasDiscount && o.in_stock !== false)
           .sort((a, b) => b.discountRatio - a.discountRatio)[0];
@@ -1429,6 +1431,7 @@
     isRetrying: false,
     lastFetchError: null,
     homeSearch: "",
+    homeMode: "auto", // « parts » ou « vehicles » quand le visiteur choisit lui-même
     homeShown: 24, // résultats affichés sous la recherche de l'accueil
     search: "",
     style: "ALL",
@@ -1444,7 +1447,6 @@
     inStockOnly: false,
     batteryIncluded: false,
     chargerIncluded: false,
-    partsOnly: false,
     readyOnly: false,
     kitOnly: false,
     waterproofOnly: false,
@@ -1592,8 +1594,9 @@
   // Étiquette affichée dès que le produit n'est pas prouvé « prêt à l'emploi »
   // Seule bulle gardée sur la photo : « Kit à monter ». Le reste s'écrit dans « Contenu du coffret »
   function renderKindBadge(m) {
-    if (m._kind !== "kit") return "";
-    return `<div class="absolute bottom-2.5 left-3"><span class="text-xs font-semibold px-2 py-1 rounded-[5px]" style="background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1;">${escapeHtml(CatalogService.KIND_LABELS.kit)}</span></div>`;
+    const badge = { kit: CatalogService.KIND_LABELS.kit, trailer: "Remorque seule" }[m._kind];
+    if (!badge) return "";
+    return `<div class="absolute bottom-2.5 left-3"><span class="text-xs font-semibold px-2 py-1 rounded-[5px]" style="background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1;">${escapeHtml(badge)}</span></div>`;
   }
 
   function renderCardOfferCta(best, model, source) {
@@ -1890,11 +1893,11 @@
         </div>
       </div>
 
-      ${m._kind === "body" || m._kind === "part" ? `
+      ${m._kind === "body" || m._kind === "part" || m._kind === "trailer" ? `
       <div class="ed-surface p-3.5 space-y-1">
         <h3 class="font-display text-lg font-bold tracking-tight">CONTENU DU COFFRET</h3>
         <p class="text-sm font-semibold">${escapeHtml(CatalogService.KIND_LABELS[m._kind])}</p>
-        <p class="text-sm ed-muted">Ce n'est pas un véhicule complet${m._kind === "body" ? " : la photo peut montrer la carrosserie peinte et montée sur un châssis vendu à part" : ""}.</p>
+        <p class="text-sm ed-muted">Ce n'est pas un véhicule complet${m._kind === "body" ? " : la photo peut montrer la carrosserie peinte et montée sur un châssis vendu à part" : m._kind === "trailer" ? " : il faut déjà un camion pour la tirer" : ""}.</p>
       </div>
       ` : `
       <div class="ed-surface p-3.5 space-y-2">
@@ -2173,10 +2176,36 @@
     return (IS_CATEGORY_PAGE && byCategory[state.category]) || "Prêt à l'emploi";
   }
 
-  function styleChoiceLabel(choice) {
-    if (choice === NO_VALUE) return "Non précisé";
-    const tile = currentTiles().find((t) => t.styles === choice);
-    return tile ? tile.label : choice.split("|").join(" / ");
+  // Filtres à cases à cocher : les choix d'un même filtre s'ajoutent, « ALL » = rien de coché
+  const MULTI_FILTERS = {
+    style: { id: "filter-style", all: "Tous les types", chip: "Type" },
+    budget: { id: "filter-budget", all: "Tous les prix", chip: "Prix" },
+    scale: { id: "filter-scale", all: "Toutes les échelles", chip: "Échelle" },
+    brand: { id: "filter-brand", all: "Toutes les marques", chip: "Marque" },
+    motor: { id: "filter-motor", all: "Toutes", chip: "Motorisation" },
+    shop: { id: "filter-shop", all: "Toutes les boutiques", chip: "Boutique" }
+  };
+
+  function choicesOf(key) {
+    return state[key] === "ALL" ? [] : state[key].split("|");
+  }
+
+  function setChoices(key, list) {
+    state[key] = list.length > 0 ? Array.from(new Set(list)).join("|") : "ALL";
+  }
+
+  // Ajoute les valeurs au filtre, ou les retire si elles y sont déjà toutes
+  function toggleChoices(key, values) {
+    const current = choicesOf(key);
+    const allOn = values.every((v) => current.includes(v));
+    setChoices(key, allOn ? current.filter((v) => !values.includes(v)) : current.concat(values));
+  }
+
+  function choiceLabel(key, value) {
+    if (value === NO_VALUE) return key === "brand" || key === "scale" ? "Non précisée" : "Non précisé";
+    const list = key === "budget" ? BUDGET_LABELS : key === "motor" ? MOTOR_LABELS : [];
+    const known = list.find((b) => b[0] === value);
+    return known ? known[1] : value;
   }
 
   function renderCategoryTiles() {
@@ -2192,7 +2221,7 @@
         </button>`).join("");
     }
     wrap.querySelectorAll("[data-tile-style]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-tile-style") === state.style));
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-tile-style").split("|").every((v) => choicesOf("style").includes(v))));
     });
   }
 
@@ -2206,34 +2235,65 @@
   // Remplit les listes avec le nombre de modèles derrière chaque choix
   function updateFacetOptions() {
     if (state.models.length === 0) return;
-    const fill = (id, key, allLabel, options, valuesOf, hideEmpty) => {
-      const sel = document.getElementById(id);
-      if (!sel) return;
+    const fill = (key, options, valuesOf, hideEmpty) => {
+      const list = document.getElementById(`${MULTI_FILTERS[key].id}-list`);
+      if (!list) return;
+      const chosen = choicesOf(key);
       const counts = SearchEngine.countBy(state.models, state, key, "ALL", valuesOf);
       const rows = options.slice();
-      if (counts.get(NO_VALUE) || state[key] === NO_VALUE) rows.push([NO_VALUE, "Non précisé"]);
-      const html = [`<option value="ALL">${escapeHtml(allLabel)}</option>`].concat(rows
-        .map(([value, label]) => [value, label, value.split("|").reduce((n, v) => n + (counts.get(v) || 0), 0)])
-        .filter(([value, , n]) => n > 0 || !hideEmpty || value === state[key])
-        .map(([value, label, n]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)} (${n})</option>`)).join("");
-      if (sel._rcHtml !== html) {
-        sel.innerHTML = html;
-        sel._rcHtml = html;
+      if (counts.get(NO_VALUE) || chosen.includes(NO_VALUE)) rows.push([NO_VALUE, choiceLabel(key, NO_VALUE)]);
+      const html = rows
+        .map(([value, label]) => [value, label, counts.get(value) || 0])
+        .filter(([value, , n]) => n > 0 || !hideEmpty || chosen.includes(value))
+        .map(([value, label, n]) => `<label class="ed-ms-row"><input type="checkbox" data-ms-key="${key}" value="${escapeHtml(value)}" /><span>${escapeHtml(label)}</span><span class="ed-ms-n">${n}</span></label>`)
+        .join("");
+      if (list._rcHtml !== html) {
+        // Liste refaite pendant qu'on s'en sert : on retrouve la case et la position
+        const focused = list.contains(document.activeElement) ? document.activeElement.value : null;
+        const top = list.scrollTop;
+        list.innerHTML = html;
+        list._rcHtml = html;
+        list.scrollTop = top;
+        const again = focused === null ? null : Array.from(list.querySelectorAll("input")).find((i) => i.value === focused);
+        if (again) again.focus({ preventScroll: true });
       }
-      sel.value = state[key];
-      if (sel.selectedIndex === -1) sel.value = "ALL";
+      syncMultiFilter(key);
     };
     const same = (list) => list.map((v) => [v, v]);
     // Un style par ligne : les familles doubles (« Monster Truck / Truggy ») ne sont que dans les cases de couleur
-    const styles = facetValues.style.map((v) => [v, styleChoiceLabel(v)]);
 
-    fill("filter-budget", "budget", "Tous les prix", BUDGET_LABELS, (_m, offers) =>
+    fill("budget", BUDGET_LABELS, (_m, offers) =>
       BUDGET_LABELS.map((b) => b[0]).filter((b) => offers.some((o) => SearchEngine.matchesBudget(o, b))), false);
-    fill("filter-style", "style", "Tous les types", styles, (m) => [m.style || NO_VALUE], false);
-    fill("filter-scale", "scale", "Toutes les échelles", same(facetValues.scale), (m) => [m.scale || NO_VALUE], true);
-    fill("filter-brand", "brand", "Toutes les marques", same(facetValues.brand), (m) => [m._brand || NO_VALUE], true);
-    fill("filter-motor", "motor", "Toutes", MOTOR_LABELS, (m) => [m.motor], false);
-    fill("filter-shop", "shop", "Toutes les boutiques", same(facetValues.shop), (_m, offers) => offers.map((o) => o.shop), false);
+    fill("style", same(facetValues.style), (m) => [m.style || NO_VALUE], false);
+    fill("scale", same(facetValues.scale), (m) => [m.scale || NO_VALUE], true);
+    fill("brand", same(facetValues.brand), (m) => [m._brand || NO_VALUE], true);
+    fill("motor", MOTOR_LABELS, (m) => [m.motor], false);
+    fill("shop", same(facetValues.shop), (_m, offers) => offers.map((o) => o.shop), false);
+  }
+
+  // Cases cochées et texte du bouton d'un filtre à choix multiples
+  function syncMultiFilter(key) {
+    const conf = MULTI_FILTERS[key];
+    const btn = document.getElementById(conf.id);
+    const list = document.getElementById(`${conf.id}-list`);
+    if (!btn || !list) return;
+    const chosen = choicesOf(key);
+    list.querySelectorAll("input").forEach((i) => { i.checked = chosen.includes(i.value); });
+    btn.classList.toggle("is-set", chosen.length > 0);
+    btn.children[0].textContent = chosen.length > 0 ? chosen.map((v) => choiceLabel(key, v)).join(", ") : conf.all;
+  }
+
+  // Ouvre la liste demandée et ferme les autres (sans clé : ferme tout)
+  function openMultiFilter(key) {
+    Object.keys(MULTI_FILTERS).forEach((k) => {
+      const btn = document.getElementById(MULTI_FILTERS[k].id);
+      const list = document.getElementById(`${MULTI_FILTERS[k].id}-list`);
+      if (!btn || !list) return;
+      btn.setAttribute("aria-expanded", String(k === key));
+      list.hidden = k !== key;
+    });
+    const aside = document.getElementById("filters-sidebar");
+    if (aside) aside.classList.toggle("has-list", Boolean(key));
   }
 
   // Panneau de filtres commun aux pages catégorie et à la vue « Tous les modèles » de l'accueil
@@ -2245,6 +2305,15 @@
         <label for="${id}" class="ed-flt-label">${label}</label>
         <select id="${id}" class="ed-control ed-flt-select">${options}</select>
       </div>`;
+    const multi = (key, label) => {
+      const { id, all } = MULTI_FILTERS[key];
+      return `
+      <div id="wrap-${id}" class="ed-ms">
+        <div id="${id}-label" class="ed-flt-label">${label}</div>
+        <button id="${id}" type="button" class="ed-control ed-ms-btn" data-ms-toggle="${key}" aria-expanded="false" aria-controls="${id}-list" aria-labelledby="${id}-label ${id}-value"><span id="${id}-value">${all}</span></button>
+        <div id="${id}-list" class="ed-ms-list" role="group" aria-labelledby="${id}-label" hidden></div>
+      </div>`;
+    };
     const check = (id, label) => `<label class="ed-flt-check"><input id="${id}" type="checkbox" /><span>${label}</span></label>`;
     aside.className = "ed-flt";
     aside.innerHTML = `
@@ -2254,35 +2323,44 @@
         <button id="filters-close-btn" type="button" class="ed-flt-close" aria-label="Fermer les filtres">✕</button>
       </div>
       <div class="ed-flt-body">
-        ${select("filter-budget", "Prix", `<option value="ALL">Tous les prix</option>`)}
-        ${select("filter-style", "Type", `<option value="ALL">Tous les types</option>`)}
-        ${select("filter-scale", "Échelle", `<option value="ALL">Toutes les échelles</option>`)}
-        ${select("filter-brand", "Marque", `<option value="ALL">Toutes les marques</option>`)}
+        ${multi("style", "Type")}
+        ${multi("budget", "Prix")}
+        ${multi("scale", "Échelle")}
+        <div role="group" aria-labelledby="kind-choice-label">
+          <div id="kind-choice-label" class="ed-flt-label">État du véhicule</div>
+          <div class="ed-seg">
+            <button type="button" data-kind-choice="all" aria-pressed="true">Tous</button>
+            <button type="button" data-kind-choice="ready" aria-pressed="false">${readyLabel()}</button>
+            <button type="button" data-kind-choice="kit" aria-pressed="false">Kit</button>
+          </div>
+        </div>
         ${check("filter-stock", "En stock uniquement")}
         <button id="more-filters-btn" type="button" class="ed-flt-more" aria-expanded="false" aria-controls="more-filters"><span>Plus de filtres</span><span aria-hidden="true">+</span></button>
         <div id="more-filters" class="ed-flt-extra" hidden>
-          <div role="group" aria-labelledby="kind-choice-label">
-            <div id="kind-choice-label" class="ed-flt-label">État du véhicule</div>
-            <div class="ed-seg">
-              <button type="button" data-kind-choice="all" aria-pressed="true">Tous</button>
-              <button type="button" data-kind-choice="ready" aria-pressed="false">${readyLabel()}</button>
-              <button type="button" data-kind-choice="kit" aria-pressed="false">Kit</button>
-            </div>
-          </div>
-          ${select("filter-motor", "Motorisation", `<option value="ALL">Toutes</option>`)}
+          ${multi("brand", "Marque")}
+          ${multi("motor", "Motorisation")}
           ${select("filter-speed", "Vitesse minimale", `<option value="0">Toutes les vitesses</option><option value="30">30 km/h et plus</option><option value="50">50 km/h et plus</option><option value="70">70 km/h et plus</option><option value="90">90 km/h et plus</option>`)}
           ${select("filter-fpv", "Retour vidéo FPV", `<option value="ALL">Tous</option><option value="YES">FPV uniquement</option><option value="NO">Sans FPV</option>`)}
           ${select("filter-autonomy", "Autonomie minimale", `<option value="0">Toutes les autonomies</option><option value="5">5 min et plus</option><option value="10">10 min et plus</option><option value="15">15 min et plus</option>`)}
-          ${select("filter-shop", "Boutique", `<option value="ALL">Toutes les boutiques</option>`)}
+          ${multi("shop", "Boutique")}
           <div>
             ${check("filter-battery", "Batterie incluse")}
             ${check("filter-charger", "Chargeur inclus")}
-            ${check("filter-parts-only", "Pièces uniquement")}
           </div>
         </div>
+        ${partsHintHtml()}
       </div>
       <div class="ed-flt-foot"><button id="filters-apply-btn" type="button" class="ed-flt-apply">Voir les modèles</button></div>
     `;
+  }
+
+  // Ligne discrète vers la page des pièces, au bas des filtres
+  function partsHintHtml() {
+    const forWhat = {
+      voiture: "pour voitures", moto: "pour motos", camion: "pour camions", chantier: "et accessoires", avion: "et accessoires",
+      helicoptere: "et accessoires", drone: "et accessoires", bateau: "et accessoires"
+    }[state.categorySlug] || "et accessoires";
+    return `<p class="ed-flt-parts">Vous cherchez une pièce ? <a href="${BASE_HREF}pieces-rc.html">Voir les pièces ${forWhat}</a></p>`;
   }
 
   function setMoreFilters(open) {
@@ -2318,9 +2396,9 @@
       return SearchEngine.inCategory(m, state);
     });
 
-    // Le choix en cours est gardé s'il existe encore dans cette catégorie
+    // Les choix en cours sont gardés s'ils existent encore dans cette catégorie
     const listOf = (values) => Array.from(new Set(values.filter(Boolean)));
-    const keep = (choice, list) => (choice === "ALL" || choice === NO_VALUE || choice.split("|").some((v) => list.includes(v)) ? choice : "ALL");
+    const keep = (key, list) => setChoices(key, choicesOf(key).filter((v) => v === NO_VALUE || list.includes(v)));
     const byName = (a, b) => a.localeCompare(b, "fr", { sensitivity: "base" });
 
     const uniqueStyles = listOf(scoped.map((m) => m.style)).sort(byName);
@@ -2329,7 +2407,7 @@
     facetValues.shop = listOf(scoped.flatMap((m) => m.offers.map((o) => o.shop))).sort(byName);
     facetValues.scale = listOf(scoped.map((m) => m.scale)).sort((a, b) => scaleRank(a) - scaleRank(b) || byName(a, b));
     if (state.models.length > 0) {
-      ["style", "brand", "shop", "scale"].forEach((key) => { state[key] = keep(state[key], facetValues[key]); });
+      ["style", "brand", "shop", "scale"].forEach((key) => keep(key, facetValues[key]));
     }
 
     const isAir = state.category === "Air";
@@ -2613,7 +2691,7 @@
       titleEl.textContent = "À propos de RC Radar";
       bodyEl.innerHTML = `
         <section class="space-y-1">
-          <p>RC Radar compare les prix des véhicules radiocommandés vendus par des boutiques françaises : voitures, motos, camions, engins de chantier, avions, hélicoptères, drones et bateaux.</p>
+          <p>RC Radar compare les prix des véhicules radiocommandés vendus par des boutiques françaises : voitures, motos, camions, engins de chantier, avions, hélicoptères, drones et bateaux. Une <a href="${BASE_HREF}pieces-rc.html" class="text-[#1D4ED8] underline underline-offset-2">page à part</a> compare aussi les pièces et accessoires : batteries, chargeurs, moteurs, pneus, carburant, huiles, radios et carrosseries.</p>
         </section>
 
         <section class="space-y-1">
@@ -2727,7 +2805,7 @@
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Relevé des prix</h3>
-          <p>Les offres sont relevées automatiquement une fois par nuit, vers 3 h. La date du dernier relevé figure en bas de page.</p>
+          <p>Les offres sont relevées automatiquement une fois par nuit, vers 3 h pour les véhicules et 5 h pour les pièces. La date du dernier relevé figure en bas de page.</p>
         </section>
 
         <section class="space-y-1">
@@ -2738,6 +2816,7 @@
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Ordre des modèles</h3>
           <p>Le tri « pertinence » place d'abord les véhicules prêts à l'emploi, puis tient compte du stock, du nombre de boutiques et du prix. Vous pouvez trier par prix ou par nombre de boutiques.</p>
+          <p>Pour les pièces, le tri « pertinence » tient compte du stock, puis du nombre de boutiques et du prix. Les pièces propres à un seul modèle ne sont pas suivies.</p>
         </section>
 
         <section class="space-y-1">
@@ -2764,21 +2843,15 @@
     const chips = [];
     if (state.favoritesOnly) chips.push({ key: "favoritesOnly", label: "Mes favoris, toutes catégories" });
     if (state.search.trim()) chips.push({ key: "search", label: `Recherche : "${state.search.trim()}"` });
-    if (state.style !== "ALL") chips.push({ key: "style", label: `Type : ${styleChoiceLabel(state.style)}` });
-    if (state.brand !== "ALL") chips.push({ key: "brand", label: `Marque : ${state.brand === NO_VALUE ? "non précisée" : state.brand}` });
-    if (state.budget !== "ALL") {
-      const known = BUDGET_LABELS.find((b) => b[0] === state.budget);
-      chips.push({ key: "budget", label: `Prix : ${known ? known[1] : state.budget}` });
-    }
-    if (state.scale !== "ALL") chips.push({ key: "scale", label: `Échelle : ${state.scale === NO_VALUE ? "non précisée" : state.scale}` });
-    if (state.shop !== "ALL") chips.push({ key: "shop", label: `Boutique : ${state.shop}` });
+    ["style", "brand", "budget", "scale", "shop", "motor"].forEach((key) => choicesOf(key).forEach((value) => {
+      const label = choiceLabel(key, value);
+      chips.push({ key, value, label: `${MULTI_FILTERS[key].chip} : ${value === NO_VALUE ? label.toLowerCase() : label}` });
+    }));
     if (state.inStockOnly) chips.push({ key: "inStockOnly", label: "En stock uniquement" });
     if (state.batteryIncluded) chips.push({ key: "batteryIncluded", label: "Batterie incluse" });
     if (state.chargerIncluded) chips.push({ key: "chargerIncluded", label: "Chargeur inclus" });
     if (state.readyOnly) chips.push({ key: "readyOnly", label: readyLabel() });
     if (state.kitOnly) chips.push({ key: "kitOnly", label: "À monter (kit)" });
-    if (state.partsOnly) chips.push({ key: "partsOnly", label: "Pièces uniquement" });
-    if (state.motor !== "ALL") chips.push({ key: "motor", label: `Motorisation : ${state.motor}` });
     if (state.speedMin > 0) chips.push({ key: "speedMin", label: `Vitesse ≥ ${state.speedMin} km/h` });
     if (state.fpv === "YES") chips.push({ key: "fpv", label: "FPV uniquement" });
     if (state.fpv === "NO") chips.push({ key: "fpv", label: "Sans FPV" });
@@ -2786,24 +2859,18 @@
     return chips;
   }
 
-  function clearSingleFilter(key) {
+  function clearSingleFilter(key, value) {
     if (key === "favoritesOnly") {
       state.favoritesOnly = false;
       populateFilters();
     }
     else if (key === "search") state.search = "";
-    else if (key === "style") state.style = "ALL";
-    else if (key === "brand") state.brand = "ALL";
-    else if (key === "budget") state.budget = "ALL";
-    else if (key === "scale") state.scale = "ALL";
-    else if (key === "shop") state.shop = "ALL";
+    else if (MULTI_FILTERS[key]) setChoices(key, choicesOf(key).filter((v) => v !== value));
     else if (key === "inStockOnly") state.inStockOnly = false;
     else if (key === "batteryIncluded") state.batteryIncluded = false;
     else if (key === "chargerIncluded") state.chargerIncluded = false;
     else if (key === "readyOnly") state.readyOnly = false;
     else if (key === "kitOnly") state.kitOnly = false;
-    else if (key === "partsOnly") state.partsOnly = false;
-    else if (key === "motor") state.motor = "ALL";
     else if (key === "speedMin") state.speedMin = 0;
     else if (key === "fpv") state.fpv = "ALL";
     else if (key === "autonomyMin") state.autonomyMin = 0;
@@ -2827,7 +2894,7 @@
     if (!bar) return;
 
     bar.innerHTML = chips.map((c) => `
-      <button type="button" data-clear-filter="${escapeHtml(c.key)}" class="ed-filter-chip">
+      <button type="button" data-clear-filter="${escapeHtml(c.key)}" data-clear-value="${escapeHtml(c.value || "")}" class="ed-filter-chip">
         <span>${escapeHtml(c.label)}</span>
         <span aria-hidden="true" class="font-bold">✕</span>
       </button>
@@ -2881,12 +2948,7 @@
       clearSearchBtn.classList.toggle("flex", Boolean(state.search.trim()));
     }
 
-    setVal("filter-style", state.style.indexOf("|") === -1 ? state.style : "ALL");
-    setVal("filter-brand", state.brand);
-    setVal("filter-budget", state.budget);
-    setVal("filter-scale", state.scale);
-    setVal("filter-shop", state.shop);
-    setVal("filter-motor", state.motor);
+    Object.keys(MULTI_FILTERS).forEach(syncMultiFilter);
     setVal("filter-speed", state.speedMin);
     setVal("filter-fpv", state.fpv);
     setVal("filter-autonomy", state.autonomyMin);
@@ -2897,7 +2959,6 @@
     setChk("filter-charger", state.chargerIncluded);
     const kind = state.readyOnly ? "ready" : state.kitOnly ? "kit" : "all";
     document.querySelectorAll("[data-kind-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-kind-choice") === kind)));
-    setChk("filter-parts-only", state.partsOnly);
   }
 
   /* ---------- Accueil mobile : phrase « Je cherche… » ---------- */
@@ -2920,7 +2981,7 @@
       category: meta.category, terreSub: meta.terreSub, airSub: meta.airSub, dealsOnly: false,
       search: "", style: "ALL", brand: "ALL", budget: PHRASE.budget, shop: "ALL", motor: "ALL",
       speedMin: 0, drive: "ALL", scale: "ALL", fpv: "ALL", autonomyMin: 0,
-      inStockOnly: false, batteryIncluded: false, chargerIncluded: false, partsOnly: false,
+      inStockOnly: false, batteryIncluded: false, chargerIncluded: false,
       readyOnly: PHRASE.equip === "READY", kitOnly: PHRASE.equip === "KIT", waterproofOnly: false, favoritesOnly: false, sort: "relevance"
     });
   }
@@ -2951,6 +3012,177 @@
       if (sel && label && sel.selectedOptions[0]) label.textContent = sel.selectedOptions[0].textContent;
     });
     updatePhraseCount();
+  }
+
+  /* ---------- Recherche : pièce ou véhicule ? ----------
+     Un mot de pièce (« batterie ») désigne une famille, et parfois un type précis dans la famille.
+     Le reste de la phrase (« traxxas 3s ») sert à filtrer dedans. */
+  const TYRES = "Roues complètes (pneus + jantes)";
+  const PART_WORDS = [
+    // [mots, titre affiché, familles visées, mot souvent employé pour un véhicule]
+    [["chauffe-bougie", "chauffe-bougies", "chauffe bougie", "chauffe bougies", "soquet"], "Chauffe-bougies", [["thermique", ["Chauffe-bougie"]]]],
+    [["bougie", "bougies"], "Bougies", [["thermique", ["Bougie", "Chauffe-bougie"]]]],
+    [["kit de demarrage", "banc de demarrage", "demarreur", "demarreurs", "lanceur", "tirette", "tirettes", "roto start", "rotostart"], "Démarrage", [["thermique", ["Kit de démarrage", "Banc de démarrage", "Tirette et démarreur", "Chauffe-bougie"]]]],
+    [["moteur thermique", "moteurs thermiques", "moteur nitro", "moteur essence"], "Moteurs thermiques", [["thermique", ["Moteur"]]]],
+    [["filtre a carburant", "filtres a carburant"], "Filtres à carburant", [["carburant", ["Filtre à carburant"]]]],
+    [["bidon", "bidons", "pipette", "pipettes"], "Pipettes et bidons", [["carburant", ["Pipette et bidon"]]]],
+    [["durite", "durites"], "Durites", [["carburant", ["Durite"]]]],
+    [["carburant", "carburants", "nitromethane"], "Carburant", [["carburant", ["Carburant"]]]],
+    [["alimentation", "alimentations"], "Alimentations", [["batteries", ["Alimentation"]]]],
+    [["cable de charge", "cordon de charge", "cordons de charge"], "Câbles de charge", [["batteries", ["Câble et accessoire"]]]],
+    [["chargeur", "chargeurs"], "Chargeurs", [["batteries", ["Chargeur"]]], true],
+    [["batterie", "batteries", "accu", "accus", "pile", "piles"], "Batteries", [["batteries", ["Batterie"]]], true],
+    [["huile", "huiles"], "Huiles", [["huiles", ["Huile d'amortisseur", "Huile de différentiel", "Entretien"]]]],
+    [["graisse", "graisses"], "Graisses", [["huiles", ["Graisse"]]]],
+    [["frein filet", "frein-filet", "colle", "colles", "cyano"], "Colles et frein-filet", [["huiles", ["Colle et frein-filet"]]]],
+    [["variateur", "variateurs", "esc"], "Variateurs", [["electrique", ["Variateur", "Ensemble moteur + variateur"]]]],
+    [["moteur electrique", "moteurs electriques"], "Moteurs électriques", [["electrique", ["Moteur", "Ensemble moteur + variateur"]]]],
+    [["moteur", "moteurs"], "Moteurs", [["electrique", ["Moteur", "Ensemble moteur + variateur"]], ["thermique", ["Moteur"]]], true],
+    [["palonnier", "palonniers"], "Palonniers de servo", [["radio", ["Palonnier de servo"]]]],
+    [["servo", "servos", "servomoteur", "servomoteurs"], "Servos", [["radio", ["Servo"]]]],
+    [["recepteur", "recepteurs"], "Récepteurs", [["radio", ["Récepteur"]]]],
+    [["gyro", "gyros", "gyroscope", "gyroscopes"], "Gyroscopes", [["radio", ["Gyroscope"]]]],
+    [["radiocommande", "radiocommandes", "telecommande", "telecommandes", "emetteur", "emetteurs", "radio", "radios"], "Radios", [["radio", ["Radio"]]], true],
+    [["pneu", "pneus"], "Pneus", [["pneus", ["Pneus", TYRES]]]],
+    [["jante", "jantes"], "Jantes", [["pneus", ["Jantes", TYRES]]]],
+    [["roue", "roues"], "Roues", [["pneus", [TYRES]]]],
+    [["insert", "inserts"], "Inserts de pneus", [["pneus", ["Mousses et inserts"]]]],
+    [["carrosserie", "carrosseries", "autoscale"], "Carrosseries", [["carrosseries", null]]],
+    [["piece", "pieces", "piece detachee", "pieces detachees", "accessoire", "accessoires"], "Pièces et accessoires",
+      ["batteries", "carburant", "thermique", "huiles", "electrique", "radio", "pneus", "carrosseries"].map((f) => [f, null])],
+    // Mots gardés pour le filtre du texte : « lipo 3s » cherche bien « lipo »
+    [["lipo", "nimh", "ni-mh", "li-ion"], "Batteries", [["batteries", ["Batterie"]]], true, true]
+  ];
+  const VEHICLE_WORD = /\b(voitures?|buggys?|buggies|truggys?|monster|crawlers?|camions?|motos?|avions?|planeurs?|helicopteres?|helicos?|drones?|bateaux?|voiliers?|tracteurs?|pelleteuses?|engins?|rtr|rtf|kits?)\b/;
+
+  function partIntent(query) {
+    const text = ` ${CatalogService.normalizeText(query).replace(/[\u2019`]/g, "'")} `;
+    if (text.trim().length < 3) return null;
+    const build = (row, word) => ({
+      label: row[1],
+      targets: row[2].map(([family, subs]) => ({ family, subs })),
+      rest: row[4] ? text.trim() : text.replace(` ${word} `, " ").trim()
+    });
+    for (const row of PART_WORDS) {
+      const word = row[0].find((w) => text.includes(` ${w} `));
+      if (!word) continue;
+      const before = text.slice(0, text.indexOf(` ${word} `) + 1);
+      if (/^roues?$/.test(word) && /roues? (motrices|directrices)/.test(text)) return null;
+      // « voiture avec batterie », « camion télécommande » : c'est le véhicule qu'on cherche
+      if (VEHICLE_WORD.test(before) && (row[3] || /\b(avec|sans|et)\b/.test(before))) return null;
+      // « moteur brushless 1/10 » : « brushless » reste dans la recherche et écarte les moteurs thermiques
+      if (/^moteurs?$/.test(word) && /\b(brushless|brushed|charbons?|\d+ ?kv|540|550)\b/.test(text)) {
+        return { label: "Moteurs électriques", targets: [{ family: "electrique", subs: ["Moteur", "Ensemble moteur + variateur"] }], rest: text.replace(` ${word} `, " ").trim() };
+      }
+      return build(row, word);
+    }
+    // Mot encore en cours de frappe : « batt », « carros »
+    const typed = text.trim();
+    if (typed.length >= 4 && !typed.includes(" ")) {
+      for (const row of PART_WORDS) {
+        const word = row[0].find((w) => w.length > typed.length && w.startsWith(typed) && !w.includes(" "));
+        if (word) return Object.assign(build(row, typed), { partial: true });
+      }
+    }
+    return null;
+  }
+
+  // Le code des pièces n'est chargé que lorsqu'on en cherche une
+  let piecesScript = null;
+  function loadPiecesScript() {
+    if (piecesScript) return piecesScript;
+    piecesScript = new Promise((resolve, reject) => {
+      if (window.RcPieces) { resolve(); return; }
+      const s = document.createElement("script");
+      s.src = `${BASE_HREF}rc-pieces.js?v=1`;
+      s.onload = () => { if (window.RcPieces) window.RcPieces.onChange(renderAll); resolve(); };
+      s.onerror = () => { piecesScript = null; s.remove(); reject(new Error("rc-pieces.js")); };
+      document.head.appendChild(s);
+    });
+    return piecesScript;
+  }
+
+  // Pièces montrées à la place des véhicules ? Le lien au-dessus des résultats inverse le choix.
+  function homeWantsParts() {
+    if (state.homeMode !== "auto") return state.homeMode === "parts";
+    const intent = partIntent(state.homeSearch);
+    return Boolean(intent) && !(intent.partial && state.homeSearch.trim().length < 5 && countVehicles(state.homeSearch) > 0);
+  }
+
+  function homeCriteria(search) {
+    return {
+      category: "ALL", terreSub: "ALL", airSub: "ALL", dealsOnly: false, favoritesOnly: false, favorites: [], search,
+      style: "ALL", brand: "ALL", budget: "ALL", shop: "ALL", motor: "ALL", speedMin: 0, drive: "ALL", scale: "ALL", fpv: "ALL", autonomyMin: 0,
+      inStockOnly: false, batteryIncluded: false, chargerIncluded: false, waterproofOnly: false, sort: "relevance"
+    };
+  }
+  function countVehicles(search) {
+    return SearchEngine.filterAndSort(state.models, homeCriteria(search)).length;
+  }
+
+  // Remplit la zone de résultats de l'accueil, pièces ou véhicules
+  function paintHomeResults({ title, count, items, total, unit, empty, switchHtml, dateText }) {
+    const set = (id, txt) => { const el = document.getElementById(id); if (el && el.textContent !== txt) el.textContent = txt; };
+    set("home-search-results-title", title);
+    set("home-search-results-count", count);
+    const line = document.getElementById("home-search-switch");
+    if (line && line._rcHtml !== switchHtml) { line.innerHTML = switchHtml; line._rcHtml = switchHtml; }
+    const grid = document.getElementById("home-search-results-grid");
+    if (grid) grid.innerHTML = items;
+    const more = document.getElementById("home-search-more");
+    const shown = Math.min(total, state.homeShown);
+    if (more) {
+      more.innerHTML = shown < total
+        ? `<div class="ed-more"><p>${shown} ${unit}s affiché${unit === "pièce" ? "e" : ""}s sur ${formatCount(total)}</p><button type="button" data-home-more class="ed-more-btn">Voir plus de ${unit}s</button></div>`
+        : "";
+    }
+    const emptyEl = document.getElementById("home-search-empty");
+    if (emptyEl) {
+      emptyEl.classList.toggle("hidden", !empty);
+      if (empty) emptyEl.querySelectorAll("p").forEach((p, i) => { p.textContent = empty[i]; });
+    }
+    if (dateText) {
+      const pill = document.querySelector("#home-catalog-date .ed-price-freshness-text");
+      if (pill) pill.textContent = dateText;
+    }
+  }
+
+  function renderHomeResults() {
+    const query = state.homeSearch.trim();
+    const asked = `« ${escapeHtml(query)} »`;
+    const partsUrl = `${BASE_HREF}pieces-rc.html?q=${encodeURIComponent(query)}`;
+    if (homeWantsParts()) {
+      if (!window.RcPieces) {
+        loadPiecesScript().then(renderAll, () => { state.homeMode = "vehicles"; renderAll(); });
+        paintHomeResults({ title: "Pièces et accessoires", count: "Chargement...", items: "", total: 0, unit: "pièce", switchHtml: "" });
+        return;
+      }
+      const found = window.RcPieces.search(query);
+      const waiting = found.loading && found.items.length === 0;
+      paintHomeResults({
+        title: found.label,
+        count: waiting ? "Chargement..." : `${formatCount(found.items.length)} pièce${found.items.length > 1 ? "s" : ""}${found.loading ? "…" : ""}`,
+        items: waiting ? window.RcPieces.skeleton(4) : found.items.slice(0, state.homeShown).map(window.RcPieces.card).join(""),
+        total: found.items.length,
+        unit: "pièce",
+        empty: waiting || found.loading || found.items.length ? null
+          : found.failed ? ["Les pièces sont momentanément indisponibles", "Connexion au serveur impossible pour le moment. Réessayez dans quelques instants."]
+            : ["Aucune pièce trouvée pour cette recherche", "Essayez avec un mot plus court, une marque ou une référence."],
+        switchHtml: `<a href="${escapeHtml(partsUrl)}">Ouvrir dans la page Pièces et accessoires</a><span aria-hidden="true"> · </span><button type="button" data-home-mode="vehicles">Voir plutôt les véhicules pour ${asked}</button>`,
+        dateText: found.updatedAt ? `Dernière mise à jour des prix : ${formatDateTimeFr(found.updatedAt)}` : null
+      });
+      return;
+    }
+    const matches = SearchEngine.filterAndSort(state.models, homeCriteria(query));
+    paintHomeResults({
+      title: "Résultats de recherche",
+      count: state.isLoading ? "Chargement..." : `${formatCount(matches.length)} modèle${matches.length > 1 ? "s" : ""}`,
+      items: matches.slice(0, state.homeShown).map(renderModelCard).join(""),
+      total: matches.length,
+      unit: "modèle",
+      empty: matches.length || state.isLoading ? null : ["Aucun modèle trouvé pour cette recherche", "Essayez avec un autre nom de marque, une référence ou un mot-clé plus court."],
+      switchHtml: `Vous cherchez une pièce ? <button type="button" data-home-mode="parts">Chercher ${asked} dans les pièces</button>`
+    });
   }
 
   function renderHome() {
@@ -2991,52 +3223,7 @@
       if (categoriesGrid) categoriesGrid.classList.add("hidden");
       if (dealsSection) dealsSection.classList.add("hidden");
 
-      const matches = SearchEngine.filterAndSort(state.models, {
-        category: "ALL",
-        terreSub: "ALL",
-        airSub: "ALL",
-        dealsOnly: false,
-        favoritesOnly: false,
-        favorites: [],
-        search: state.homeSearch,
-        style: "ALL",
-        brand: "ALL",
-        budget: "ALL",
-        shop: "ALL",
-        motor: "ALL",
-        speedMin: 0,
-        drive: "ALL",
-        scale: "ALL",
-        fpv: "ALL",
-        autonomyMin: 0,
-        inStockOnly: false,
-        batteryIncluded: false,
-        chargerIncluded: false,
-        partsOnly: false,
-        waterproofOnly: false,
-        sort: "relevance"
-      });
-
-      const countEl = document.getElementById("home-search-results-count");
-      const gridEl = document.getElementById("home-search-results-grid");
-      const emptyEl = document.getElementById("home-search-empty");
-      if (countEl) countEl.textContent = `${formatCount(matches.length)} modèle${matches.length > 1 ? "s" : ""}`;
-
-      const moreEl = document.getElementById("home-search-more");
-      if (moreEl) {
-        const shown = Math.min(matches.length, state.homeShown);
-        moreEl.innerHTML = shown < matches.length
-          ? `<div class="ed-more"><p>${shown} modèles affichés sur ${formatCount(matches.length)}</p><button type="button" data-home-more class="ed-more-btn">Voir plus de modèles</button></div>`
-          : "";
-      }
-
-      if (matches.length === 0) {
-        if (gridEl) gridEl.innerHTML = "";
-        if (emptyEl) emptyEl.classList.remove("hidden");
-      } else {
-        if (emptyEl) emptyEl.classList.add("hidden");
-        if (gridEl) gridEl.innerHTML = matches.slice(0, state.homeShown).map(renderModelCard).join("");
-      }
+      renderHomeResults();
     } else {
       if (resultsSection) resultsSection.classList.add("hidden");
       if (categoriesGrid) categoriesGrid.classList.remove("hidden");
@@ -3222,7 +3409,6 @@
     state.inStockOnly = false;
     state.batteryIncluded = false;
     state.chargerIncluded = false;
-    state.partsOnly = false;
     state.readyOnly = false;
     state.kitOnly = false;
     state.waterproofOnly = false;
@@ -3243,7 +3429,7 @@
   // Filtres gardés dans l'adresse : la page se recharge, se partage et se retrouve avec « Retour »
   const URL_TEXT = { q: "search", type: "style", marque: "brand", budget: "budget", echelle: "scale", boutique: "shop", moteur: "motor", fpv: "fpv", tri: "sort" };
   const URL_NUMBER = { vitesse: "speedMin", autonomie: "autonomyMin", lot: "currentPage" };
-  const URL_FLAG = { ready: "readyOnly", kit: "kitOnly", stock: "inStockOnly", batterie: "batteryIncluded", chargeur: "chargerIncluded", pieces: "partsOnly", favoris: "favoritesOnly" };
+  const URL_FLAG = { ready: "readyOnly", kit: "kitOnly", stock: "inStockOnly", batterie: "batteryIncluded", chargeur: "chargerIncluded", favoris: "favoritesOnly" };
   const URL_DEFAULTS = { search: "", sort: "relevance", speedMin: 0, autonomyMin: 0, currentPage: 1 };
   const URL_ALLOWED = {
     budget: () => BUDGET_LABELS.map((b) => b[0]),
@@ -3260,8 +3446,11 @@
         return;
       }
       Object.keys(URL_TEXT).forEach((p) => {
-        const v = (qp.get(p) || "").slice(0, 100);
-        if (v && (!URL_ALLOWED[p] || URL_ALLOWED[p]().includes(v))) state[URL_TEXT[p]] = v;
+        const v = (qp.get(p) || "").slice(0, MULTI_FILTERS[URL_TEXT[p]] ? 1000 : 100);
+        if (!v) return;
+        const parts = MULTI_FILTERS[URL_TEXT[p]] ? v.split("|").filter(Boolean) : [v];
+        const valid = URL_ALLOWED[p] ? parts.filter((x) => URL_ALLOWED[p]().includes(x)) : parts;
+        if (valid.length > 0) state[URL_TEXT[p]] = Array.from(new Set(valid)).join("|");
       });
       Object.keys(URL_NUMBER).forEach((p) => {
         const n = parseInt(qp.get(p), 10);
@@ -3461,7 +3650,11 @@
       </div>
     `;
     renderCategoryTiles();
+    mountOverlays();
+  }
 
+  // Fiche détail, comparaison, boutiques et informations : communes aux catégories et aux pièces
+  function mountOverlays() {
     if (!document.getElementById("detail-drawer-modal")) {
       const overlays = document.createElement("div");
       overlays.innerHTML = `
@@ -3511,7 +3704,7 @@
               <button id="shops-close-btn" type="button" class="ed-btn w-8 h-8 inline-flex items-center justify-center text-sm" aria-label="Fermer">✕</button>
             </div>
             <p class="text-sm ed-muted mt-3 mb-4">
-              Les offres sont relevées automatiquement chaque nuit auprès de boutiques spécialisées en France, puis triées par type : prêt à l'emploi, kit à monter, pièce ou carrosserie seule.
+              Les offres sont relevées automatiquement chaque nuit auprès de boutiques spécialisées en France, puis triées par type : véhicule prêt à l'emploi, kit à monter, ou pièce sur sa page dédiée.
             </p>
             <div id="shops-modal-list" class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]"></div>
           </div>
@@ -3563,6 +3756,7 @@
 
     const clearHomeSearch = () => {
       state.homeSearch = "";
+      state.homeMode = "auto";
       state.homeShown = 24;
       homeSearchInputs.forEach((inp) => { inp.value = ""; });
       renderAll();
@@ -3579,6 +3773,7 @@
     homeSearchInputs.forEach((inp) => {
       inp.addEventListener("input", () => {
         state.homeSearch = inp.value;
+        state.homeMode = "auto";
         state.homeShown = 24;
         renderAll();
       });
@@ -3691,12 +3886,16 @@
       });
     };
 
-    bindSelect("filter-style", "style");
-    bindSelect("filter-brand", "brand");
-    bindSelect("filter-budget", "budget");
-    bindSelect("filter-scale", "scale");
-    bindSelect("filter-shop", "shop");
-    bindSelect("filter-motor", "motor");
+    const filtersAside = document.getElementById("filters-sidebar");
+    if (filtersAside) {
+      filtersAside.addEventListener("change", (e) => {
+        const key = e.target.getAttribute("data-ms-key");
+        if (!key) return;
+        toggleChoices(key, [e.target.value]);
+        state.currentPage = 1;
+        renderAll();
+      });
+    }
     bindSelect("filter-speed", "speedMin", true);
     bindSelect("filter-fpv", "fpv");
     bindSelect("filter-autonomy", "autonomyMin", true);
@@ -3705,9 +3904,9 @@
     bindCheckbox("filter-stock", "inStockOnly");
     bindCheckbox("filter-battery", "batteryIncluded");
     bindCheckbox("filter-charger", "chargerIncluded");
-    bindCheckbox("filter-parts-only", "partsOnly");
 
     document.addEventListener("click", (e) => {
+      if (!e.target.closest(".ed-ms")) openMultiFilter(null);
       if (e.target.closest("[data-demo-disabled]")) {
         e.preventDefault();
         e.stopPropagation();
@@ -3742,7 +3941,15 @@
       const clearChipBtn = e.target.closest("[data-clear-filter]");
       if (clearChipBtn) {
         e.preventDefault();
-        clearSingleFilter(clearChipBtn.getAttribute("data-clear-filter"));
+        clearSingleFilter(clearChipBtn.getAttribute("data-clear-filter"), clearChipBtn.getAttribute("data-clear-value"));
+        return;
+      }
+
+      const modeBtn = e.target.closest("[data-home-mode]");
+      if (modeBtn) {
+        state.homeMode = modeBtn.getAttribute("data-home-mode");
+        state.homeShown = 24;
+        renderAll();
         return;
       }
 
@@ -3752,7 +3959,7 @@
         const before = homeGrid ? homeGrid.children.length : 0;
         state.homeShown += 24;
         renderAll();
-        const next = homeGrid && homeGrid.children[before] && homeGrid.children[before].querySelector('[data-action="open-details"]');
+        const next = homeGrid && homeGrid.children[before] && homeGrid.children[before].querySelector('[data-action="open-details"], [data-piece-open]');
         if (next) next.focus({ preventScroll: true });
         return;
       }
@@ -3768,10 +3975,15 @@
         return;
       }
 
+      const multiBtn = e.target.closest("[data-ms-toggle]");
+      if (multiBtn) {
+        openMultiFilter(multiBtn.getAttribute("aria-expanded") === "true" ? null : multiBtn.getAttribute("data-ms-toggle"));
+        return;
+      }
+
       const tileBtn = e.target.closest("[data-tile-style]");
       if (tileBtn) {
-        const value = tileBtn.getAttribute("data-tile-style");
-        state.style = state.style === value ? "ALL" : value;
+        toggleChoices("style", tileBtn.getAttribute("data-tile-style").split("|"));
         state.currentPage = 1;
         renderAll();
         return;
@@ -3900,13 +4112,21 @@
     }
 
     document.addEventListener("keydown", (e) => {
+      const openList = e.key === "Escape" && document.querySelector('[data-ms-toggle][aria-expanded="true"]');
+      if (openList) {
+        e.preventDefault();
+        openMultiFilter(null);
+        openList.focus({ preventScroll: true });
+        return;
+      }
       const openModal = [detailModal, compareModal, shopsModal, infoModal]
         .find((modal) => modal && !modal.classList.contains("hidden"))
-        || document.querySelector("#filters-sidebar.is-open");
+        || document.querySelector(".ed-flt.is-open");
       if (!openModal) return;
       if (e.key === "Escape") {
         e.preventDefault();
         if (openModal.id === "filters-sidebar") setFiltersOpen(false);
+        else if (openModal.id === "pieces-filters") window.RcPieces.closePanel();
         else closeModal(openModal.id);
         return;
       }
@@ -3930,6 +4150,24 @@
   }
 
   async function init() {
+    window.RcRadar = {
+      escapeHtml, formatPrice, formatCount, formatDateTimeFr, buildOutboundLink, showModalDialog, patchGrid, partIntent, ConfigStore,
+      normalizeText: (t) => CatalogService.normalizeText(t),
+      searchKeys: (t) => CatalogService.searchKeys(t),
+      matchesToken: (m, t, n) => SearchEngine.matchesToken(m, t, n)
+    };
+    // Page des pièces : pas de catalogue de véhicules à charger, rc-pieces.js fait le reste
+    if (IS_PARTS_PAGE) {
+      mountOverlays();
+      bindEvents();
+      refreshShopCountLabels();
+      openInfoFromHash();
+      loadPiecesScript().catch(() => {
+        const box = document.getElementById("pieces-mount");
+        if (box) box.innerHTML = '<p class="ed-surface py-12 px-6 text-center">Les pièces sont momentanément indisponibles. Rechargez la page dans quelques instants.</p>';
+      });
+      return;
+    }
     if (IS_CATEGORY_PAGE) {
       const meta = CATEGORY_META[INITIAL_CATEGORY_KEY] || CATEGORY_META.all;
       state.view = "universe";
@@ -3942,7 +4180,7 @@
       mountFiltersPanel();
       populateFilters();
       readUrlState();
-      if (state.readyOnly || state.kitOnly || state.partsOnly || state.batteryIncluded || state.chargerIncluded || state.motor !== "ALL"
+      if (state.brand !== "ALL" || state.batteryIncluded || state.chargerIncluded || state.motor !== "ALL"
         || state.shop !== "ALL" || state.fpv !== "ALL" || state.speedMin > 0 || state.autonomyMin > 0) setMoreFilters(true);
       syncFilterControlsFromState();
     } else {

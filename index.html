@@ -8,13 +8,13 @@
   <link rel="canonical" href="https://rc-radar.github.io/rc-radar/" />
   <meta property="og:url" content="https://rc-radar.github.io/rc-radar/" />
   <meta property="og:site_name" content="RC Radar" />
-  <meta property="og:image" content="https://rc-radar.github.io/rc-radar/apercu.jpg" />
+  <meta property="og:image" content="https://rc-radar.github.io/rc-radar/partage.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="RC Radar, comparateur de prix du modélisme RC" />
+  <meta property="og:image:alt" content="Logo RC Radar" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RC Radar — Comparateur de prix modélisme RC" />
-  <meta name="twitter:image" content="https://rc-radar.github.io/rc-radar/apercu.jpg" />
+  <meta name="twitter:image" content="https://rc-radar.github.io/rc-radar/partage.png" />
   <meta name="description" content="Comparez les offres de voitures, drones, avions, bateaux et autres modèles radiocommandés chez des boutiques spécialisées." />
   <meta property="og:title" content="RC Radar — Comparateur de prix modélisme RC" />
   <meta property="og:description" content="Comparez les offres de modélisme radiocommandé chez des boutiques spécialisées." />
@@ -41,7 +41,7 @@
   </script>
 
   <link rel="preload" as="image" href="accueil.webp" media="(min-width: 768px)" fetchpriority="high" />
-  <link rel="stylesheet" href="rc-radar.css?v=13" />
+  <link rel="stylesheet" href="rc-radar.css?v=15" />
 </head>
 <body class="is-home">
 
@@ -106,7 +106,7 @@
         <div class="ed-hero-photo" aria-hidden="true"></div>
         <h1 class="ed-hero-title">Tous les prix du<br /> modélisme RC,<br /> sur un seul radar.</h1>
         <form id="home-search-form" data-home-search-form role="search" aria-label="Rechercher un modèle RC" class="ed-hero-search">
-          <input id="home-search-input" data-home-search-input type="search" autocomplete="off" placeholder="Rechercher un modèle, une marque..." aria-label="Rechercher un modèle RC" />
+          <input id="home-search-input" data-home-search-input type="search" autocomplete="off" placeholder="Un modèle, une marque, une pièce..." aria-label="Rechercher un modèle RC" />
           <button id="home-clear-search-btn" data-home-search-clear type="button" class="hidden ed-hero-clear items-center justify-center" aria-label="Effacer la recherche">✕</button>
           <button type="submit" class="ed-hero-submit" aria-label="Lancer la recherche">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></svg>
@@ -148,7 +148,7 @@
               <circle cx="11" cy="11" r="7.5" />
               <path d="M20.5 20.5L16.2 16.2" stroke-linecap="round" />
             </svg>
-            <input id="home-search-input-m" data-home-search-input type="search" autocomplete="off" placeholder="Rechercher un modèle, une marque..." aria-label="Rechercher un modèle RC" class="ed-control ed-search-m w-full h-14 pr-9" />
+            <input id="home-search-input-m" data-home-search-input type="search" autocomplete="off" placeholder="Un modèle, une marque, une pièce..." aria-label="Rechercher un modèle RC" class="ed-control ed-search-m w-full h-14 pr-9" />
             <button id="home-clear-search-btn-m" data-home-search-clear type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center rounded-[5px] ed-muted hover:opacity-80 text-base" aria-label="Effacer la recherche">✕</button>
           </div>
         </form>
@@ -166,6 +166,8 @@
           </button>
         </div>
         <p id="home-catalog-date" class="hidden ed-price-freshness-pill"><span class="ed-price-freshness-dot" aria-hidden="true"></span><span class="ed-price-freshness-text"></span></p>
+
+        <p id="home-search-switch"></p>
 
         <div id="home-search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-stretch"></div>
         <div id="home-search-more"></div>
@@ -320,6 +322,8 @@
         </a>
       </div>
 
+      <p class="ed-parts-line">Batterie, chargeur, moteur, carrosserie ? <a href="pieces-rc.html">Voir les pièces et accessoires</a></p>
+
       <!-- PLEIN GAZ SUR LES PRIX : meilleures promos du jour (modèles complets, pièces exclues) -->
       <section id="home-daily-deals-section" class="ed-gaz" aria-labelledby="home-deals-title">
         <div class="ed-gaz-head">
@@ -353,6 +357,7 @@
         <li><a href="bateaux-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Bateaux RC</a></li>
         <li><a href="helicopteres-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Hélicoptères RC</a></li>
         <li><a href="engins-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Engins de chantier RC</a></li>
+        <li><a href="pieces-rc.html" class="hover:text-[var(--text-primary)] hover:underline underline-offset-2">Pièces et accessoires</a></li>
       </ul>
     </nav>
     <div class="w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4 flex-wrap text-xs ed-dim">
@@ -422,7 +427,7 @@
         <button id="shops-close-btn" type="button" class="ed-btn w-8 h-8 inline-flex items-center justify-center text-sm" aria-label="Fermer">✕</button>
       </div>
       <p class="text-sm ed-muted mt-3 mb-4">
-        Les offres sont relevées automatiquement chaque nuit auprès de boutiques spécialisées en France, puis triées par type : prêt à l'emploi, kit à monter, pièce ou carrosserie seule.
+        Les offres sont relevées automatiquement chaque nuit auprès de boutiques spécialisées en France, puis triées par type : véhicule prêt à l'emploi, kit à monter, ou pièce sur sa page dédiée.
       </p>
       <div id="shops-modal-list" class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]"></div>
     </div>
@@ -448,6 +453,6 @@
   <!-- NOTIFICATION DISCRÈTE -->
   <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 ed-surface px-4 py-2.5 text-sm font-medium"></div>
 
-  <script src="rc-radar.js?v=13" defer></script>
+  <script src="rc-radar.js?v=15" defer></script>
 </body>
 </html>
