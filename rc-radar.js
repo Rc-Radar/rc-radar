@@ -562,12 +562,19 @@
       if (category === "Eau") return CatalogService.fixBoatStyle(t, style);
       if (category === "Air") {
         const sub = SearchEngine.classifyAirSub(m);
-        if (sub === "drone") return "Drone / FPV";
+        if (sub === "drone") return CatalogService.droneStyle(t);
         if (sub === "helicoptere") return "Hélicoptère";
         return CatalogService.fixPlaneStyle(t, /^(avion|planeur)/i.test(style || "") ? style : "Avion");
       }
       const sub = SearchEngine.computeTerreSub(m);
       return sub === "voiture" ? CatalogService.fixCarStyle(t, style) : CatalogService.fixTruckStyle(t, style, sub);
+    },
+    // Trois familles de drones, lues dans le nom du modèle (« drone » reste dans chaque nom : classifyAirSub s'en sert)
+    droneStyle(t) {
+      // Pilotage en immersion : Avata, modèles vendus avec lunettes, marques de racers et de whoops
+      if (/\b(avata|lunettes|goggles|racer|\w*whoops?|betafpv|cetus|iflight|nazgul|geprc|emax|tinyhawk|foxeer|diatone|flywoo|happymodel|mobula\w*)\b/.test(t)) return "Drone FPV";
+      if (/\b(dji|mavic|autel|hubsan|fimi|potensic)\b/.test(t)) return "Drone photo / vidéo";
+      return "Drone loisir";
     },
     fixBoatStyle(t, style) {
       if (/\b(voilier|dragon rc|dragon 1\/12|polar ship fram|colin archer)\b/.test(t)) return "Voilier";
@@ -860,7 +867,8 @@
           const brand = this.brandOf(m);
           const searchIndex = this.normalizeText([
             m.brand, brand, m.model, m.sku, CatalogService.fixStyle(m), m.motor, m.scale, m.category,
-            offers.map((o) => o.shop).join(" ")
+            offers.map((o) => o.shop).join(" "),
+            this.fixCategory(m) === "Air" && SearchEngine.classifyAirSub(m) === "drone" ? "Drone / FPV" : null
           ].filter(Boolean).join(" "));
 
           const rawRange = m.range_m ?? m.radio_range_m ?? m.portee_m ?? m.portee_radio ?? null;
@@ -1168,6 +1176,12 @@
 
   function countShops(offers) {
     return new Set((offers || []).map((o) => o.shop)).size;
+  }
+
+  // Coloris connus d'une fiche, toutes boutiques réunies (« vert » et « verte » comptent pour un)
+  function countColors(offers) {
+    const same = { verte: "vert", noire: "noir", grise: "gris", blanche: "blanc", violette: "violet", fushia: "fuchsia" };
+    return new Set((offers || []).map((o) => o.variant).filter(Boolean).map((c) => same[c] || c)).size;
   }
 
   const NO_VALUE = "__AUCUN__"; // option « Non précisé » d'un filtre
@@ -1645,11 +1659,12 @@
     const shops = countShops(m.offers);
     // Une promo en rupture n'est plus une promo : prix neutre
     const isPromo = best.hasDiscount && best.in_stock !== false;
-    const subInfoText = isPromo
+    const colors = countColors(m.offers);
+    const subInfoText = (isPromo
       ? `Économie : ${formatPrice(best.savingsEur)} · ${shops > 1 ? `${shops} boutiques` : best.shop}`
       : shops > 1
         ? `${shops} boutiques comparées`
-        : best.shop;
+        : best.shop) + (colors > 1 ? ` · ${colors} coloris` : "");
 
     return `
       <article class="ed-surface h-full overflow-hidden flex flex-col cursor-pointer transition-all hover:border-[var(--border-strong)] hover:shadow-md ${isDetailsOpen ? "ring-2 ring-[var(--text-primary)]" : ""}" data-model-id="${escapeHtml(m.id)}">
@@ -1670,7 +1685,7 @@
               ${stockBadge}
             </div>
             ${isPromo ? `<div class="text-sm ed-dim line-through leading-tight">${escapeHtml(formatPrice(best.old_price_eur))}</div>` : ""}
-            <div class="text-xs ${isPromo ? "ed-saving" : "ed-muted"} leading-snug truncate pt-0.5">${escapeHtml(subInfoText)}</div>
+            <div class="text-xs ${isPromo ? "ed-saving" : "ed-muted"} leading-snug ${colors > 1 ? "" : "truncate "}pt-0.5">${escapeHtml(subInfoText)}</div>
           </div>
 
           <div class="pt-3 mt-auto border-t border-[var(--border)] flex flex-col gap-1">
@@ -1751,7 +1766,7 @@
 
     const best = m.offers[0];
     const isDrone = m.category === "Air" && SearchEngine.classifyAirSub(m) === "drone";
-    const isFpvDrone = isDrone && (m.fpv === true || /\bfpv\b/i.test(`${m.style || ""} ${m.model || ""} ${m.video_quality || ""}`));
+
 
     const formatRangeDisplay = (meters) => {
       if (typeof meters !== "number" || !Number.isFinite(meters) || meters <= 0) {
@@ -1774,7 +1789,7 @@
       ["Vitesse annoncée", m.speed_claim_kmh ? `${m.speed_claim_kmh} km/h${m.speed_condition ? " (" + m.speed_condition + ")" : ""}` : null],
       ["Autonomie", m.autonomy_min ? `${m.autonomy_min} min` : null],
       ...(isDrone ? [["Portée radio", formatRangeDisplay(m.range_m)]] : []),
-      ...(isFpvDrone ? [["Qualité vidéo annoncée", m.video_quality || "Non renseignée"]] : []),
+      ...(isDrone ? [["Qualité vidéo annoncée", m.video_quality || "Non renseignée"]] : []),
       ["Batterie compatible", m.battery_type],
       ["Étanche", m.waterproof === true ? "Oui (Waterproof)" : m.waterproof === false ? "Non" : null],
       ["Niveau conseillé", m.level]
@@ -2142,6 +2157,11 @@
       { label: "Camion de course", styles: "Camion de course", img: "tuile-camion-course.webp", tint: "#E3D2BC" },
       { label: "Crawler", styles: "Crawler", img: "tuile-camion-crawler.webp", tint: "#CFE0B4" },
       { label: "Routier / Benne", styles: "Routier / Benne|Camion benne", img: "tuile-camion-routier.webp", tint: "#FBE08A" }
+    ],
+    drone: [
+      { label: "FPV", styles: "Drone FPV", img: "tuile-drone-fpv.webp", tint: "#F8C9BB", place: "center" },
+      { label: "Photo / Vidéo", styles: "Drone photo / vidéo", img: "tuile-drone-photo.webp", tint: "#BBD9F2", place: "center" },
+      { label: "Loisir", styles: "Drone loisir", img: "tuile-drone-loisir.webp", tint: "#FBE08A", place: "center" }
     ]
   };
 
@@ -2202,10 +2222,11 @@
         sel._rcHtml = html;
       }
       sel.value = state[key];
+      if (sel.selectedIndex === -1) sel.value = "ALL";
     };
     const same = (list) => list.map((v) => [v, v]);
-    const styles = same(facetValues.style);
-    if (state.style.indexOf("|") !== -1) styles.unshift([state.style, styleChoiceLabel(state.style)]);
+    // Un style par ligne : les familles doubles (« Monster Truck / Truggy ») ne sont que dans les cases de couleur
+    const styles = facetValues.style.map((v) => [v, styleChoiceLabel(v)]);
 
     fill("filter-budget", "budget", "Tous les prix", BUDGET_LABELS, (_m, offers) =>
       BUDGET_LABELS.map((b) => b[0]).filter((b) => offers.some((o) => SearchEngine.matchesBudget(o, b))), false);
@@ -2345,15 +2366,31 @@
 
     const selected = state.compareIds.map((id) => state.models.find((m) => m.id === id)).filter(Boolean);
 
-    // La barre n'apparaît qu'une fois un premier modèle choisi
-    bar.classList.toggle("hidden", selected.length === 0);
+    // La barre n'apparaît qu'une fois un premier modèle comparé ou mis en favori
+    const favCount = countSavedFavorites();
+    const isOpen = selected.length > 0 || favCount > 0;
+    bar.classList.toggle("hidden", !isOpen);
+    bar.classList.toggle("is-fav-only", favCount > 0 && selected.length === 0);
+    bar.classList.toggle("is-both", favCount > 0 && selected.length > 0);
+    document.body.classList.toggle("ed-has-bar", isOpen);
+    const favBtn = document.getElementById("favorites-toggle-btn");
+    if (favBtn) {
+      const label = state.favoritesOnly ? "Quitter mes favoris" : "Voir mes favoris";
+      favBtn.classList.toggle("hidden", favCount === 0);
+      favBtn.setAttribute("aria-pressed", String(state.favoritesOnly));
+      favBtn.setAttribute("aria-label", `${label} (${favCount})`);
+      document.getElementById("favorites-label").textContent = label;
+      document.getElementById("favorites-count").textContent = String(favCount);
+    }
+    const actionsEl = document.getElementById("compare-bar-actions");
+    if (actionsEl) actionsEl.classList.toggle("hidden", selected.length === 0);
     countEl.textContent = String(selected.length);
     countEl.classList.toggle("hidden", selected.length < 2);
     clearBtn.classList.toggle("hidden", selected.length === 0);
     const openBtn = document.getElementById("compare-open-btn");
     if (openBtn) openBtn.disabled = selected.length < 2;
 
-    itemsEl.className = "ed-cmp-items";
+    itemsEl.className = selected.length ? "ed-cmp-items" : "hidden";
     itemsEl.innerHTML = selected.map((m) => `
       <button type="button" data-compare-remove="${escapeHtml(m.id)}" class="ed-cmp-item" aria-label="Retirer ${escapeHtml(m.model)}">
         <span>${escapeHtml(m.model)}</span><span aria-hidden="true">✕</span>
@@ -2786,7 +2823,7 @@
       clearSearchBtn.classList.toggle("flex", Boolean(state.search.trim()));
     }
 
-    setVal("filter-style", state.style);
+    setVal("filter-style", state.style.indexOf("|") === -1 ? state.style : "ALL");
     setVal("filter-brand", state.brand);
     setVal("filter-budget", state.budget);
     setVal("filter-scale", state.scale);
@@ -2859,14 +2896,6 @@
   }
 
   function renderHome() {
-    const favLink = document.getElementById("home-fav-link");
-    if (favLink) {
-      const favCount = countSavedFavorites();
-      favLink.classList.toggle("is-empty", favCount === 0);
-      const favCountEl = document.getElementById("home-fav-count");
-      if (favCountEl) favCountEl.textContent = favCount ? String(favCount) : "";
-      favLink.setAttribute("aria-label", favCount ? `Favoris (${favCount})` : "Favoris");
-    }
     updatePhraseCount();
     const catSlugs = ["voiture", "moto", "camion", "avion", "bateau", "drone", "helicoptere", "chantier"];
     for (const slug of catSlugs) {
@@ -2982,18 +3011,6 @@
   }
 
   function renderUniverse() {
-    const favBtn = document.getElementById("favorites-toggle-btn");
-    const favCountEl = document.getElementById("favorites-count");
-    if (favBtn) {
-      favBtn.classList.toggle("ed-btn-active", state.favoritesOnly);
-      favBtn.setAttribute("aria-pressed", String(state.favoritesOnly));
-    }
-    if (favCountEl) {
-      const favCount = countSavedFavorites();
-      favCountEl.textContent = String(favCount);
-      favCountEl.classList.toggle("hidden", favCount === 0);
-    }
-
     const loadingEl = document.getElementById("loading-state");
     const gridEl = document.getElementById("models-grid");
     const emptyEl = document.getElementById("empty-state");
@@ -3118,6 +3135,7 @@
     if (showUnavailable) {
       const compareBar = document.getElementById("compare-floating-bar");
       if (compareBar) compareBar.classList.add("hidden");
+      document.body.classList.remove("ed-has-bar");
       return;
     }
 
@@ -3344,7 +3362,6 @@
           <input id="search-input" type="search" autocomplete="off" placeholder="Rechercher un modèle…" aria-label="Rechercher un modèle RC" />
           <button id="clear-search-btn" type="button" class="hidden" aria-label="Effacer la recherche">✕</button>
         </div>
-        <button id="favorites-toggle-btn" type="button" class="ed-band-fav" aria-pressed="false"><span>Favoris</span> <span id="favorites-count" class="hidden">0</span></button>
       </div>`;
     const band = document.getElementById("band-search");
     if (band) band.innerHTML = searchHtml;
@@ -3390,10 +3407,11 @@
     if (!document.getElementById("detail-drawer-modal")) {
       const overlays = document.createElement("div");
       overlays.innerHTML = `
-        <aside id="compare-floating-bar" aria-label="Barre de comparaison" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[94vw]">
+        <aside id="compare-floating-bar" aria-label="Favoris et comparaison" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[94vw]">
           <div class="ed-compare-bar px-5 sm:px-6 py-3 flex items-center justify-between gap-4 sm:gap-6 min-w-[260px] sm:min-w-[460px]">
+            <button id="favorites-toggle-btn" type="button" class="ed-bar-fav hidden" aria-pressed="false"><span class="ed-bar-heart" aria-hidden="true">♥</span><span id="favorites-label" class="ed-bar-fav-txt">Voir mes favoris</span><span id="favorites-count" class="ed-bar-fav-n">0</span></button>
             <div id="compare-bar-items" class="hidden sm:flex items-center gap-2.5 flex-1"></div>
-            <div class="flex items-center gap-3.5 shrink-0 ml-auto">
+            <div id="compare-bar-actions" class="flex items-center gap-3.5 shrink-0 ml-auto">
               <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-none inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
                 <span>Comparer</span>
                 <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#1D4ED8] rounded-[5px] font-bold leading-none">0</span>
@@ -3544,14 +3562,28 @@
       if (wide.addEventListener) wide.addEventListener("change", (e) => { if (e.matches) setFiltersOpen(false); });
     }
 
+    // Page ressortie telle quelle par « Retour » : on relit les cœurs et la comparaison faits entre-temps
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      state.favorites = ConfigStore.loadJson(ConfigStore.KEYS.FAVORITES, []);
+      state.compareIds = ConfigStore.loadJson(ConfigStore.KEYS.COMPARE, []);
+      renderAll();
+    });
+
     const favToggleBtn = document.getElementById("favorites-toggle-btn");
     if (favToggleBtn) {
       favToggleBtn.addEventListener("click", () => {
+        // Depuis l'accueil, les favoris s'ouvrent dans le catalogue complet
+        if (!IS_CATEGORY_PAGE) {
+          window.location.href = `${BASE_HREF}${CATEGORY_PAGES.all}?favoris=1`;
+          return;
+        }
         const show = !state.favoritesOnly;
         resetFilters(true);
         state.favoritesOnly = show;
         populateFilters();
         renderAll();
+        window.scrollTo({ top: 0 });
       });
     }
 

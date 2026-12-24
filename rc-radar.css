@@ -905,13 +905,6 @@ a.ed-category-card { display: flex; text-decoration: none; color: inherit; }
 .ed-band-field input::-webkit-search-cancel-button { display: none; }
 .ed-band-field input:focus-visible { outline: 3px solid #FACC15; outline-offset: 1px; }
 .ed-band-field button { position: absolute; right: 0; top: 0; width: 44px; height: 44px; align-items: center; justify-content: center; color: #475569; }
-button.ed-band-fav {
-  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 12px; border: 1px solid #C9C9C2; border-radius: 5px;
-  background: #FFFFFF; color: #0F172A; font-size: 15px; font-weight: 600; white-space: nowrap;
-}
-button.ed-band-fav:hover { background: #F2F2EE; }
-button.ed-band-fav[aria-pressed="true"] { background: #FACC15; border-color: #FACC15; color: #0F172A; }
-button.ed-band-fav:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
 @media (min-width: 640px) { .ed-band { --side: 1.5rem; } }
 @media (min-width: 768px) {
   .ed-band { margin-bottom: 0.95rem; padding-top: 1.2rem; padding-bottom: 3.2rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%); }
@@ -1076,9 +1069,6 @@ body.ed-modal-lock { overflow: hidden; }
 input.ed-search-m::placeholder { color: #64748B; opacity: 1; }
 
 /* Favoris dans l'en-tête de l'accueil */
-.ed-topbar-fav { gap: 0.4rem; }
-.ed-topbar-heart { display: none; color: #C81E2D; font-size: 1.15em; line-height: 1; }
-.ed-topbar-btn:hover .ed-topbar-heart { color: inherit; }
 
 /* L'en-tête du guide reste visible : « Accueil » est toujours à portée de clic */
 [data-rc-page="guide"] .ed-topbar { position: sticky; top: 0; z-index: 35; }
@@ -1088,9 +1078,6 @@ input.ed-search-m::placeholder { color: #64748B; opacity: 1; }
 @media (max-width: 767px) {
   a.ed-topbar-btn, button.ed-topbar-btn { min-height: 44px; }
   a.ed-btn-offer, button.ed-btn-offer { font-size: 15px; }
-  .ed-topbar-heart { display: inline; }
-  .ed-topbar-fav-txt { display: none; }
-  .ed-topbar-fav.is-empty { display: none; }
   .ed-foot-links button, .ed-foot-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
   .ed-foot-links > div { row-gap: 0; }
   .ed-guide p, .ed-guide li { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
@@ -1108,4 +1095,25 @@ input.ed-search-m::placeholder { color: #64748B; opacity: 1; }
 /* Bandeau de « Tout le catalogue » et « Tous les bons plans » : le titre ne passe pas sur le point jaune */
 @media (max-width: 767px) {
   [data-rc-category="all"] .ed-band h1, [data-rc-category="deals"] .ed-band h1 { max-width: 270px; }
+}
+
+/* Bouton « Favoris » : dans la barre du bas, seulement après un premier cœur */
+button.ed-bar-fav { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.95rem; border: 1px solid #C9C9C2; border-radius: 5px; background: #FFFFFF; color: #0F172A; font-size: 15px; font-weight: 600; white-space: nowrap; }
+button.ed-bar-fav.hidden { display: none; }
+button.ed-bar-fav:hover { background: #F2F2EE; }
+button.ed-bar-fav[aria-pressed="true"] { background: #FACC15; border-color: #FACC15; }
+button.ed-bar-fav:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.ed-bar-heart { color: #C81E2D; font-size: 1.15em; line-height: 1; }
+.ed-bar-fav-n { min-width: 1.5rem; padding: 0.15rem 0.35rem; border-radius: 5px; background: #0F172A; color: #FFFFFF; font-size: 12px; line-height: 1.2; text-align: center; }
+#compare-floating-bar.is-fav-only { left: 50%; right: auto; transform: translateX(-50%); }
+#compare-floating-bar.is-fav-only .ed-compare-bar { min-width: 0; padding: 8px; }
+/* Le bas de page et les messages restent lisibles au-dessus de la barre */
+body.ed-has-bar { padding-bottom: 92px; }
+body.ed-has-bar #toast-banner { bottom: 104px; }
+@media (max-width: 767px) {
+  #compare-floating-bar.is-both .ed-bar-fav-txt { display: none; }
+  #compare-floating-bar.is-both button.ed-bar-fav { padding: 0 0.7rem; }
+}
+@media (max-width: 479px) {
+  #compare-floating-bar.is-both .ed-cmp-hint { font-size: 12px; white-space: normal; line-height: 1.25; }
 }

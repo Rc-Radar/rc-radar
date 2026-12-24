@@ -41,7 +41,7 @@
   </script>
 
   <link rel="preload" as="image" href="accueil.webp" media="(min-width: 768px)" fetchpriority="high" />
-  <link rel="stylesheet" href="rc-radar.css?v=12" />
+  <link rel="stylesheet" href="rc-radar.css?v=13" />
 </head>
 <body class="is-home">
 
@@ -58,7 +58,6 @@
       </a>
       <span class="ed-topbar-title font-display font-bold tracking-tight leading-none">Comparateur modélisme RC</span>
       <div class="ed-topbar-actions ml-auto flex items-center gap-2 shrink-0">
-        <a id="home-fav-link" href="catalogue-rc.html?favoris=1" aria-label="Favoris" class="ed-topbar-btn ed-topbar-fav is-empty"><span class="ed-topbar-heart" aria-hidden="true">♥</span><span class="ed-topbar-fav-txt">Favoris</span><span id="home-fav-count"></span></a>
         <a href="guide-choisir-vehicule-rc.html" class="ed-topbar-btn">Guide<span class="ed-topbar-more"> d'achat</span></a>
         <button id="header-about-btn" type="button" class="ed-topbar-btn">À propos</button>
       </div>
@@ -373,10 +372,11 @@
   </footer>
 
   <!-- BANDE FLOTTANTE COMPARATEUR -->
-  <aside id="compare-floating-bar" aria-label="Barre de comparaison" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[94vw]">
+  <aside id="compare-floating-bar" aria-label="Favoris et comparaison" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[94vw]">
     <div class="ed-compare-bar px-5 sm:px-6 py-3 flex items-center justify-between gap-4 sm:gap-6 min-w-[260px] sm:min-w-[460px]">
+      <button id="favorites-toggle-btn" type="button" class="ed-bar-fav hidden" aria-pressed="false"><span class="ed-bar-heart" aria-hidden="true">♥</span><span id="favorites-label" class="ed-bar-fav-txt">Voir mes favoris</span><span id="favorites-count" class="ed-bar-fav-n">0</span></button>
       <div id="compare-bar-items" class="hidden sm:flex items-center gap-2.5 flex-1"></div>
-      <div class="flex items-center gap-3.5 shrink-0 ml-auto">
+      <div id="compare-bar-actions" class="flex items-center gap-3.5 shrink-0 ml-auto">
         <button id="compare-open-btn" type="button" class="ed-btn-cobalt px-6 py-2.5 text-sm sm:text-base font-semibold rounded-none inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm">
           <span>Comparer</span>
           <span id="compare-count" class="hidden px-2 py-0.5 text-xs bg-white text-[#1D4ED8] rounded-[5px] font-bold leading-none">0</span>
@@ -447,6 +447,6 @@
   <!-- NOTIFICATION DISCRÈTE -->
   <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 ed-surface px-4 py-2.5 text-sm font-medium"></div>
 
-  <script src="rc-radar.js?v=12" defer></script>
+  <script src="rc-radar.js?v=13" defer></script>
 </body>
 </html>
