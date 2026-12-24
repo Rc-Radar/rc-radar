@@ -1508,6 +1508,7 @@
     setText("footer-shop-count", phrase);
     setText("band-shop-count", phrase);
     setText("footer-shops-btn", cap);
+    if (getCatalogShopNames().size > 0) setText("info-shop-count", phrase);
     setText("shops-modal-title", `${cap} suivies`);
   }
 
@@ -1621,7 +1622,7 @@
       <a
         href="${escapeHtml(href)}"
         target="_blank"
-        rel="sponsored nofollow noopener noreferrer"
+        rel="nofollow noopener noreferrer"
         data-outbound-link="true"
         data-outbound-shop="${escapeHtml(best.shop)}"
         data-outbound-model-id="${escapeHtml(modelId || "")}"
@@ -1869,7 +1870,7 @@
                     <a
                       href="${escapeHtml(detailHref)}"
                       target="_blank"
-                      rel="sponsored nofollow noopener noreferrer"
+                      rel="nofollow noopener noreferrer"
                       data-outbound-link="true"
                       data-outbound-shop="${escapeHtml(o.shop)}"
                       data-outbound-model-id="${escapeHtml(m.id)}"
@@ -2578,7 +2579,7 @@
         <a
           href="${escapeHtml(buildOutboundLink({ shop: s.name, url: s.url }, { modelId: null, category: null, price: null, source: "boutiques" }))}"
           target="_blank"
-          rel="sponsored nofollow noopener noreferrer"
+          rel="nofollow noopener noreferrer"
           data-outbound-link="true"
           data-outbound-shop="${escapeHtml(s.name)}"
           data-outbound-model-id=""
@@ -2600,7 +2601,7 @@
     const bodyEl = document.getElementById("info-modal-body");
     if (!titleEl || !bodyEl) return;
 
-    const activeTab = type === "privacy" || type === "transparency" ? type : "mentions";
+    const activeTab = ["about", "privacy", "transparency"].includes(type) ? type : "mentions";
 
     document.querySelectorAll("[data-info-tab]").forEach((btn) => {
       const isCurrent = btn.getAttribute("data-info-tab") === activeTab;
@@ -2608,86 +2609,145 @@
       btn.setAttribute("aria-selected", String(isCurrent));
     });
 
-    if (activeTab === "mentions") {
+    if (activeTab === "about") {
+      titleEl.textContent = "À propos de RC Radar";
+      bodyEl.innerHTML = `
+        <section class="space-y-1">
+          <p>RC Radar compare les prix des véhicules radiocommandés vendus par des boutiques françaises : voitures, motos, camions, engins de chantier, avions, hélicoptères, drones et bateaux.</p>
+        </section>
+
+        <section class="space-y-1">
+          <p>L'idée est simple : trouver le bon modèle, voir qui le vend et à quel prix, puis partir chez le marchand.</p>
+        </section>
+
+        <section class="space-y-1">
+          <p>Le site est gratuit et tenu par un particulier. Il ne rapporte pas d'argent : pas de publicité, pas de lien affilié, pas de partenariat. Aucune boutique ne paie pour apparaître ou pour être mieux placée.</p>
+        </section>
+
+        <section class="space-y-1">
+          <p>Une erreur de prix, une fiche mal classée, une boutique à suggérer ? Écrivez à <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>.</p>
+        </section>
+      `;
+    } else if (activeTab === "mentions") {
       titleEl.textContent = "Mentions légales";
       bodyEl.innerHTML = `
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Éditeur du site</h3>
-          <p>RC Radar est édité à titre non professionnel, sans activité commerciale, par une personne physique qui a choisi de ne pas rendre publique son identité.</p>
-          <p>
-            Contact : <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>
-          </p>
+          <p>RC Radar est édité à titre non professionnel par un particulier, qui a choisi de ne pas rendre publique son identité.</p>
+          <p>Contact : <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a></p>
         </section>
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Hébergement</h3>
-          <p>Le site est hébergé par GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://pages.github.com" target="_blank" rel="noopener noreferrer" class="text-[#1D4ED8] underline underline-offset-2">pages.github.com</a>).</p>
-          <p>Les données de catalogue sont servies via Google Apps Script, service de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande.</p>
-        </section>
-
-        <section class="space-y-1">
-          <h3 class="font-semibold text-[var(--text-primary)]">Crédits photographiques</h3>
-          <p>Les photographies des catégories de la page d'accueil et le logo sont la propriété de l'éditeur du site. Les images des produits restent la propriété des boutiques qui les publient ; elles sont affichées depuis leurs serveurs et ne sont pas copiées par RC Radar.</p>
+          <p>GitHub, Inc. (<a href="https://pages.github.com" target="_blank" rel="noopener noreferrer" class="text-[#1D4ED8] underline underline-offset-2">GitHub Pages</a>), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+          <p>Le catalogue est fourni par Google Apps Script, service de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande.</p>
         </section>
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Nature du service</h3>
-          <p>RC Radar est un comparateur d'offres de modélisme radiocommandé (voitures, avions, hélicoptères, drones, bateaux) proposées par des boutiques françaises indépendantes. RC Radar ne vend aucun produit. La vente, le paiement, la livraison et le service après-vente relèvent uniquement de la boutique choisie.</p>
+          <p>RC Radar est un comparateur gratuit. Il ne vend rien et n'intervient pas dans les commandes. La vente, le paiement, la livraison, les garanties et le service après-vente relèvent de la boutique choisie.</p>
         </section>
 
         <section class="space-y-1">
-          <h3 class="font-semibold text-[var(--text-primary)]">Responsabilité</h3>
-          <p>Les prix, disponibilités et caractéristiques sont relevés automatiquement sur les sites marchands et peuvent avoir changé depuis. Seuls les prix et conditions affichés sur le site du marchand au moment de la commande font foi.</p>
+          <h3 class="font-semibold text-[var(--text-primary)]">Prix et informations</h3>
+          <p>Les prix, stocks et caractéristiques sont relevés automatiquement et peuvent contenir des erreurs ou avoir changé. Seules les informations affichées par la boutique au moment de la commande font foi.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Images et marques</h3>
+          <p>Les photos de la page d'accueil ont été créées par l'éditeur ou proviennent du domaine public. Les visuels des tuiles de catégories sont des photos de produits détourées, utilisées avec l'accord des boutiques. Dans les fiches, les photos appartiennent aux boutiques ou aux fabricants et sont chargées depuis les serveurs des boutiques ou de leur prestataire.</p>
+          <p>Les marques citées appartiennent à leurs propriétaires et servent uniquement à identifier les produits.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Signaler un contenu ou exercer un droit de réponse</h3>
+          <p>Pour une correction ou le retrait d'une image, écrivez à <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>. L'éditeur étant anonyme, une demande de droit de réponse peut être adressée à l'hébergeur, qui la transmet.</p>
         </section>
       `;
     } else if (activeTab === "privacy") {
       titleEl.textContent = "Politique de confidentialité";
       bodyEl.innerHTML = `
         <section class="space-y-1">
-          <p><strong class="text-[var(--text-primary)]">Responsable de traitement :</strong> l'éditeur du site (voir « Mentions légales »), contact : <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a></p>
+          <h3 class="font-semibold text-[var(--text-primary)]">En bref</h3>
+          <p>Pas de compte, pas de formulaire, pas de publicité, pas de mesure d'audience. RC Radar ne dépose aucun cookie.</p>
         </section>
 
         <section class="space-y-1">
-          <h3 class="font-semibold text-[var(--text-primary)]">Données que nous ne collectons pas</h3>
-          <p>RC Radar n'exige ni compte ni formulaire. Nous ne vous demandons pas de données personnelles pour utiliser le comparateur.</p>
+          <h3 class="font-semibold text-[var(--text-primary)]">Responsable</h3>
+          <p>L'éditeur du site, joignable à <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>.</p>
         </section>
 
         <section class="space-y-1">
-          <h3 class="font-semibold text-[var(--text-primary)]">Stockage local sur votre appareil</h3>
-          <p>Vos favoris, votre liste de comparaison et une copie du catalogue sont enregistrés dans votre navigateur (<code>localStorage</code>, <code>IndexedDB</code>) pour faire fonctionner le service. Ces données restent sur votre appareil et ne nous sont pas transmises.</p>
+          <h3 class="font-semibold text-[var(--text-primary)]">Ce qui reste sur votre appareil</h3>
+          <p>Vos favoris, votre liste de comparaison et une copie du catalogue sont enregistrés dans votre navigateur (<code>localStorage</code>, <code>IndexedDB</code>). Ils servent au fonctionnement du site et ne nous sont pas envoyés. Vous pouvez les effacer en supprimant les données du site dans votre navigateur.</p>
         </section>
 
         <section class="space-y-1">
-          <h3 class="font-semibold text-[var(--text-primary)]">Hébergement et ressources tierces</h3>
-          <p>Le site est hébergé par GitHub, Inc. (GitHub Pages, États-Unis). Pour afficher le site, votre navigateur contacte aussi : GitHub (hébergement), Google Fonts (polices), le CDN de Tailwind CSS (mise en forme), Google Apps Script (catalogue, Irlande/États-Unis) et les serveurs des boutiques (images des produits). Ces services reçoivent techniquement votre adresse IP, ce qui peut impliquer un transfert hors de l'Union européenne. Leur fonctionnement relève de leurs propres politiques de confidentialité. RC Radar n'utilise ni cookie publicitaire, ni outil de mesure d'audience.</p>
+          <h3 class="font-semibold text-[var(--text-primary)]">Services contactés par votre navigateur</h3>
+          <ul class="list-disc pl-5 space-y-1"><li>GitHub Pages : hébergement. GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité.</li><li>Google Fonts : polices.</li><li>Tailwind CSS (cdn.tailwindcss.com) : mise en forme.</li><li>Google Apps Script : catalogue.</li><li>Les boutiques et Shopify : photos des produits.</li><li>placehold.co : image de remplacement, si une photo ne se charge pas.</li></ul>
+          <p>Ces services reçoivent votre adresse IP et des informations techniques sur votre navigateur. Certains sont situés hors de l'Union européenne, notamment aux États-Unis. RC Radar n'a pas accès à leurs journaux.</p>
         </section>
 
         <section class="space-y-1">
-          <h3 class="font-semibold text-[var(--text-primary)]">Signalement d'erreur technique</h3>
-          <p>Si le catalogue ne se charge pas, le site peut envoyer un signal technique anonyme (motif, nombre de tentatives, adresse de la page sans paramètres). Ces signaux sont conservés au plus 90 jours pour diagnostiquer les pannes. Aucune donnée personnelle n'est demandée.</p>
+          <h3 class="font-semibold text-[var(--text-primary)]">Si le catalogue ne se charge pas</h3>
+          <p>Le site envoie un signalement technique : type de panne, nombre d'essais et adresse de la page. Il ne contient ni nom ni e-mail. Il est conservé 90 jours au plus.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Si vous nous écrivez</h3>
+          <p>Votre adresse et votre message, reçus sur Gmail, servent uniquement à vous répondre, sur la base de l'intérêt légitime. Ils sont supprimés 12 mois après le dernier échange.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Quand vous cliquez vers une boutique</h3>
+          <p>Vous quittez RC Radar. La politique de confidentialité et les cookies de la boutique s'appliquent.</p>
         </section>
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Vos droits</h3>
-          <p>Vous disposez des droits d'accès, de rectification, d'effacement, d'opposition et de limitation (RGPD). Écrivez à <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>.</p>
+          <p>Vous pouvez demander l'accès à vos données, leur rectification, leur effacement ou la limitation de leur usage, et vous opposer à leur utilisation, en écrivant à <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" class="text-[#1D4ED8] underline underline-offset-2">CNIL</a>.</p>
+        </section>
+
+        <section class="space-y-1">
+          <p>Dernière mise à jour : 24 décembre 2026.</p>
         </section>
       `;
     } else {
       titleEl.textContent = "Transparence et méthodologie";
       bodyEl.innerHTML = `
         <section class="space-y-1">
-          <h3 class="font-semibold text-[var(--text-primary)]">Ce que couvre RC Radar</h3>
-          <p>RC Radar compare les offres de <button type="button" data-open-shops-from-info="true" class="font-semibold text-[#1D4ED8] underline underline-offset-2">${shopCountPhrase()} sélectionnées</button>. Il ne couvre pas l'ensemble du marché français.</p>
+          <h3 class="font-semibold text-[var(--text-primary)]">Notre indépendance</h3>
+          <p>RC Radar ne touche aucune rémunération : ni commission, ni lien affilié, ni publicité, ni partenariat. Les boutiques ne paient pas pour être présentes et n'influencent pas le classement. Si cela changeait un jour, ce serait indiqué ici avant la mise en place.</p>
         </section>
 
         <section class="space-y-1">
-          <h3 class="font-semibold text-[var(--text-primary)]">Origine et fréquence des données</h3>
-          <p>Les offres sont relevées automatiquement sur les sites marchands, une fois par nuit vers 3 h. La date du dernier relevé est affichée en pied de page.</p>
+          <h3 class="font-semibold text-[var(--text-primary)]">Boutiques suivies</h3>
+          <p>RC Radar suit <button type="button" id="info-shop-count" data-open-shops-from-info="true" class="font-semibold text-[#1D4ED8] underline underline-offset-2">${getCatalogShopNames().size > 0 ? shopCountPhrase() : "plusieurs boutiques françaises"}</button>, qui ont toutes accepté de figurer sur le site. Il ne couvre pas tout le marché : une meilleure offre peut exister ailleurs.</p>
         </section>
 
         <section class="space-y-1">
-          <h3 class="font-semibold text-[var(--text-primary)]">Classement des offres</h3>
-          <p>Pour chaque modèle, les offres sont classées par disponibilité en stock puis par prix croissant. Les frais de port ne sont pas toujours connus : ils sont indiqués dans la fiche, ou notés « à vérifier ». Par défaut, les produits prêts à l'emploi (RTR/RTF) sont présentés en priorité.</p>
+          <h3 class="font-semibold text-[var(--text-primary)]">Relevé des prix</h3>
+          <p>Les offres sont relevées automatiquement une fois par nuit, vers 3 h. La date du dernier relevé figure en bas de page.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Classement des offres d'un modèle</h3>
+          <p>D'abord les offres en stock, puis celles dont le stock est inconnu, enfin les ruptures. À stock égal, de la moins chère à la plus chère, frais de port compris quand ils sont connus. Sinon, ils sont notés « à vérifier » et ne sont pas comptés. « Meilleure offre » désigne la première de cette liste.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Ordre des modèles</h3>
+          <p>Le tri « pertinence » place d'abord les véhicules prêts à l'emploi, puis tient compte du stock, du nombre de boutiques et du prix. Vous pouvez trier par prix ou par nombre de boutiques.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Promotions</h3>
+          <p>Le prix barré vient du site marchand : c'est celui que la boutique affiche elle-même, ou un prix plus élevé que RC Radar y avait relevé dans les semaines précédentes.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Limites</h3>
+          <p>Le regroupement et le classement des produits sont automatiques. Quand le contenu n'est pas certain, la fiche indique « Contenu à vérifier ». Signalez une erreur à <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>.</p>
         </section>
       `;
     }
@@ -2696,7 +2756,7 @@
 
   // Liens « À propos » et mentions du guide : ils ouvrent la bonne fenêtre sur l'accueil
   function openInfoFromHash() {
-    const tab = { "#a-propos": "mentions", "#mentions": "mentions", "#confidentialite": "privacy", "#transparence": "transparency" }[window.location.hash];
+    const tab = { "#a-propos": "about", "#mentions": "mentions", "#confidentialite": "privacy", "#transparence": "transparency" }[window.location.hash];
     if (tab) openInfoModal(tab);
   }
 
@@ -3464,6 +3524,7 @@
               <button id="info-close-btn" type="button" class="ed-btn w-8 h-8 inline-flex items-center justify-center text-sm" aria-label="Fermer">✕</button>
             </div>
             <div id="info-modal-tabs" role="tablist" aria-label="Sections d'information" class="flex flex-wrap gap-2 mt-4 pb-3 border-b border-[var(--border)]">
+              <button type="button" role="tab" data-info-tab="about" class="ed-btn px-3 py-1.5 text-xs sm:text-sm font-medium">À propos</button>
               <button type="button" role="tab" data-info-tab="mentions" class="ed-btn px-3 py-1.5 text-xs sm:text-sm font-medium">Mentions légales</button>
               <button type="button" role="tab" data-info-tab="privacy" class="ed-btn px-3 py-1.5 text-xs sm:text-sm font-medium">Confidentialité</button>
               <button type="button" role="tab" data-info-tab="transparency" class="ed-btn px-3 py-1.5 text-xs sm:text-sm font-medium">Transparence &amp; méthodologie</button>
@@ -3803,7 +3864,7 @@
     }
 
     const headerAboutBtn = document.getElementById("header-about-btn");
-    if (headerAboutBtn) headerAboutBtn.addEventListener("click", () => openInfoModal("mentions"));
+    if (headerAboutBtn) headerAboutBtn.addEventListener("click", () => openInfoModal("about"));
 
     const footerShopsBtn = document.getElementById("footer-shops-btn");
     const shopsModal = document.getElementById("shops-modal");
