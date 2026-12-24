@@ -654,7 +654,7 @@
       ready: "Prêt à l'emploi",
       bind: "Presque prêt : équipement à prévoir",
       kit: "Kit à monter",
-      unknown: "Contenu à vérifier",
+      unknown: "Contenu à vérifier chez la boutique",
       body: "Carrosserie seule",
       part: "Pièce / accessoire"
     },
@@ -1589,13 +1589,10 @@
   }
 
   // Étiquette affichée dès que le produit n'est pas prouvé « prêt à l'emploi »
+  // Seule bulle gardée sur la photo : « Kit à monter ». Le reste s'écrit dans « Contenu du coffret »
   function renderKindBadge(m) {
-    const kind = m._kind;
-    if (!kind || kind === "ready") return "";
-    const colors = kind === "body" || kind === "part"
-      ? "background:#0F172A;color:#FFFFFF;"
-      : "background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1;";
-    return `<div class="absolute bottom-2.5 left-3"><span class="text-xs font-semibold px-2 py-1 rounded-[5px]" style="${colors}">${escapeHtml(CatalogService.KIND_LABELS[kind])}</span></div>`;
+    if (m._kind !== "kit") return "";
+    return `<div class="absolute bottom-2.5 left-3"><span class="text-xs font-semibold px-2 py-1 rounded-[5px]" style="background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1;">${escapeHtml(CatalogService.KIND_LABELS.kit)}</span></div>`;
   }
 
   function renderCardOfferCta(best, model, source) {
@@ -1780,7 +1777,6 @@
     };
 
     const specsRows = [
-      ["Ce qui est vendu", CatalogService.KIND_LABELS[m._kind] || null],
       ["Marque", m.brand],
       ["Échelle", m.scale],
       ["Taille", m.size_mm ? `${m.size_mm} mm` : null],
@@ -1895,12 +1891,14 @@
 
       ${m._kind === "body" || m._kind === "part" ? `
       <div class="ed-surface p-3.5 space-y-1">
-        <h3 class="font-display text-lg font-bold tracking-tight">${m._kind === "body" ? "CARROSSERIE SEULE" : "PIÈCE OU ACCESSOIRE"}</h3>
+        <h3 class="font-display text-lg font-bold tracking-tight">CONTENU DU COFFRET</h3>
+        <p class="text-sm font-semibold">${escapeHtml(CatalogService.KIND_LABELS[m._kind])}</p>
         <p class="text-sm ed-muted">Ce n'est pas un véhicule complet${m._kind === "body" ? " : la photo peut montrer la carrosserie peinte et montée sur un châssis vendu à part" : ""}.</p>
       </div>
       ` : `
       <div class="ed-surface p-3.5 space-y-2">
         <h3 class="font-display text-lg font-bold tracking-tight">CONTENU DU COFFRET</h3>
+        ${CatalogService.KIND_LABELS[m._kind] ? `<p class="text-sm font-semibold">${escapeHtml(CatalogService.KIND_LABELS[m._kind])}</p>` : ""}
         <div class="flex flex-wrap gap-2">
           ${equipBadge(best.battery_included, "Batterie")}
           ${equipBadge(best.charger_included, "Chargeur")}
