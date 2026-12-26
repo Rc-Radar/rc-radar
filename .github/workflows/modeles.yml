@@ -1,0 +1,62 @@
+name: Pages par modèle
+
+# Chaque nuit, après le relevé des prix : met à jour modeles/, sitemap.xml et la mémoire du robot.
+# Pour le lancer à la main : onglet Actions > « Pages par modèle » > Run workflow.
+on:
+  schedule:
+    - cron: "17 5 * * *" # 6 h 17 en hiver, 7 h 17 en été (heure de Paris)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - rc-radar.js
+      - scripts/generer-modeles.mjs
+      - scripts/modeles-reglages.json
+      - .github/workflows/modeles.yml
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: pages-par-modele
+  cancel-in-progress: false
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      # Ne sert qu'une fois : remet dans leurs dossiers les fichiers déposés à la racine
+      - name: Ranger les fichiers
+        run: |
+          if [ -f generer-modeles.mjs ] && [ ! -f scripts/generer-modeles.mjs ]; then
+            mkdir -p scripts modeles
+            for page in $(jq -r '.pages[].slug' modeles-suivi.json); do
+              if [ -f "$page.html" ]; then git mv "$page.html" modeles/; fi
+            done
+            git mv index.json modele.css modele.js modeles/
+            git mv generer-modeles.mjs modeles-reglages.json modeles-suivi.json scripts/
+          fi
+
+      - name: Fabriquer les pages
+        run: node scripts/generer-modeles.mjs
+
+      - name: Enregistrer et publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "robot-rc-radar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modeles sitemap.xml scripts/modeles-suivi.json
+          if git diff --cached --quiet; then
+            echo "Rien à mettre à jour."
+            exit 0
+          fi
+          git commit -m "Pages par modèle : mise à jour automatique"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Un envoi fait par le robot ne republie pas le site tout seul : on le demande
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "::warning::Publication à relancer : le prochain envoi de fichiers la déclenchera."
