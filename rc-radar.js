@@ -462,8 +462,48 @@
       const hit = this.TITLE_BRANDS.find(([re]) => re.test(t));
       return hit ? hit[1] : null;
     },
+    // Échelles contrôlées une par une dans les boutiques et chez les fabricants (25/12/2026), par référence fabricant.
+    // Elles passent avant le relevé, qui confond parfois l'échelle du véhicule avec celle de ses pièces (« transmission 1/10 »).
+    CHECKED_SCALES: {
+      "1/5": ["TRX109076-4"],
+      "1/6": ["TRX77097-4", "TRX77036-4"],
+      "1/7": ["TRX85086-4"],
+      "1/8": ["COR00285"],
+      "1/10": [
+        "TRX58214-4", "TRX58434-4", "TRX74154-4", "TRX82256-4", "TRX88086-84", "TRX136454-4", "COR00293", "MST532207",
+        "HPI118000", "HPI120098", "HPI120102", "HPI160781", "KYO34419T2",
+        "TAM47372", "TAM47512", "TAM47517", "TAM58346", "TAM58452", "TAM58568", "TAM58587", "TAM58613", "TAM58623", "TAM58630",
+        "TAM58643", "TAM58650", "TAM58674", "TAM58721", "TAM58746", "TAM58747", "TAM58749", "TAM58750"
+      ],
+      "1/16": ["TRX107154-1", "TRX107454-1", "TRX108076-1", "TRX108164-1"], // gamme « Mini » de Traxxas
+      "1/20": ["T2MT805", "T2MT806"]
+    },
+    checkedScale(m) {
+      const refs = this.refsOf(m);
+      const hit = Object.keys(this.CHECKED_SCALES).find((scale) => this.CHECKED_SCALES[scale].some((r) => refs.includes(r)));
+      if (hit) return hit;
+      const t = this.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+      if (/\btraxxas\b/.test(t) && /\bmini (slash|xrt|maxx)\b/.test(t)) return "1/16";
+      if (/\bcrx2\b/.test(t)) return "1/10";
+      if (/\bventure ?18/.test(t)) return "1/18";
+      return null;
+    },
+    // Transmission : sans objet pour un bateau ou une moto ; toute la gamme TRX-4M est en 4 roues motrices
+    driveOf(m) {
+      const t = this.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+      if (this.fixCategory(m) === "Eau" || SearchEngine.classifyTerreText(t) === "moto") return null;
+      if (/\btrx-?4mt?\b/.test(t)) return "4WD";
+      return m.drive || null;
+    },
+    // Vitesse contrôlée : la XO-1 dépasse 160 km/h, le relevé en lisait 96
+    speedOf(m) {
+      if (this.refsOf(m).includes("TRX64077-3")) return 160;
+      return typeof m.speed_claim_kmh === "number" ? m.speed_claim_kmh : null;
+    },
     // Échelle écrite dans le titre (« 1/10 », « 1:14 ») ou évidente d'après la gamme
     scaleOf(m) {
+      const checked = this.checkedScale(m);
+      if (checked) return checked;
       const t = this.normalizeText(`${m.model || ""}`);
       const found = Array.from(t.matchAll(/(?:^|[^\d.,\/])1\s?[\/:]\s?(\d{1,3})(?![\d\/]|[.,]\d)/g)).map((x) => Number(x[1])).filter((n) => n >= 4 && n <= 150);
       if (new Set(found).size === 1) return `1/${found[0]}`;
@@ -908,9 +948,9 @@
             motor: kind === "body" || kind === "part" || kind === "trailer" ? null
               : m.motor === "Thermique" ? m.motor
               : this.titleMotor(`${m.model || ""} ${m.offers.map((o) => o.title_raw || "").join(" ")}`, m.category) || m.motor || null,
-            drive: m.drive || null,
+            drive: this.driveOf(m),
             battery_type: m.battery_type || null,
-            speed_claim_kmh: typeof m.speed_claim_kmh === "number" ? m.speed_claim_kmh : null,
+            speed_claim_kmh: this.speedOf(m),
             speed_condition: m.speed_condition || null,
             waterproof: typeof m.waterproof === "boolean" ? m.waterproof : null,
             level: m.level || null,
@@ -1643,6 +1683,33 @@
   /* ======================================================================
      6. RENDU DES CARTES, TIROIR ET MODALES
      ====================================================================== */
+  // Pages par modèle (dossier « modeles », tenu à jour par scripts/generer-modeles.mjs).
+  // Si la liste ne répond pas, le site marche exactement comme sans elle.
+  let modelPages = {};
+  function loadModelPages() {
+    if (typeof fetch !== "function") return;
+    fetch(`${BASE_HREF}modeles/index.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.pages || typeof data.pages !== "object") return;
+        modelPages = data.pages;
+        if (state.models.length > 0) renderAll();
+      })
+      .catch(() => {});
+  }
+  function modelPageHref(m) {
+    const slug = [m.id].concat(m._ids || []).map((id) => (Object.prototype.hasOwnProperty.call(modelPages, id) ? modelPages[id] : "")).find(Boolean);
+    return slug && /^[a-z0-9-]+$/.test(slug) ? `${BASE_HREF}modeles/${slug}.html` : "";
+  }
+  // Le nom du modèle devient un vrai lien quand il a sa page. Un clic normal ouvre toujours la fiche.
+  function renderCardTitle(m, title) {
+    const href = modelPageHref(m);
+    const attrs = `data-action="open-details" data-id="${escapeHtml(m.id)}" class="line-clamp-2 w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}"`;
+    return href
+      ? `<a href="${escapeHtml(href)}" ${attrs}>${escapeHtml(title)}</a>`
+      : `<button type="button" ${attrs}>${escapeHtml(title)}</button>`;
+  }
+
   function renderModelCard(entry) {
     const m = entry.model;
     const best = entry.bestOffer;
@@ -1676,7 +1743,7 @@
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="line-clamp-2 w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] min-h-[2.75rem]">${renderCardTitle(m, title)}</h3>
 
           <div class="space-y-1">
             <div class="flex items-baseline justify-between gap-x-2 gap-y-1 flex-wrap">
@@ -1722,7 +1789,7 @@
         </div>
 
         <div class="p-4 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] min-h-[2.75rem]"><button type="button" data-action="open-details" data-id="${escapeHtml(m.id)}" class="line-clamp-2 w-full text-left hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cobalt)] rounded-[5px]" aria-label="Voir la fiche de ${escapeHtml(title)}">${escapeHtml(title)}</button></h3>
+          <h3 class="font-sans text-[1.05rem] font-medium leading-snug text-[#475569] min-h-[2.75rem]">${renderCardTitle(m, title)}</h3>
 
           <div class="space-y-1">
             <div class="flex items-baseline justify-between gap-x-2 gap-y-1 flex-wrap">
@@ -1760,8 +1827,9 @@
     subEl.textContent = [m.sku ? `Réf. ${m.sku}` : null, countShops(m.offers) > 1 ? `${countShops(m.offers)} boutiques comparées` : "1 boutique"].filter(Boolean).join(" · ");
 
     const equipBadge = (val, label) => {
-      if (val === true) return `<span class="ed-equip-yes text-xs px-2.5 py-1 rounded-[5px] font-medium">✓ ${label} incluse</span>`;
-      if (val === false) return `<span class="ed-equip-no text-xs px-2.5 py-1 rounded-[5px] font-medium">✕ ${label} non incluse</span>`;
+      const included = label === "Chargeur" ? "inclus" : "incluse";
+      if (val === true) return `<span class="ed-equip-yes text-xs px-2.5 py-1 rounded-[5px] font-medium">✓ ${label} ${included}</span>`;
+      if (val === false) return `<span class="ed-equip-no text-xs px-2.5 py-1 rounded-[5px] font-medium">✕ ${label} non ${included}</span>`;
       return `<span class="ed-equip-unknown text-xs px-2.5 py-1 rounded-[5px]">${label} : à vérifier</span>`;
     };
 
@@ -4002,6 +4070,8 @@
 
       const actionBtn = e.target.closest("[data-action]");
       if (actionBtn) {
+        // Ctrl, Cmd ou Maj + clic sur le nom : le navigateur ouvre la page du modèle dans un autre onglet
+        if (actionBtn.tagName === "A" && (e.ctrlKey || e.metaKey || e.shiftKey)) return;
         e.preventDefault();
         e.stopPropagation();
         const action = actionBtn.getAttribute("data-action");
@@ -4188,6 +4258,7 @@
     }
     bindEvents();
     openInfoFromHash();
+    loadModelPages();
     state.isLoading = true;
     state.loadingStatusText = "Chargement...";
     renderAll();
@@ -4212,6 +4283,12 @@
     }
 
     loadLiveCatalog({ background: false });
+  }
+
+  // Utilisé par scripts/generer-modeles.mjs pour fabriquer les pages par modèle : ne pas retirer
+  if (typeof window.__RC_EXPORT === "function") {
+    window.__RC_EXPORT({ CatalogService, SearchEngine, ConfigStore, CATEGORY_PAGES, getDisplayTitle, buildOutboundLink });
+    return;
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
