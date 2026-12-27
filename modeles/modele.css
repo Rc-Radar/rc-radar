@@ -80,6 +80,39 @@ dd { margin: 0; font-weight: 500; text-align: right; }
 .card > div:last-child { padding: 14px; display: grid; gap: 6px; align-content: start; justify-items: start; }
 .card h3 { font: 500 16px/1.35 Inter, system-ui, sans-serif; color: var(--mu); margin: 0; }
 
+/* Avis des visiteurs */
+.avis-note { color: #FFFFFF; display: inline-block; padding: 6px 0; }
+.et { color: #A16207; letter-spacing: .06em; white-space: nowrap; }
+.band .et { color: #FACC15; }
+.avis h2 { margin: 0; }
+.avis .tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
+.avis article { border-top: 1px solid var(--bd); padding: 12px 0; }
+.avis article p { margin: 4px 0 0; max-width: 68ch; }
+.donner summary { cursor: pointer; color: var(--co); font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; list-style: none; text-decoration: underline; text-underline-offset: 2px; }
+.donner summary::-webkit-details-marker { display: none; }
+.donner summary:focus-visible,.donner :is(input,textarea,select):focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+.donner form { display: grid; gap: 14px; max-width: 560px; padding: 8px 0 6px; }
+.donner label,.donner legend { font-weight: 500; padding: 0; }
+.donner :is(textarea,select,input[type=text]) { display: block; width: 100%; margin-top: 4px; font: 16px/1.4 Inter,system-ui,sans-serif; padding: 10px; border: 1px solid #8A8F98; border-radius: 5px; background: #FFFFFF; color: var(--ink); }
+.donner fieldset { border: 0; margin: 0; padding: 0; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.st { display: inline-flex; flex-direction: row-reverse; }
+.st input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.st label { font-size: 32px; line-height: 44px; width: 44px; text-align: center; color: #C3C7CE; cursor: pointer; }
+.st input:checked~label,.st label:hover,.st label:hover~label { color: #CA8A04; }
+.st input:focus-visible+label { outline: 3px solid #FACC15; }
+.donner .btn { background: var(--co); color: #FFFFFF; font-family: inherit; cursor: pointer; justify-self: start; }
+.merci { margin: 10px 0; font-weight: 500; color: var(--ok); }
+.donner .btn:hover { background: var(--ink); border-color: var(--ink); }
+.donner .btn:disabled { opacity: .6; cursor: default; }
+#avis-plus { color: var(--co); font-family: inherit; cursor: pointer; }
+#avis-plus:hover { color: #FFFFFF; }
+.regle { margin-top: 10px; }
+.rate { margin: 0; font-weight: 500; color: #991B1B; }
+.rate:empty, .merci:empty { display: none; }
+.lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.avis [hidden] { display: none; }
+
 footer { border-top: 1px solid var(--bd); margin-top: 28px; padding: 18px var(--m) 28px; font-size: 13px; color: #5E6168; }
 footer p { margin: 0; max-width: 56rem; }
 footer nav { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 6px; }
