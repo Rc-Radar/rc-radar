@@ -2815,7 +2815,7 @@
       bodyEl.innerHTML = `
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">En bref</h3>
-          <p>Pas de compte, pas de formulaire, pas de publicité, pas de mesure d'audience. RC Radar ne dépose aucun cookie.</p>
+          <p>Pas de compte, pas de publicité, pas de mesure d'audience. RC Radar ne dépose aucun cookie. Le seul formulaire sert à donner un avis, si vous le souhaitez.</p>
         </section>
 
         <section class="space-y-1">
@@ -2830,13 +2830,18 @@
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Services contactés par votre navigateur</h3>
-          <ul class="list-disc pl-5 space-y-1"><li>GitHub Pages : hébergement. GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité.</li><li>Google Fonts : polices.</li><li>Tailwind CSS (cdn.tailwindcss.com) : mise en forme.</li><li>Google Apps Script : catalogue.</li><li>Les boutiques et Shopify : photos des produits.</li><li>placehold.co : image de remplacement, si une photo ne se charge pas.</li></ul>
+          <ul class="list-disc pl-5 space-y-1"><li>GitHub Pages : hébergement. GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité.</li><li>Google Fonts : polices.</li><li>Tailwind CSS (cdn.tailwindcss.com) : mise en forme.</li><li>Google Apps Script : catalogue et envoi des avis.</li><li>Les boutiques et Shopify : photos des produits.</li><li>placehold.co : image de remplacement, si une photo ne se charge pas.</li></ul>
           <p>Ces services reçoivent votre adresse IP et des informations techniques sur votre navigateur. Certains sont situés hors de l'Union européenne, notamment aux États-Unis. RC Radar n'a pas accès à leurs journaux.</p>
         </section>
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Si le catalogue ne se charge pas</h3>
           <p>Le site envoie un signalement technique : type de panne, nombre d'essais et adresse de la page. Il ne contient ni nom ni e-mail. Il est conservé 90 jours au plus.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Si vous donnez un avis</h3>
+          <p>La note, le texte, le pseudo, l'année d'achat et la date d'envoi sont enregistrés dans un tableur Google, avec votre accord, pour relire puis publier l'avis. Aucun e-mail n'est demandé, et un pseudo suffit. Un avis non publié est effacé après 60 jours environ, un avis publié après 5 ans au plus. Pour le faire retirer avant, écrivez-nous en indiquant le modèle et le pseudo.</p>
         </section>
 
         <section class="space-y-1">
@@ -2855,7 +2860,7 @@
         </section>
 
         <section class="space-y-1">
-          <p>Dernière mise à jour : 24 décembre 2026.</p>
+          <p>Dernière mise à jour : 27 décembre 2026.</p>
         </section>
       `;
     } else {
@@ -2890,6 +2895,13 @@
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Promotions</h3>
           <p>Le prix barré vient du site marchand : c'est celui que la boutique affiche elle-même, ou un prix plus élevé que RC Radar y avait relevé dans les semaines précédentes.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h3 class="font-semibold text-[var(--text-primary)]">Avis des visiteurs</h3>
+          <p>Chaque avis est relu avant publication, mais l'achat n'est pas vérifié. Les avis négatifs sont publiés comme les autres. Rien n'est offert en échange d'un avis. Ils sont classés du plus récent au plus ancien, et la note affichée est leur moyenne.</p>
+          <p>Un avis accepté paraît sous 30 jours et reste en ligne 5 ans au plus. Il est refusé s'il est injurieux, illégal, publicitaire, hors sujet, manifestement faux, ou s'il contient des données personnelles.</p>
+          <p>L'auteur ne peut pas modifier son avis en ligne, mais peut en demander le retrait ou la correction par e-mail. Il n'est pas possible de contacter l'auteur d'un avis. Une marque ou une boutique qui doute de l'authenticité d'un avis peut le signaler gratuitement, en expliquant pourquoi, à <a href="mailto:rcradar.pro@gmail.com" class="text-[#1D4ED8] underline underline-offset-2">rcradar.pro@gmail.com</a>.</p>
         </section>
 
         <section class="space-y-1">

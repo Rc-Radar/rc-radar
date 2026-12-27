@@ -1,6 +1,6 @@
 # Politique de sécurité
 
-RC Radar est un site statique gratuit, sans compte utilisateur ni collecte de données personnelles.
+RC Radar est un site statique gratuit, sans compte utilisateur. La seule donnée recueillie est l'avis qu'un visiteur choisit d'envoyer, avec un pseudo.
 
 ## Signaler un problème de sécurité
 
