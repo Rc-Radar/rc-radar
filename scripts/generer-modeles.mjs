@@ -8,6 +8,7 @@
 //   2. il le nettoie et regroupe les boutiques avec rc-radar.js, donc exactement comme le site ;
 //   3. il écrit modeles/<nom>.html pour chaque modèle retenu ;
 //   4. il met à jour modeles/index.json (liens depuis les cartes) et sitemap.xml.
+// Les avis cochés dans le Google Sheet « Avis » sont lus au passage et gardés dans modeles/avis.json.
 // Il ne touche à aucun autre fichier du site.
 //
 // Réglages (nombre de boutiques, noms affichés) : scripts/modeles-reglages.json
@@ -109,6 +110,69 @@ async function telechargerCatalogue(outils) {
     }
   }
   throw new Error(`Catalogue injoignable (${erreur.message}). Les pages en ligne restent comme elles sont.`);
+}
+
+/* ---------- avis des visiteurs ---------- */
+
+// Avis cochés dans le Google Sheet, rangés par page. S'il ne répond pas, on garde ceux de la veille.
+async function lireAvis(reglages) {
+  const adresse = reglages.avis_adresse;
+  if (!adresse) return new Map();
+  let liste = null;
+  for (let essai = 1; essai <= 3 && !liste; essai++) {
+    try {
+      const data = process.env.RC_AVIS ? JSON.parse(await readFile(process.env.RC_AVIS, "utf8"))
+        : await (await fetch(adresse, { signal: AbortSignal.timeout(60000) })).json();
+      if (data.ok !== true || !Array.isArray(data.avis)) throw new Error("réponse inattendue");
+      liste = data.avis;
+    } catch (err) {
+      console.log(`Avis, essai ${essai} : ${err.message}`);
+      if (essai < 3 && !process.env.RC_AVIS) await new Promise((r) => setTimeout(r, essai * 10000));
+    }
+  }
+  if (liste) {
+    liste = liste
+      .map((a) => ({ id: String(a.id), modele: String(a.modele), note: Number(a.note), texte: String(a.texte).trim().slice(0, 600), nom: String(a.nom).trim().slice(0, 30), achat: String(a.achat), publie: String(a.publie) }))
+      .filter((a) => [1, 2, 3, 4, 5].includes(a.note) && a.texte && a.nom && /^(Avant )?20\d\d$/.test(a.achat) && /^\d{4}-\d\d-\d\d$/.test(a.publie))
+      .sort((a, b) => b.publie.localeCompare(a.publie) || a.id.localeCompare(b.id));
+    await writeFile(chemin(DOSSIER, "avis.json"), `${JSON.stringify({ avis: liste }, null, 1)}\n`);
+  } else {
+    console.log("::warning::Avis injoignables : ceux de la veille restent en ligne.");
+    liste = (await lireJson(`${DOSSIER}/avis.json`, { avis: [] })).avis;
+  }
+  const parPage = new Map();
+  liste.forEach((a) => parPage.set(a.modele, [...(parPage.get(a.modele) || []), a]));
+  return parPage;
+}
+
+const moyenne = (avis) => avis.reduce((t, a) => t + a.note, 0) / avis.length;
+const noteTexte = (avis) => `${moyenne(avis).toFixed(1).replace(".", ",").replace(",0", "")} sur 5`;
+const nbAvis = (avis) => `${avis.length} avis`;
+const etoiles = (n) => `<span class="et" role="img" aria-label="${n} sur 5">${"★".repeat(n)}${"☆".repeat(5 - n)}</span>`;
+
+const ficheAvis = (a) => `<article><strong>${e(a.nom)}</strong> ${etoiles(a.note)}<p>${e(a.texte)}</p><p class="mu">Publié le ${a.publie.split("-").reverse().join("/")} · modèle acheté ${a.achat.startsWith("Avant") ? e(a.achat.toLowerCase()) : `en ${e(a.achat)}`}</p></article>`;
+
+// Sans avis : une seule ligne à déplier. Avec avis : les deux derniers, les autres au clic.
+function blocAvis(d) {
+  if (!d.avisAdresse) return "";
+  const { avis } = d;
+  const an = Number(AUJOURDHUI.slice(0, 4));
+  const suite = avis.slice(2);
+  const liste = avis.length ? `<div class="tete"><h2>Avis des visiteurs</h2><span><span class="et" aria-hidden="true">★</span> <strong>${noteTexte(avis)}</strong> · ${nbAvis(avis)}</span></div>
+${avis.slice(0, 2).map(ficheAvis).join("\n")}
+${suite.length ? `<div id="avis-suite">${suite.map(ficheAvis).join("\n")}</div>\n<button type="button" class="btn" id="avis-plus" hidden>${suite.length > 1 ? `Voir les ${suite.length} autres avis` : "Voir l'autre avis"}</button>` : ""}
+<p class="mu regle">Du plus récent au plus ancien. Avis relus avant publication, achat non vérifié, sans contrepartie. <a href="../#transparence">En savoir plus</a></p>
+` : "";
+  return `<section class="avis${avis.length ? " box" : ""}" id="avis" aria-label="Avis des visiteurs">
+${liste}<details class="donner" hidden><summary>Vous avez ce modèle ? Donner votre avis</summary>
+<form action="${e(d.avisAdresse)}" method="post"><input type="hidden" name="modele" value="${e(d.slug)}">
+<fieldset><legend>Votre note</legend><div class="st">${[5, 4, 3, 2, 1].map((i) => `<input type="radio" name="note" id="note${i}" value="${i}" required><label for="note${i}"><span aria-hidden="true">★</span><span class="lu">${i} sur 5</span></label>`).join("")}</div></fieldset>
+<label>Votre avis<textarea name="texte" rows="3" minlength="3" maxlength="600" required></textarea></label>
+<div class="duo"><label>Prénom ou pseudo<input type="text" name="nom" maxlength="30" autocomplete="off" required></label><label>Acheté en<select name="achat" required><option value="">Choisir</option>${[an, an - 1, an - 2].map((x) => `<option>${x}</option>`).join("")}<option>Avant ${an - 2}</option></select></label></div>
+<label class="lu" aria-hidden="true">Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
+<button class="btn">Envoyer</button><p class="mu">Relu avant publication. Aucun e-mail ni compte demandé. <a href="../#confidentialite">Confidentialité</a></p><p class="rate" role="alert"></p></form>
+<p class="merci" role="status"></p></details></section>
+`;
 }
 
 /* ---------- description d'un modèle ---------- */
@@ -352,6 +416,11 @@ function pageModele(d, voisins, dateJour, dateHeure) {
 
   const donnees = [{
     "@context": "https://schema.org", "@type": "Product", name: nom, url,
+    // La note n'existe que si de vrais avis sont affichés sur la page
+    ...(d.avisAdresse && d.avis.length ? {
+      aggregateRating: { "@type": "AggregateRating", ratingValue: moyenne(d.avis).toFixed(1), reviewCount: d.avis.length, bestRating: 5, worstRating: 1 },
+      review: d.avis.map((a) => ({ "@type": "Review", author: { "@type": "Person", name: a.nom }, datePublished: a.publie, reviewBody: a.texte, reviewRating: { "@type": "Rating", ratingValue: a.note, bestRating: 5, worstRating: 1 } }))
+    } : {}),
     description: textes.presentation,
     ...(ref ? { mpn: ref } : {}),
     ...(m.brand ? { brand: { "@type": "Brand", name: m.brand } } : {}),
@@ -377,7 +446,7 @@ ${ENTETE}
 <div class="band">${RADAR}
 <nav aria-label="Fil d'Ariane"><a href="../">Accueil RC Radar</a> › <a href="../${s.page}">${s.nom}</a> › <span aria-current="page">${e(nom)}</span></nav>
 <h1>${e(nom)}</h1>
-<p>${[ref ? `Réf. ${e(ref)}` : "", n > 1 ? `${n} boutiques comparées` : e(meilleure.shop), nbColoris > 1 ? `${nbColoris} coloris` : ""].filter(Boolean).join(" · ")}</p>
+<p>${[ref ? `Réf. ${e(ref)}` : "", n > 1 ? `${n} boutiques comparées` : e(meilleure.shop), nbColoris > 1 ? `${nbColoris} coloris` : ""].filter(Boolean).join(" · ")}</p>${d.avisAdresse && d.avis.length ? `\n<a class="avis-note" href="#avis"><span class="et" aria-hidden="true">★</span> ${noteTexte(d.avis)} · ${nbAvis(d.avis)}</a>` : ""}
 </div>
 <main>
 <div class="top">
@@ -397,7 +466,7 @@ ${lignes.map((g) => blocOffre(g, lignes.filter((x) => x[0].shop === g[0].shop).l
 <h2 class="sous">Contenu du coffret</h2>${{ kit: '<p class="mu">Kit à monter</p>', bind: '<p class="mu">Presque prêt : équipement à prévoir</p>', unknown: '<p class="mu">Contenu à vérifier chez la boutique</p>' }[m._kind] || ""}<div class="eq">${coffret(d)}</div></section>
 <section class="box"><h2>Caractéristiques techniques</h2><dl>${caracteristiques(d).map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join("")}</dl></section>
 </div>
-${blocProches(d, voisins)}
+${blocAvis(d)}${blocProches(d, voisins)}
 </main>
 ${PIED}
 <script src="modele.js" defer></script>
@@ -492,6 +561,8 @@ async function main() {
   const actives = pages.filter((p) => p.d);
   const descriptions = actives.map((p) => p.d);
   await mkdir(chemin(DOSSIER), { recursive: true });
+  const avisParPage = await lireAvis(reglages);
+  descriptions.forEach((d) => Object.assign(d, { avis: avisParPage.get(d.slug) || [], avisAdresse: reglages.avis_adresse || "" }));
 
   // 3. Écriture
   const nouveauSuivi = [];

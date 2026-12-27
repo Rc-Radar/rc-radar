@@ -1,5 +1,6 @@
 {
-  "aide": "boutiques_minimum : nombre de boutiques pour qu'un modèle ait sa page (3 = environ 58 pages, 2 = environ 319). pages_maximum : plafond de sécurité. noms et types : textes choisis à la main, par référence ; sans eux, le script les déduit.",
+  "aide": "boutiques_minimum : nombre de boutiques pour qu'un modèle ait sa page (3 = environ 58 pages, 2 = environ 319). pages_maximum : plafond de sécurité. noms et types : textes choisis à la main, par référence ; sans eux, le script les déduit. avis_adresse : lien du script Google « Avis » ; vide, le module d'avis n'apparaît pas.",
+  "avis_adresse": "https://script.google.com/macros/s/AKfycbwjHiq7MSHIIbeObbfIqICfrG4xZu5THIvm2d2RyEEUtti6BjwBZIBc6ukh-6iwDPg7NA/exec",
   "boutiques_minimum": 3,
   "pages_maximum": 100,
   "types": {
