@@ -1,5 +1,5 @@
 {
- "modeles_catalogue": 2190,
+ "modeles_catalogue": 2167,
  "pages": [
   {
    "slug": "traxxas-mini-slash-4x4-bl-2s-108164-1",
@@ -11,15 +11,14 @@
     "traxxas-108164-1-grn",
     "traxxas-108164-1-orng",
     "traxxas-108164-1-pink",
-    "traxxas-mini-slash-bl-2s-usb-avec-accus-chargeur-usb-traxxas-108",
-    "traxxas-108164-1"
+    "traxxas-mini-slash-bl-2s-usb-avec-accus-chargeur-usb-traxxas-108"
    ],
    "refs": [
     "TRX108164-1"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "2b6be495a17e8a6a",
+   "modifie": "2026-12-28",
+   "empreinte": "d5bd5495c20ec2e5",
    "vu": "2026-12-28"
   },
   {
@@ -31,15 +30,14 @@
     "traxxas-90386-4-blue",
     "traxxas-trx90386-4-pink",
     "traxxas-trx90386-4-blue",
-    "traxxas-90386-4",
-    "traxxas-90386-4-orng"
+    "traxxas-90386-4"
    ],
    "refs": [
     "TRX90386-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "07da8ddb2c7b98a7",
+   "modifie": "2026-12-28",
+   "empreinte": "c3f21cf70710181b",
    "vu": "2026-12-28"
   },
   {
@@ -50,15 +48,14 @@
    "ids": [
     "traxxas-102076-4-rnr",
     "traxxas-trx102076-4-rnr",
-    "traxxas-maxx-slash-102076-4",
-    "traxxas-102076-4"
+    "traxxas-maxx-slash-102076-4"
    ],
    "refs": [
     "TRX102076-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "72a0143bd0c9ffbc",
+   "modifie": "2026-12-28",
+   "empreinte": "0ed5b4d63e48335c",
    "vu": "2026-12-28"
   },
   {
@@ -78,8 +75,8 @@
     "TRX67454-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "fd3083d54adee6fe",
+   "modifie": "2026-12-28",
+   "empreinte": "0e4d10d838a0d53e",
    "vu": "2026-12-28"
   },
   {
@@ -101,8 +98,8 @@
     "TRX67464-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "a23def73da157770",
+   "modifie": "2026-12-28",
+   "empreinte": "111aab544e411885",
    "vu": "2026-12-28"
   },
   {
@@ -123,8 +120,8 @@
     "TRX68454-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "93a801a60b560fcb",
+   "modifie": "2026-12-28",
+   "empreinte": "37887cf417705081",
    "vu": "2026-12-28"
   },
   {
@@ -265,8 +262,8 @@
     "ARA2304S"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "a752a3e2c09185e7",
+   "modifie": "2026-12-28",
+   "empreinte": "068ad7668c3f49cc",
    "vu": "2026-12-28"
   },
   {
@@ -283,8 +280,8 @@
     "ARA2508S"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "c35deff0df02637b",
+   "modifie": "2026-12-28",
+   "empreinte": "61a850ce4776da80",
    "vu": "2026-12-28"
   },
   {
@@ -357,8 +354,8 @@
     "COR00295"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "2234b2715e793031",
+   "modifie": "2026-12-28",
+   "empreinte": "b0683d5a1032c35f",
    "vu": "2026-12-28"
   },
   {
@@ -371,8 +368,8 @@
    ],
    "refs": [],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "0204abf5ad79329e",
+   "modifie": "2026-12-28",
+   "empreinte": "b25943f3e17f596c",
    "vu": "2026-12-28"
   },
   {
@@ -405,8 +402,8 @@
     "KYO33025T1"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "8378c2e005e9aa11",
+   "modifie": "2026-12-28",
+   "empreinte": "54feb8f675cc379a",
    "vu": "2026-12-28"
   },
   {
@@ -423,8 +420,8 @@
     "KYO34501"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "e6dcc2b65bf364e8",
+   "modifie": "2026-12-28",
+   "empreinte": "3a8a76d47c9aa8c5",
    "vu": "2026-12-28"
   },
   {
@@ -440,8 +437,8 @@
     "KYO34113T1"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "7190375880e5c8a3",
+   "modifie": "2026-12-28",
+   "empreinte": "6a5cc78c42fcc13e",
    "vu": "2026-12-28"
   },
   {
@@ -458,8 +455,8 @@
     "KYO34445T1"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "9fd34e87439020bb",
+   "modifie": "2026-12-28",
+   "empreinte": "bb720efab3765c37",
    "vu": "2026-12-28"
   },
   {
@@ -491,8 +488,8 @@
     "LOS05022"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "03605cd6ccc1cc17",
+   "modifie": "2026-12-28",
+   "empreinte": "d3294d1bc334e0ca",
    "vu": "2026-12-28"
   },
   {
@@ -507,8 +504,8 @@
     "LOS2310"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "f1e4bb9e7b983f0d",
+   "modifie": "2026-12-28",
+   "empreinte": "0db06c7c5de39288",
    "vu": "2026-12-28"
   },
   {
@@ -551,8 +548,8 @@
    ],
    "refs": [],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "28354d482d9883db",
+   "modifie": "2026-12-28",
+   "empreinte": "337c35626677e399",
    "vu": "2026-12-28"
   },
   {
@@ -586,8 +583,8 @@
     "T2MT4969BL"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "c63d3782582fd55d",
+   "modifie": "2026-12-28",
+   "empreinte": "14a431c631814ca5",
    "vu": "2026-12-28"
   },
   {
@@ -605,8 +602,8 @@
     "T2MT4978"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "56ce905234723986",
+   "modifie": "2026-12-28",
+   "empreinte": "0c0d0ac5442c9ae7",
    "vu": "2026-12-28"
   },
   {
@@ -641,8 +638,8 @@
     "T2MT804"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "91db2f1c5943bf45",
+   "modifie": "2026-12-28",
+   "empreinte": "43e0091e7ad665d0",
    "vu": "2026-12-28"
   },
   {
@@ -724,15 +721,14 @@
    "nature": "ready",
    "ids": [
     "traxxas-107154-1-orng",
-    "traxxas-107154-1-blue",
-    "traxxas-107154-1"
+    "traxxas-107154-1-blue"
    ],
    "refs": [
     "TRX107154-1"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "b947fd9afcc3bd7e",
+   "modifie": "2026-12-28",
+   "empreinte": "b36a5f4393135f70",
    "vu": "2026-12-28"
   },
   {
@@ -766,15 +762,14 @@
     "traxxas-trx108076-1-bluex",
     "traxxas-108076-1-redx",
     "traxxas-trx108076-1-grnx",
-    "traxxas-108076-1-orngx",
-    "traxxas-108076-1"
+    "traxxas-108076-1-orngx"
    ],
    "refs": [
     "TRX108076-1"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "f106f1afa679a736",
+   "modifie": "2026-12-28",
+   "empreinte": "01435dabf0159112",
    "vu": "2026-12-28"
   },
   {
@@ -794,8 +789,8 @@
     "TRX89086-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "a34b219e562da1e8",
+   "modifie": "2026-12-28",
+   "empreinte": "c614d30416c87d78",
    "vu": "2026-12-28"
   },
   {
@@ -893,8 +888,8 @@
     "TRX95096-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "b11c7fc05a865bde",
+   "modifie": "2026-12-28",
+   "empreinte": "82fce8fcd9157248",
    "vu": "2026-12-28"
   },
   {
@@ -924,7 +919,6 @@
    "section": "voiture",
    "nature": "ready",
    "ids": [
-    "traxxas-105237-4-blue",
     "traxxas-105237-4-wht",
     "traxxas-4-tec-drift-105237-4"
    ],
@@ -932,8 +926,8 @@
     "TRX105237-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "007927ebcff81cc8",
+   "modifie": "2026-12-28",
+   "empreinte": "dc251099cebb21b5",
    "vu": "2026-12-28"
   },
   {
@@ -951,8 +945,8 @@
     "TRX89087-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "df99875264ce5f2c",
+   "modifie": "2026-12-28",
+   "empreinte": "9868f88e748f629f",
    "vu": "2026-12-28"
   },
   {
@@ -973,8 +967,8 @@
     "TRX58434-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "2d42c3ff5bcf3c9a",
+   "modifie": "2026-12-28",
+   "empreinte": "04c232ad47a85496",
    "vu": "2026-12-28"
   },
   {
@@ -1006,15 +1000,14 @@
    "nature": "ready",
    "ids": [
     "traxxas-90154-4-blk",
-    "traxxas-90154-4",
-    "traxxas-90154-4-grn"
+    "traxxas-90154-4"
    ],
    "refs": [
     "TRX90154-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "0666d996095bcfd8",
+   "modifie": "2026-12-28",
+   "empreinte": "929a81730ef83f6c",
    "vu": "2026-12-28"
   },
   {
@@ -1074,8 +1067,8 @@
     "TRX37454-4"
    ],
    "cree": "2026-12-25",
-   "modifie": "2026-12-27",
-   "empreinte": "63bd2626ed952e24",
+   "modifie": "2026-12-28",
+   "empreinte": "29f7d5051ae8855c",
    "vu": "2026-12-28"
   }
  ]
