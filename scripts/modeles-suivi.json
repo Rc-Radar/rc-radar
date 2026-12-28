@@ -1,5 +1,5 @@
 {
- "modeles_catalogue": 2167,
+ "modeles_catalogue": 4809,
  "pages": [
   {
    "slug": "traxxas-mini-slash-4x4-bl-2s-108164-1",
@@ -11,14 +11,17 @@
     "traxxas-108164-1-grn",
     "traxxas-108164-1-orng",
     "traxxas-108164-1-pink",
-    "traxxas-mini-slash-bl-2s-usb-avec-accus-chargeur-usb-traxxas-108"
+    "traxxas-mini-slash-bl-2s-usb-avec-accus-chargeur-usb-traxxas-108",
+    "traxxas-trx108164-1-grn",
+    "traxxas-trx108164-1",
+    "traxxas-trx108164-1-ylw"
    ],
    "refs": [
     "TRX108164-1"
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "c338749b1e80033b",
+   "empreinte": "4c9dba45f7f8be6c",
    "vu": "2026-12-28"
   },
   {
@@ -37,7 +40,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "0dbc2bd52be24809",
+   "empreinte": "be10d38a5bb7a53b",
    "vu": "2026-12-28"
   },
   {
@@ -48,14 +51,16 @@
    "ids": [
     "traxxas-102076-4-rnr",
     "traxxas-trx102076-4-rnr",
-    "traxxas-maxx-slash-102076-4"
+    "traxxas-maxx-slash-102076-4",
+    "traxxas-maxx-slash-vxl-6s-tsm-rtr-102076-4-bleu",
+    "traxxas-maxx-slash-vxl-6s-tsm-rtr-102076-4-rouge"
    ],
    "refs": [
     "TRX102076-4"
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "e7a10e73d0d7e551",
+   "empreinte": "a062436f11118427",
    "vu": "2026-12-28"
   },
   {
@@ -76,7 +81,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "c30b9d32d60b9c42",
+   "empreinte": "22514bfe1792e8d2",
    "vu": "2026-12-28"
   },
   {
@@ -99,7 +104,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "f87468c43a04c071",
+   "empreinte": "4f81e20a584d9d9f",
    "vu": "2026-12-28"
   },
   {
@@ -121,7 +126,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "c4fdb047a35248d9",
+   "empreinte": "8a0e60bc353438f0",
    "vu": "2026-12-28"
   },
   {
@@ -137,7 +142,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "9d8ec544a922dd4c",
+   "empreinte": "76f11d4313f8f29d",
    "vu": "2026-12-28"
   },
   {
@@ -153,7 +158,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "7fcd0d7f4151ad1c",
+   "empreinte": "8b04238489aad4e6",
    "vu": "2026-12-28"
   },
   {
@@ -171,7 +176,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "5f486a44f9ad7ca0",
+   "empreinte": "dc6818cdee9e55fd",
    "vu": "2026-12-28"
   },
   {
@@ -188,7 +193,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "0f8727ab876a8577",
+   "empreinte": "c5ddedae11cebc3f",
    "vu": "2026-12-28"
   },
   {
@@ -207,7 +212,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "5a3db3c6545f30a5",
+   "empreinte": "2e858b953d5802a2",
    "vu": "2026-12-28"
   },
   {
@@ -226,7 +231,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "5b4a42a8db927bfb",
+   "empreinte": "2e59100adec57d12",
    "vu": "2026-12-28"
   },
   {
@@ -263,7 +268,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "90d4bb69b98ce438",
+   "empreinte": "76a7da7f7a24d715",
    "vu": "2026-12-28"
   },
   {
@@ -272,16 +277,14 @@
    "section": "voiture",
    "nature": "ready",
    "ids": [
-    "arrma-ara2508st1",
-    "arrma-ara2508st2",
-    "arrma-ara2508s"
+    "arrma-ara2508st1"
    ],
    "refs": [
     "ARA2508S"
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "9aed19e64e031c24",
+   "empreinte": "fb9fbf91482ea4db",
    "vu": "2026-12-28"
   },
   {
@@ -299,7 +302,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "ccd053ce2c16a2be",
+   "empreinte": "fa7d65e15e1dc1dd",
    "vu": "2026-12-28"
   },
   {
@@ -308,16 +311,16 @@
    "section": "voiture",
    "nature": "ready",
    "ids": [
-    "arrma-ara2315s",
     "arrma-ara2315st2",
-    "arrma-ara2315st1"
+    "arrma-ara2315st1",
+    "arrma-ara2315s"
    ],
    "refs": [
     "ARA2315S"
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "851dfad6a26d10f1",
+   "empreinte": "cf2c6234090ee169",
    "vu": "2026-12-28"
   },
   {
@@ -335,7 +338,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "0fd228312d6279a6",
+   "empreinte": "8c4858647cd4e070",
    "vu": "2026-12-28"
   },
   {
@@ -355,7 +358,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "b93eae1b2b9928cc",
+   "empreinte": "0208a99179d527ea",
    "vu": "2026-12-28"
   },
   {
@@ -386,7 +389,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "7522c29be6242ee5",
+   "empreinte": "5f6267a6b2bfab6c",
    "vu": "2026-12-28"
   },
   {
@@ -403,7 +406,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "6162910222d9915d",
+   "empreinte": "7520b77d8e172bd9",
    "vu": "2026-12-28"
   },
   {
@@ -421,7 +424,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "fae96a37ba1470db",
+   "empreinte": "a76319ef196e02c4",
    "vu": "2026-12-28"
   },
   {
@@ -438,7 +441,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "63d3a7a4bc5462fb",
+   "empreinte": "fafa3d0cb62ef5a5",
    "vu": "2026-12-28"
   },
   {
@@ -456,7 +459,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "2b47768da2e12d18",
+   "empreinte": "2f67f4020dfa9f0b",
    "vu": "2026-12-28"
   },
   {
@@ -473,7 +476,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "9b68b0e4af5f75fd",
+   "empreinte": "7f569ec9eea67263",
    "vu": "2026-12-28"
   },
   {
@@ -489,7 +492,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "1fabca80e7c2b8c7",
+   "empreinte": "23a30ca441be088b",
    "vu": "2026-12-28"
   },
   {
@@ -505,7 +508,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "f5c066a05ebc3ff2",
+   "empreinte": "acf02e9ec44f8d54",
    "vu": "2026-12-28"
   },
   {
@@ -519,7 +522,7 @@
    "refs": [],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "38aa792cfd7824e4",
+   "empreinte": "65344a1f9fc5f95f",
    "vu": "2026-12-28"
   },
   {
@@ -535,7 +538,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "b5ea0ff95a136919",
+   "empreinte": "c982dcb3a88a495e",
    "vu": "2026-12-28"
   },
   {
@@ -549,7 +552,7 @@
    "refs": [],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "16495d2c5a86b410",
+   "empreinte": "ec5783658838e69e",
    "vu": "2026-12-28"
   },
   {
@@ -584,7 +587,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "6aebcb8485d8c8b3",
+   "empreinte": "9a511ca3d83726b0",
    "vu": "2026-12-28"
   },
   {
@@ -603,7 +606,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "958cdda10ea8e455",
+   "empreinte": "fcd970be4f2a16c0",
    "vu": "2026-12-28"
   },
   {
@@ -639,7 +642,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "8286009c9ecd4746",
+   "empreinte": "d7a5fcedec612182",
    "vu": "2026-12-28"
   },
   {
@@ -728,7 +731,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "6b31cf1e93284477",
+   "empreinte": "f9cb9fca493a8ca5",
    "vu": "2026-12-28"
   },
   {
@@ -762,14 +765,19 @@
     "traxxas-trx108076-1-bluex",
     "traxxas-108076-1-redx",
     "traxxas-trx108076-1-grnx",
-    "traxxas-108076-1-orngx"
+    "traxxas-108076-1-orngx",
+    "traxxas-mini-xrt-vxl-rtr-accu-chargeur-108076-1-bleu",
+    "traxxas-mini-xrt-vxl-rtr-accu-chargeur-108076-1-vert",
+    "traxxas-mini-xrt-vxl-rtr-accu-chargeur-108076-1-orange",
+    "traxxas-mini-xrt-vxl-rtr-accu-chargeur-108076-1-rouge",
+    "traxxas-mini-xrt-vxl-rtr-accu-chargeur-108076-1-bleux"
    ],
    "refs": [
     "TRX108076-1"
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "33b86be11560339a",
+   "empreinte": "0ed7ff7522c7a4a0",
    "vu": "2026-12-28"
   },
   {
@@ -790,7 +798,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "d56487c975418eee",
+   "empreinte": "b5c87975f5287766",
    "vu": "2026-12-28"
   },
   {
@@ -871,7 +879,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "c6c48574dcf5138d",
+   "empreinte": "2d8d0fba63bd5285",
    "vu": "2026-12-28"
   },
   {
@@ -889,7 +897,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "d21fb7d6195e4503",
+   "empreinte": "d3bb8833c80e7682",
    "vu": "2026-12-28"
   },
   {
@@ -910,7 +918,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "fff290fb4dacf2cf",
+   "empreinte": "4ed4fed0cb762c0d",
    "vu": "2026-12-28"
   },
   {
@@ -920,14 +928,17 @@
    "nature": "ready",
    "ids": [
     "traxxas-105237-4-wht",
-    "traxxas-4-tec-drift-105237-4"
+    "traxxas-4-tec-drift-105237-4",
+    "traxxas-ford-mustang-4-tec-drift-rtr-105237-4-bleu",
+    "traxxas-ford-mustang-4-tec-drift-rtr-105237-4-vert",
+    "traxxas-ford-mustang-4-tec-drift-rtr-105237-4-rouge"
    ],
    "refs": [
     "TRX105237-4"
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "57e0298e572749de",
+   "empreinte": "b183ea643ee8a8c5",
    "vu": "2026-12-28"
   },
   {
@@ -946,7 +957,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "8afa8c506e1abb65",
+   "empreinte": "705684a7e0bf4d77",
    "vu": "2026-12-28"
   },
   {
@@ -968,7 +979,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "15a8c3eea9bc3cf0",
+   "empreinte": "34258aa3c8e7c4ca",
    "vu": "2026-12-28"
   },
   {
@@ -1007,7 +1018,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "3ddbb14f25857ae1",
+   "empreinte": "81329c18b2fb73d2",
    "vu": "2026-12-28"
   },
   {
@@ -1028,7 +1039,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "0f6e433bf11953cf",
+   "empreinte": "762b0144c6ff7f24",
    "vu": "2026-12-28"
   },
   {
@@ -1046,7 +1057,7 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "0c6ac842f0fcf104",
+   "empreinte": "7e7fcda474f39aa8",
    "vu": "2026-12-28"
   },
   {
@@ -1068,7 +1079,739 @@
    ],
    "cree": "2026-12-25",
    "modifie": "2026-12-28",
-   "empreinte": "2658d37d0d42c510",
+   "empreinte": "970a619a8017daa9",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "avion-e-flite-p-51d-mustang-1-5-m-pnp-big-beautiful-doll-efl-3360",
+   "nom": "Avion E-flite P-51D Mustang 1,5 m PNP Big Beautiful Doll",
+   "section": "avion",
+   "nature": "bind",
+   "ids": [
+    "e-flite-efl-3360",
+    "e-flite-avion-rc-e-flite-p-51d-mustang-big-beautiful-doll-1-5-m-pnp-efl-3360"
+   ],
+   "refs": [
+    "EFL3360"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "31c324f61fa8f415",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "pro-boat-sonicwake-36-v3-brushless-proboat-prb-2171",
+   "nom": "Pro Boat Sonicwake 36 V3 Brushless ProBoat",
+   "section": "bateau",
+   "nature": "ready",
+   "ids": [
+    "prb-2171t2",
+    "prb-2171t1",
+    "pro-boat-prb-2171t1",
+    "pro-boat-prb-2171",
+    "proboat-prb-2171t1",
+    "proboat-prb-2171t2"
+   ],
+   "refs": [
+    "PRB2171"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "80c11d40acc63ab1",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-kraton-6s-exb-4x4-brushless-speed-truck-black-ara8708v6",
+   "nom": "Arrma KRATON 6S EXB 4X4 Brushless Speed Truck, BLACK",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara8708v6t1",
+    "arrma-ara8708v6"
+   ],
+   "refs": [
+    "ARA8708V6"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "8cd8e92e770051c8",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-mini-kraton-3s-dsc-4x4-brushless-speed-monster-truck-ara2508",
+   "nom": "Arrma MINI KRATON 3S DSC 4X4 Brushless Speed Monster Truck",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara2508",
+    "arrma-ara2508t1"
+   ],
+   "refs": [
+    "ARA2508"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "f831573163e47449",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "hobbyzone-avion-carbon-cub-s2-1-3m-cleetus-mcfarland-se-bnf-basic-hbz320051se",
+   "nom": "HobbyZone Avion Carbon Cub S2 1.3m Cleetus McFarland SE BNF Basic",
+   "section": "avion",
+   "nature": "bind",
+   "ids": [
+    "hobbyzone-hbz320051se",
+    "hbz320051se"
+   ],
+   "refs": [
+    "HBZ32051SE",
+    "HBZ320051SE"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "21aa9fbf7e8de7f3",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "hobbyzone-avion-telecommande-carbon-cub-s-2-1-3m-basic-hbz320001",
+   "nom": "HobbyZone Avion Télécommandé Carbon Cub S 2 1.3m Basic",
+   "section": "avion",
+   "nature": "ready",
+   "ids": [
+    "hbz320001",
+    "hobbyzone-hbz320001"
+   ],
+   "refs": [
+    "HBZ320001"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "52c5ce92194f81c1",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "hobbyzone-avion-carbon-cub-s2-1-3m-cleetus-mcfarland-se-basic-hbz32001se",
+   "nom": "HobbyZone Avion Carbon Cub S2 1.3m Cleetus McFarland SE Basic",
+   "section": "avion",
+   "nature": "ready",
+   "ids": [
+    "hobbyzone-hbz32001se",
+    "hbz32001se"
+   ],
+   "refs": [
+    "HBZ32001SE"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "fc5b3981eeaad2c2",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "blade-revolution-90-fp-safe-blh01100",
+   "nom": "Blade Revolution 90 FP SAFE",
+   "section": "helicoptere",
+   "nature": "ready",
+   "ids": [
+    "blade-blh01100"
+   ],
+   "refs": [
+    "BLH01100"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "699aa51edb09476c",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "blade-infusion-210-bnf-basic-as3x-safe-blh01550",
+   "nom": "Blade InFusion 210 BNF Basic AS3X SAFE",
+   "section": "helicoptere",
+   "nature": "bind",
+   "ids": [
+    "blade-blh01550"
+   ],
+   "refs": [
+    "BLH01550"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "b41a4eec90338039",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "blade-bell-206-jet-ranger-235-cp-basic-avec-as3x-et-safe-blh0600",
+   "nom": "Blade Bell 206 Jet Ranger 235 CP Basic avec AS3X et SAFE",
+   "section": "helicoptere",
+   "nature": "ready",
+   "ids": [
+    "blade-blh0600"
+   ],
+   "refs": [
+    "BLH0600"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "53d2da57a5e41460",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "blade-eclipse-360-bnf-basic-as3x-safe-pas-collectif-blh01250",
+   "nom": "Blade Eclipse 360 BNF Basic AS3X SAFE pas collectif",
+   "section": "helicoptere",
+   "nature": "bind",
+   "ids": [
+    "blade-blh01250"
+   ],
+   "refs": [
+    "BLH01250"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "d795cf743723ee8a",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "mini-jet-e-flite-viper-30mm-edf-bnf-as3x-et-safe-eflu17750",
+   "nom": "Mini Jet E-Flite Viper 30mm EDF BNF AS3X et Safe",
+   "section": "avion",
+   "nature": "bind",
+   "ids": [
+    "e-flite-eflu17750"
+   ],
+   "refs": [
+    "EFLU17750"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "2fda28409e3f4e4d",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "e-flite-beechcraft-d18-rc-45j-1-5m-bnf-basic-with-as3x-and-safe-select-efl-3726",
+   "nom": "E-flite Beechcraft D18/RC-45J 1.5m BNF Basic with AS3X+ and SAFE Select",
+   "section": "avion",
+   "nature": "bind",
+   "ids": [
+    "e-flite-efl-3726"
+   ],
+   "refs": [
+    "EFL3726"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "f55994d1fb0f5265",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "e-flite-v1200-1-2m-bnf-basic-with-as3x-and-safe-select-efl120050",
+   "nom": "E-flite V1200 1.2m BNF Basic with AS3X+ and SAFE Select",
+   "section": "avion",
+   "nature": "bind",
+   "ids": [
+    "e-flite-efl120050"
+   ],
+   "refs": [
+    "EFL120050"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "4ef4a8bd177dfab9",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "e-flite-pilatus-pc-21-1-3-m-bnf-basic-as3x-et-safe-select-efl14950",
+   "nom": "E-flite Pilatus PC-21 1,3 m BNF Basic AS3X+ et SAFE Select",
+   "section": "avion",
+   "nature": "bind",
+   "ids": [
+    "e-flite-efl14950",
+    "e-flite-avion-e-flite-pilatus-pc-21-1-3m-bnf-basic-with-as3x-and-safe-select-efl14950"
+   ],
+   "refs": [
+    "EFL14950"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "4943563c216fe584",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "e-flite-pilatus-pc-21-1-3-m-pnp-efl14975",
+   "nom": "E-flite Pilatus PC-21 1,3 m PNP",
+   "section": "avion",
+   "nature": "bind",
+   "ids": [
+    "e-flite-efl14975",
+    "e-flite-avion-e-flite-pilatus-pc-21-1-3m-pnp-efl14975"
+   ],
+   "refs": [
+    "EFL14975"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "41c31699cd4c1316",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "e-flite-p-51d-mustang-big-beautiful-doll-1-5m-bnf-basic-with-as3x-and-safe-selec-efl-3359",
+   "nom": "E-flite P-51D Mustang \"Big Beautiful Doll\" 1.5m BNF Basic with AS3X+ and SAFE Select",
+   "section": "avion",
+   "nature": "bind",
+   "ids": [
+    "e-flite-efl-3359",
+    "e-flite-avion-rc-e-flite-p-51d-mustang-big-beautiful-doll-1-5-m-bnf-basic-avec-as3x-et-safe-select-efl-3359"
+   ],
+   "refs": [
+    "EFL3359"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "6dc1db417668598d",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "hobbyzone-avion-sport-cub-s-2-hbz444000",
+   "nom": "HobbyZone Avion Sport Cub S 2",
+   "section": "avion",
+   "nature": "ready",
+   "ids": [
+    "hobbyzone-hbz444000"
+   ],
+   "refs": [
+    "HBZ444000"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "be65ba3700a1a3ba",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "hobbyzone-aeroscout-s-2-1-1m-bnf-basic-avec-safe-hbz385002",
+   "nom": "HobbyZone AeroScout S 2 1.1m BNF Basic avec SAFE",
+   "section": "avion",
+   "nature": "bind",
+   "ids": [
+    "hobbyzone-hbz385002"
+   ],
+   "refs": [
+    "HBZ385002"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "55bc627b222754d1",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "hobbyzone-aeroscout-s-2-1-1m-basic-avec-safe-et-realflight-hbz380002",
+   "nom": "HobbyZone AeroScout S 2 1.1m Basic avec SAFE et RealFlight",
+   "section": "avion",
+   "nature": "ready",
+   "ids": [
+    "hobbyzone-hbz380002"
+   ],
+   "refs": [
+    "HBZ380002"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "49cb5e4fcaea6c6d",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "pro-boat-miss-illinois-u-34-34-unlimited-hydro-race-prb-2072",
+   "nom": "Pro Boat Miss Illinois U-34 34\" Unlimited Hydro Race",
+   "section": "bateau",
+   "nature": "ready",
+   "ids": [
+    "pro-boat-prb-2072t1",
+    "prb-2072t1",
+    "pro-boat-cda-prb-2072t1",
+    "pro-boat-prb-2072"
+   ],
+   "refs": [
+    "PRB2072"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "98846924044c0385",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "pro-boat-super-sonicwake-48-8s-self-righting-brushless-deep-v-prb08052",
+   "nom": "Pro Boat Super Sonicwake 48\" 8S Self-Righting Brushless Deep-V",
+   "section": "bateau",
+   "nature": "ready",
+   "ids": [
+    "pro-boat-prb08052"
+   ],
+   "refs": [
+    "PRB08052"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "3a59c444bcb4ca86",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "pro-boat-jetstream-jet-boat-brushless-prb08051",
+   "nom": "Pro Boat Jetstream Jet Boat Brushless",
+   "section": "bateau",
+   "nature": "ready",
+   "ids": [
+    "pro-boat-prb08051t1",
+    "pro-boat-prb08051",
+    "top-produit-modeles-rc-prb08051t1"
+   ],
+   "refs": [
+    "PRB08051"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "cb484e31b24922fa",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "pro-boat-sonicwake-24-brushless-deep-v-prb-1992",
+   "nom": "Pro Boat Sonicwake 24\" Brushless Deep-V",
+   "section": "bateau",
+   "nature": "ready",
+   "ids": [
+    "pro-boat-prb-1992t2",
+    "pro-boat-prb-1992t1",
+    "pro-boat-prb-1992"
+   ],
+   "refs": [
+    "PRB1992"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "ac58eec608d715ab",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "pro-boat-recoil-2-18-deep-v-brushless-prb08053",
+   "nom": "Pro Boat Recoil 2 18\" Deep-V Brushless",
+   "section": "bateau",
+   "nature": "ready",
+   "ids": [
+    "pro-boat-prb08053t1",
+    "pro-boat-prb08053",
+    "top-produit-modeles-rc-prb08053t1",
+    "top-produit-modeles-rc-prb08053t2"
+   ],
+   "refs": [
+    "PRB08053"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "3a9529287af339d7",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "pro-boat-bateau-horizon-harbor-30-tug-boat-prb08036",
+   "nom": "Pro Boat Bateau Horizon Harbor 30” Tug Boat",
+   "section": "bateau",
+   "nature": "ready",
+   "ids": [
+    "pro-boat-prb08036",
+    "top-produit-modeles-rc-prb08036"
+   ],
+   "refs": [
+    "PRB08036"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "0a966c3e259366d5",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "axial-rock-crawler-scx30-chevrolet-k10-4wd-axi-2260",
+   "nom": "Axial Rock Crawler SCX30 Chevrolet K10 4WD",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "axial-axi-2260t1",
+    "axi-2260t1",
+    "axial-axi-2260",
+    "top-produit-modeles-rc-axi-2260t2"
+   ],
+   "refs": [
+    "AXI2260"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "243425ba73be45f8",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-mojave-grom-4x4-brushed-desert-truck-ara2104",
+   "nom": "Arrma MOJAVE GROM 4X4 Brushed Desert Truck",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara2104",
+    "arrma-ara2104t1",
+    "arrma-ara2104t2"
+   ],
+   "refs": [
+    "ARA2104"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "9fed97a22c455de8",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-monster-truck-granite-grom-mega-380-4x4-ara2102",
+   "nom": "Arrma Monster Truck Granite Grom Mega 380 4x4",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara2102t1",
+    "arrma-ara2102t3",
+    "arrma-ara2102"
+   ],
+   "refs": [
+    "ARA2102"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "d6c2164365133404",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-monster-truck-gorgon-4x2-mega-550-ara3230s",
+   "nom": "Arrma Monster Truck GORGON 4x2 Mega 550",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara3230st5",
+    "arrma-ara3230st2",
+    "arrma-ara3230st4",
+    "arrma-ara3230s"
+   ],
+   "refs": [
+    "ARA3230S"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "6d0fe81719bfef79",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-mojave-4s-4x4-brushless-desert-truck-ara4404",
+   "nom": "Arrma MOJAVE 4S 4X4 Brushless Desert Truck",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara4404",
+    "arrma-ara4404t2",
+    "arrma-ara4404t1"
+   ],
+   "refs": [
+    "ARA4404"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "54b863e002fefb5f",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-typhon-grom-223s-dsc-4x4-brushless-buggy-ara2306s",
+   "nom": "Arrma TYPHON GROM 223S DSC 4X4 Brushless Buggy",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara2306s",
+    "arrma-ara2306st1",
+    "arrma-ara2306st2"
+   ],
+   "refs": [
+    "ARA2306S"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "8fdcc6aa90f459e9",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-senton-223s-dsc-4x4-brushless-short-course-truck-ara4303v4",
+   "nom": "Arrma SENTON 223S DSC 4X4 Brushless Short Course Truck",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara4303v4",
+    "arrma-ara4303v4t3",
+    "arrma-ara4303v4t1"
+   ],
+   "refs": [
+    "ARA4303V4"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "69534dac7be565b0",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-monster-truck-quake-grom-4x4-brushed-ara2137",
+   "nom": "Arrma Monster Truck Quake Grom 4x4 Brushed",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara2137t1",
+    "arrma-ara2137t3",
+    "arrma-ara2137"
+   ],
+   "refs": [
+    "ARA2137"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "e0db48fc04e898a5",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-vorteks-223s-4x4-brushless-stadium-truck-ara4305v4",
+   "nom": "Arrma VORTEKS 223S 4X4 Brushless Stadium Truck",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara4305v4",
+    "arrma-ara4305v4t3",
+    "arrma-ara4305v4t2",
+    "arrma-ara4305v4t1"
+   ],
+   "refs": [
+    "ARA4305V4"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "a2c1a2faa532a42e",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-short-course-fury-2wd-223s-blx-ara3521",
+   "nom": "Arrma Short Course Fury 2WD 223S BLX",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara3521t1",
+    "arrma-ara3521t2",
+    "arrma-ara3521"
+   ],
+   "refs": [
+    "ARA3521"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "52dd8b34501fe781",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-outcast-4s-4x4-brushless-stunt-truck-ara4410v2",
+   "nom": "Arrma OUTCAST 4S 4X4 Brushless Stunt Truck",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara4410v2",
+    "arrma-ara4410v2t3",
+    "arrma-ara4410v2t4"
+   ],
+   "refs": [
+    "ARA4410V2"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "fdd9becadf99d088",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-typhon-223s-4x4-brushless-buggy-ara4306v4",
+   "nom": "Arrma TYPHON 223S 4X4 Brushless Buggy",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara4306v4",
+    "arrma-ara4306v4t4",
+    "arrma-ara4306v4t3"
+   ],
+   "refs": [
+    "ARA4306V4"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "6f738aa66e8a4f04",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-monster-truck-gorgon-223s-2wd-brushless-ara3530",
+   "nom": "Arrma Monster Truck GORGON 223S 2wd Brushless",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara3530t1",
+    "arrma-ara3530t2",
+    "arrma-ara3530"
+   ],
+   "refs": [
+    "ARA3530"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "9373aaf732b69aee",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-monster-truck-big-rock-4wd-223s-brushless-ara4312v4",
+   "nom": "Arrma Monster Truck Big Rock 4WD 223S Brushless",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara4312v4t1",
+    "arrma-ara4312v4t2",
+    "arrma-ara4312v4"
+   ],
+   "refs": [
+    "ARA4312V4"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "0e37f3c3660b69a8",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-kraton-8s-exb-avc-4x4-brushless-speed-truck-black-ara5808v2t1",
+   "nom": "Arrma KRATON 8S EXB AVC 4X4 Brushless Speed Truck, Black",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara5808v2t1"
+   ],
+   "refs": [
+    "ARA5808V2"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "85a195d67e88824b",
+   "vu": "2026-12-28"
+  },
+  {
+   "slug": "arrma-desert-truck-mojave-brushless-6s-4x4-ara7604v3",
+   "nom": "Arrma Desert Truck Mojave Brushless 6S 4x4",
+   "section": "voiture",
+   "nature": "ready",
+   "ids": [
+    "arrma-ara7604v3t3",
+    "arrma-ara7604v3t2",
+    "arrma-ara7604v3t1",
+    "arrma-ara7604v3"
+   ],
+   "refs": [
+    "ARA7604V3"
+   ],
+   "cree": "2026-12-28",
+   "modifie": "2026-12-28",
+   "empreinte": "2d49330c462a3453",
    "vu": "2026-12-28"
   }
  ]
