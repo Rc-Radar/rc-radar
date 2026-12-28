@@ -370,7 +370,7 @@ const ENTETE = `<header>
 const RADAR = '<svg class="radar" viewBox="0 0 600 280" fill="none" aria-hidden="true"><g stroke="#1D4ED8" stroke-width="22"><circle cx="470" cy="70" r="80"/><circle cx="470" cy="70" r="150" opacity=".6"/><circle cx="470" cy="70" r="220" opacity=".32"/><circle cx="470" cy="70" r="290" opacity=".15"/></g><circle cx="470" cy="70" r="24" fill="#FACC15"/></svg>';
 
 const PIED = `<footer>
-<p>RC Radar compare les prix du modélisme radiocommandé dans des boutiques françaises : voitures, camions, motos, drones, avions, hélicoptères, bateaux et engins de chantier. Gratuit et indépendant.</p>
+<p>RC Radar compare les prix du modélisme radiocommandé dans des boutiques en France et en Europe : voitures, camions, motos, drones, avions, hélicoptères, bateaux et engins de chantier. Gratuit et indépendant.</p>
 <nav aria-label="Catégories RC">${Object.values(SECTIONS).map((s) => `<a href="../${s.page}">${s.nom}</a>`).join("")}<a href="../pieces-rc.html">Pièces et accessoires</a><a href="../promos-rc.html">Promos</a></nav>
 <nav aria-label="Informations"><a href="../#a-propos">À propos</a><a href="../#mentions">Mentions légales</a><a href="../#confidentialite">Confidentialité</a><a href="../#transparence">Transparence</a></nav>
 </footer>`;
@@ -405,10 +405,10 @@ function pageModele(d, voisins, dateJour, dateHeure) {
   const { m, s, nom, ref, offres } = d;
   const n = d.nbBoutiques;
   const meilleure = offres[0];
-  const court = n > 1 ? `${nom} : prix dans ${n} boutiques françaises` : `${nom} : prix et stock en boutique française`;
+  const court = n > 1 ? `${nom} : prix dans ${n} boutiques en France et en Europe` : `${nom} : prix et stock en boutique`;
   const titre = court.length <= 65 ? `${court} — RC Radar` : court;
   const fourchette = d.bas === d.haut ? `à ${prix(d.bas)}` : `de ${prix(d.bas)} à ${prix(d.haut)}`;
-  const description = `${nom}${ref ? ` (${ref})` : ""} : ${fourchette} ${n > 1 ? `dans ${n} boutiques françaises` : "en boutique française"}. Comparez prix, stock et livraison.`;
+  const description = `${nom}${ref ? ` (${ref})` : ""} : ${fourchette} ${n > 1 ? `dans ${n} boutiques en France et en Europe` : "en boutique"}. Comparez prix, stock et livraison.`;
   const textes = phrases(d, dateJour);
   const nbColoris = new Set(m.offers.map((o) => o.variant).filter(Boolean)).size;
   const lignes = lignesOffres(offres);
@@ -458,7 +458,7 @@ ${ENTETE}
 <a class="btn" href="${e(meilleure.lien)}" ${SORTANT}>Voir l'offre chez ${e(meilleure.shop)} ↗</a>
 <p class="mu">Prix relevés le ${dateHeure}</p></section>
 </div>
-<section class="box"><h2>Offres des boutiques françaises</h2>
+<section class="box"><h2>Offres des boutiques</h2>
 ${lignes.map((g) => blocOffre(g, lignes.filter((x) => x[0].shop === g[0].shop).length > 1)).join("\n")}
 </section>
 <div class="two">
