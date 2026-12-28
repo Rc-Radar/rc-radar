@@ -526,7 +526,10 @@
     },
 
     isMerchOrNonRcProduct(m) {
-      const title = this.normalizeText(`${m.brand || ""} ${m.model || ""}`);
+      // La Volkswagen Polo n'est pas un vêtement ; « XXL » ou « XS » est une taille d'avion, pas de t-shirt
+      let title = this.normalizeText(`${m.brand || ""} ${m.model || ""}`)
+        .replace(/\b(volkswagen|vw) polo\b/g, "volkswagen").replace(/\bpolo r wrc\b/g, "wrc");
+      if (m.category === "Air") title = title.replace(/\b(xs|xxl|xxxl)\b/g, " ");
       if (/\b(test product|produit test|produit de test|pokemon)\b/.test(title)) return true;
       const meta = this.normalizeText(`${m.style || ""} ${m.kit_type || ""}`);
 
@@ -597,8 +600,8 @@
     // Trois familles de drones, lues dans le nom du modèle (« drone » reste dans chaque nom : classifyAirSub s'en sert)
     droneStyle(t) {
       // Pilotage en immersion : Avata, modèles vendus avec lunettes, marques de racers et de whoops
-      if (/\b(avata|lunettes|goggles|racer|\w*whoops?|betafpv|cetus|iflight|nazgul|geprc|emax|tinyhawk|foxeer|diatone|flywoo|happymodel|mobula\w*)\b/.test(t)) return "Drone FPV";
-      if (/\b(dji|mavic|autel|hubsan|fimi|potensic)\b/.test(t)) return "Drone photo / vidéo";
+      if (/\b(avata|lunettes|goggles|racer|\w*whoops?|betafpv|cetus|iflight|nazgul|geprc|emax|tinyhawk|foxeer|diatone|flywoo|happymodel|mobula\w*|fpv|bnf|pnp|elrs|crossfire|crsf|analog|analogique|axisflying|deepspace|ratefpv|sub250|hglrc|caddx|newbeedrone|darwinfpv|oddityrc|droneer|speedybee|by dfr)\b/.test(t)) return "Drone FPV";
+      if (/\b(dji|mavic|autel|hubsan|fimi|potensic|hoverair|antigravity)\b/.test(t)) return "Drone photo / vidéo";
       return "Drone loisir";
     },
     fixBoatStyle(t, style) {
@@ -708,6 +711,9 @@
       const brandKey = norm(brand).replace(/-/g, " ");
       // Mots qui ressemblent à des pièces mais n'en sont pas
       let name = dropRtrName(norm(title)).replace(/^[^a-z0-9]+/, "")
+        .replace(/\bchargeuses? sur (pneus|roues)\b/g, "chargeuse").replace(/\b\d roues motrices\b/g, "4wd")
+        .replace(/\bideal pour .*$/, " ").replace(/\b(avec )?trains? (electriques?|rentrants?)\b/g, " ")
+        .replace(/^(dji (?:avata|neo|fpv|flip)\b.*?)\s*(?:et|with|avec|\+)\s+goggles\b.*$/, "$1")
         .replace(/\b\d+ axes\b/g, " ").replace(/\brouleau compresseur\b/g, "engin rouleau").replace(/\btoyo tires\b/g, "toyo").trim();
       // La boutique répète souvent la marque au début du titre (« DJI Batterie... »)
       if (brandKey && name.replace(/-/g, " ").startsWith(brandKey + " ")) name = name.slice(brandKey.length + 1).trim();
