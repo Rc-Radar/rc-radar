@@ -1,0 +1,54 @@
+name: Agrandissement des photos
+
+# Chaque nuit : repère le véhicule sur les nouvelles photos et met à jour cadrages.json.
+# Pour le lancer à la main : onglet Actions > « Agrandissement des photos » > Run workflow.
+on:
+  schedule:
+    - cron: "47 5 * * *" # 6 h 47 en hiver, 7 h 47 en été (heure de Paris)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/generer-cadrages.mjs
+      - .github/workflows/cadrages.yml
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: agrandissement-photos
+  cancel-in-progress: false
+
+jobs:
+  cadrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Installer l'outil de lecture d'images
+        run: npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.35.6
+
+      - name: Analyser les photos
+        run: node scripts/generer-cadrages.mjs
+
+      - name: Enregistrer et publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "robot-rc-radar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cadrages.json scripts/cadrages-suivi.json
+          if git diff --cached --quiet; then
+            echo "Rien à mettre à jour."
+            exit 0
+          fi
+          git commit -m "Agrandissement des photos : mise à jour automatique"
+          # L'autre robot peut publier au même moment : on réessaie
+          for essai in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            if [ "$essai" = 4 ]; then exit 1; fi
+            sleep 10
+          done
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "::warning::Publication à relancer : le prochain envoi de fichiers la déclenchera."
