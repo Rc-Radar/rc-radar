@@ -1618,7 +1618,7 @@
     }
   };
 
-  function buildProductImgHtml(model, altText, imgClass, placeholderClass) {
+  function buildProductImgHtml(model, altText, imgClass, placeholderClass, imgAttrs = "") {
     const images = Array.isArray(model._allImages) && model._allImages.length > 0
       ? model._allImages
       : (model._primaryImg ? [model._primaryImg] : []);
@@ -1627,7 +1627,7 @@
     }
     const firstImg = images[0];
     const remaining = images.slice(1);
-    return `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(altText)}" loading="lazy" referrerpolicy="no-referrer" data-fallbacks="${escapeHtml(JSON.stringify(remaining))}" class="${imgClass}" onerror="window.__rcHandleImgError(this)" />
+    return `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(altText)}" loading="lazy" referrerpolicy="no-referrer" data-fallbacks="${escapeHtml(JSON.stringify(remaining))}" class="${imgClass}" ${imgAttrs} onerror="window.__rcHandleImgError(this)" />
             <div class="hidden ${placeholderClass || "text-xs ed-dim"}">Photo produit</div>`;
   }
 
@@ -1683,6 +1683,63 @@
   /* ======================================================================
      6. RENDU DES CARTES, TIROIR ET MODALES
      ====================================================================== */
+  // Photos des cartes : agrandit seulement celles qui ont beaucoup de blanc autour du véhicule.
+  // cadrages.json (tenu à jour par scripts/generer-cadrages.mjs) dit où se trouve le véhicule :
+  // [gauche, haut, largeur, hauteur] en millièmes de la photo. Photo absente du fichier : rien ne change.
+  const ZOOM_ATTRS = 'data-cadre onload="window.__rcCadrer(this)"';
+  const ZOOM_MIN_GAIN = 1.15; // en dessous, la photo est déjà à la bonne taille
+  let cadrages = {};
+  function cleCadrage(url) {
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (let i = 0; i < url.length; i++) {
+      const c = url.charCodeAt(i);
+      a = Math.imul(a ^ c, 2654435761);
+      b = Math.imul(b ^ c, 1597334677);
+    }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+  }
+  function cadrerPhoto(img) {
+    img.style.transform = "";
+    const url = img.getAttribute("src") || "";
+    const cle = cleCadrage(url);
+    const zone = Object.prototype.hasOwnProperty.call(cadrages, cle) ? cadrages[cle] : null;
+    const natW = img.naturalWidth, natH = img.naturalHeight;
+    const boxW = img.offsetWidth, boxH = img.offsetHeight;
+    if (!Array.isArray(zone) || zone.length !== 4 || !natW || !natH || !boxW || !boxH) return;
+    const [x, y, w, h] = zone.map((v) => Number(v) / 1000);
+    if (!(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 1.001 && y + h <= 1.001)) return;
+    const now = Math.min(boxW / natW, boxH / natH);
+    // Jamais au-delà de la taille réelle de la photo, pour rester net
+    const target = Math.min(boxW / (w * natW), boxH / (h * natH), Math.max(1, now));
+    const gain = target / now;
+    if (gain < ZOOM_MIN_GAIN) return;
+    const dx = (0.5 - x - w / 2) * natW * target;
+    const dy = (0.5 - y - h / 2) * natH * target;
+    img.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${gain.toFixed(3)})`;
+  }
+  window.__rcCadrer = cadrerPhoto;
+  function cadrerToutes() {
+    document.querySelectorAll("img[data-cadre]").forEach((img) => { if (img.complete) cadrerPhoto(img); });
+  }
+  function loadCadrages() {
+    if (typeof fetch !== "function") return;
+    fetch(`${BASE_HREF}cadrages.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.photos || typeof data.photos !== "object") return;
+        cadrages = data.photos;
+        cadrerToutes();
+        let attente = 0;
+        window.addEventListener("resize", () => {
+          clearTimeout(attente);
+          attente = setTimeout(cadrerToutes, 150);
+        });
+      })
+      .catch(() => {});
+  }
+
   // Pages par modèle (dossier « modeles », tenu à jour par scripts/generer-modeles.mjs).
   // Si la liste ne répond pas, le site marche exactement comme sans elle.
   let modelPages = {};
@@ -1737,7 +1794,7 @@
     return `
       <article class="ed-surface h-full overflow-hidden flex flex-col cursor-pointer transition-all hover:border-[var(--border-strong)] hover:shadow-md ${isDetailsOpen ? "ring-2 ring-[var(--text-primary)]" : ""}" data-model-id="${escapeHtml(m.id)}">
         <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
-          ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply", "text-xs ed-dim")}
+          ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply", "text-xs ed-dim", ZOOM_ATTRS)}
           ${isPromo ? `<div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>` : ""}
           ${renderKindBadge(m)}
         </div>
@@ -1783,7 +1840,7 @@
     return `
       <article class="ed-surface h-full overflow-hidden flex flex-col cursor-pointer transition-all hover:border-[var(--border-strong)] hover:shadow-md ${isDetailsOpen ? "ring-2 ring-[var(--text-primary)]" : ""}" data-model-id="${escapeHtml(m.id)}">
         <div class="relative w-full h-44 bg-[#F4F7FB] border-b border-[var(--border)] flex items-center justify-center p-3.5 overflow-hidden shrink-0">
-          ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply", "text-xs ed-dim")}
+          ${buildProductImgHtml(m, title, "w-full h-full object-contain mix-blend-multiply", "text-xs ed-dim", ZOOM_ATTRS)}
           <div class="absolute top-3 left-3"><span class="ed-promo-badge">-${best.discountPct} %</span></div>
           ${renderKindBadge(m)}
         </div>
@@ -4272,6 +4329,7 @@
     bindEvents();
     openInfoFromHash();
     loadModelPages();
+    loadCadrages();
     state.isLoading = true;
     state.loadingStatusText = "Chargement...";
     renderAll();
@@ -4298,9 +4356,9 @@
     loadLiveCatalog({ background: false });
   }
 
-  // Utilisé par scripts/generer-modeles.mjs pour fabriquer les pages par modèle : ne pas retirer
+  // Utilisé par scripts/generer-modeles.mjs et scripts/generer-cadrages.mjs : ne pas retirer
   if (typeof window.__RC_EXPORT === "function") {
-    window.__RC_EXPORT({ CatalogService, SearchEngine, ConfigStore, CATEGORY_PAGES, getDisplayTitle, buildOutboundLink });
+    window.__RC_EXPORT({ CatalogService, SearchEngine, ConfigStore, CATEGORY_PAGES, getDisplayTitle, buildOutboundLink, cleCadrage });
     return;
   }
 
