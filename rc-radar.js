@@ -53,7 +53,6 @@
         battery_type: "LiPo", speed_claim_kmh: 20, waterproof: true, level: "Intermédiaire",
         offers: [
           { shop: "MyModelisme", price_eur: 399.00, shipping_eur: 0, shipping_note: "Expédition France", in_stock: true, url: "https://www.mymodelisme.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Axial+SCX10+III+Crawler", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso },
-          { shop: "RC Alpha Models", price_eur: 414.90, shipping_eur: 5.90, shipping_note: "Expédition France", in_stock: false, url: "https://rc-alpha-models.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=Axial+SCX10+III+Crawler", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso }
         ]
       },
       {
@@ -63,15 +62,6 @@
         battery_type: "LiPo", waterproof: false, level: "Intermédiaire",
         offers: [
           { shop: "DriftParadiZ", price_eur: 389.00, old_price_eur: 414.00, shipping_eur: 0, shipping_note: "Expédition France (spécialiste RC Drift)", in_stock: true, url: "https://driftparadiz.fr", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=MST+RMX+2.5+Drift+RTR", battery_included: false, charger_included: false, remote_included: true, scraped_at: nowIso }
-        ]
-      },
-      {
-        id: "mjx-16208", category: "Terre", brand: "MJX",
-        model: "Hyper Go 16208 Monster Truck Brushless 1/16 RTR", sku: "16208", kit_type: "RTR",
-        style: "Monster Truck", scale: "1/16", motor: "Brushless", drive: "4WD",
-        battery_type: "LiPo", speed_claim_kmh: 65, speed_condition: "3S", waterproof: true, level: "Débutant",
-        offers: [
-          { shop: "Pro RC Modélisme", price_eur: 139.90, price_30d_ref: 179.90, ref_age_days: 21, promo_source: "Il y a 3 sem.", shipping_eur: 4.90, shipping_note: "Expédition France", in_stock: true, url: "https://skyrungis.myshopify.com", image_url: "https://placehold.co/640x420/F2F2EE/16171A?text=MJX+Hyper+Go+16208", battery_included: true, charger_included: true, remote_included: true, scraped_at: nowIso }
         ]
       },
       {
@@ -209,17 +199,21 @@
       "JMR Modélisme": { param: "", value: "" },
       "MyModelisme": { param: "", value: "" },
       "DriftParadiZ": { param: "", value: "" },
-      "RC Alpha Models": { param: "", value: "" },
-      "Pro RC Modélisme": { param: "", value: "" }
+      "Drone-FPV-Racer": { param: "", value: "" },
+      "Flash RC": { param: "", value: "" },
+      "studioSPORT": { param: "", value: "" },
+      "Horizon Hobby": { param: "", value: "" }
     },
     FRENCH_SHOPS: [
-      { name: "RC Team", specialty: "Voitures, Avions, Bateaux RC", url: "https://www.rcteam.com" },
-      { name: "Breizh Modélisme", specialty: "Voitures, Aéromodélisme, Bateaux RC", url: "https://breizh-modelisme.com" },
-      { name: "JMR Modélisme", specialty: "Boutique RC Angers / Cholet", url: "https://angersjmr.com" },
-      { name: "MyModelisme", specialty: "Voitures & Modélisme RC France", url: "https://www.mymodelisme.com" },
-      { name: "DriftParadiZ", specialty: "Spécialiste RC Drift France", url: "https://driftparadiz.fr" },
-      { name: "RC Alpha Models", specialty: "Modélisme RC France", url: "https://rc-alpha-models.com" },
-      { name: "Pro RC Modélisme", specialty: "Multi-univers RC France", url: "https://skyrungis.myshopify.com" }
+      { name: "RC Team", specialty: "Voitures, Avions, Bateaux RC", url: "https://www.rcteam.com", origin: "Boutique française" },
+      { name: "Breizh Modélisme", specialty: "Voitures, Aéromodélisme, Bateaux RC", url: "https://breizh-modelisme.com", origin: "Boutique française" },
+      { name: "JMR Modélisme", specialty: "Boutique RC Angers / Cholet", url: "https://angersjmr.com", origin: "Boutique française" },
+      { name: "MyModelisme", specialty: "Voitures & Modélisme RC France", url: "https://www.mymodelisme.com", origin: "Boutique française" },
+      { name: "DriftParadiZ", specialty: "Spécialiste RC Drift France", url: "https://driftparadiz.fr", origin: "Boutique française · livre en Europe" },
+      { name: "Drone-FPV-Racer", specialty: "Drones FPV, pièces et équipements", url: "https://www.drone-fpv-racer.com", origin: "Boutique française · livre en Europe" },
+      { name: "Flash RC", specialty: "Aéromodélisme, hélicoptères & RC", url: "https://www.flashrc.com", origin: "Boutique française" },
+      { name: "studioSPORT", specialty: "Drones, FPV & caméras", url: "https://www.studiosport.fr", origin: "Boutique française · livre en Europe" },
+      { name: "Horizon Hobby", specialty: "Arrma, Losi, Axial, E-flite (boutique de la marque)", url: "https://www.horizonhobby.com", origin: "Boutique allemande (marques américaines) · livre en Europe" },
     ],
     safeHttpUrl(url) {
       if (!url || typeof url !== "string") return null;
@@ -254,7 +248,7 @@
         const image = new URL(safe);
         const product = this.safeHttpUrl(productUrl);
         if (product && this.normalizedHost(image.hostname) === this.normalizedHost(new URL(product).hostname)) return safe;
-        return ["cdn.shopify.com", "placehold.co"].includes(image.hostname.toLowerCase()) ? safe : null;
+        return ["cdn.shopify.com", "placehold.co", "bfbr-prd.my.commercecloud.salesforce.com"].includes(image.hostname.toLowerCase()) ? safe : null;
       } catch (_e) { return null; }
     },
     loadJson(key, fallback) {
@@ -1538,7 +1532,7 @@
 
   function shopCountPhrase() {
     const n = getCatalogShopNames().size;
-    return n > 0 ? `${n} boutique${n > 1 ? "s" : ""} française${n > 1 ? "s" : ""}` : "boutiques françaises";
+    return n > 0 ? `${n} boutique${n > 1 ? "s" : ""}` : "plusieurs boutiques";
   }
 
   function refreshShopCountLabels() {
@@ -2721,6 +2715,7 @@
         <div>
           <div class="font-semibold text-sm">${escapeHtml(s.name)}</div>
           <div class="text-xs ed-dim">${escapeHtml(s.specialty)}</div>
+          <div class="text-xs ed-dim">${escapeHtml(s.origin)}</div>
         </div>
         <a
           href="${escapeHtml(buildOutboundLink({ shop: s.name, url: s.url }, { modelId: null, category: null, price: null, source: "boutiques" }))}"
@@ -2759,7 +2754,7 @@
       titleEl.textContent = "À propos de RC Radar";
       bodyEl.innerHTML = `
         <section class="space-y-1">
-          <p>RC Radar compare les prix des véhicules radiocommandés vendus par des boutiques françaises : voitures, motos, camions, engins de chantier, avions, hélicoptères, drones et bateaux. Une <a href="${BASE_HREF}pieces-rc.html" class="text-[#1D4ED8] underline underline-offset-2">page à part</a> compare aussi les pièces et accessoires : batteries, chargeurs, moteurs, pneus, carburant, huiles, radios et carrosseries.</p>
+          <p>RC Radar compare les prix des véhicules radiocommandés vendus par des boutiques en France et en Europe : voitures, motos, camions, engins de chantier, avions, hélicoptères, drones et bateaux. Une <a href="${BASE_HREF}pieces-rc.html" class="text-[#1D4ED8] underline underline-offset-2">page à part</a> compare aussi les pièces et accessoires : batteries, chargeurs, moteurs, pneus, carburant, huiles, radios et carrosseries.</p>
         </section>
 
         <section class="space-y-1">
@@ -2873,7 +2868,7 @@
 
         <section class="space-y-1">
           <h3 class="font-semibold text-[var(--text-primary)]">Boutiques suivies</h3>
-          <p>RC Radar suit <button type="button" id="info-shop-count" data-open-shops-from-info="true" class="font-semibold text-[#1D4ED8] underline underline-offset-2">${getCatalogShopNames().size > 0 ? shopCountPhrase() : "plusieurs boutiques françaises"}</button>, qui ont toutes accepté de figurer sur le site. Il ne couvre pas tout le marché : une meilleure offre peut exister ailleurs.</p>
+          <p>RC Radar suit <button type="button" id="info-shop-count" data-open-shops-from-info="true" class="font-semibold text-[#1D4ED8] underline underline-offset-2">${getCatalogShopNames().size > 0 ? shopCountPhrase() : "plusieurs boutiques"}</button>, qui ont toutes accepté de figurer sur le site. Il ne couvre pas tout le marché : une meilleure offre peut exister ailleurs.</p>
         </section>
 
         <section class="space-y-1">
@@ -3780,7 +3775,7 @@
         <div id="shops-modal" class="hidden fixed inset-0 z-50 bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="shops-modal-title" tabindex="-1">
           <div class="ed-surface max-w-2xl mx-auto my-8 p-5 sm:p-6">
             <div class="flex items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
-              <h2 id="shops-modal-title" class="font-display text-2xl font-bold">Boutiques françaises suivies</h2>
+              <h2 id="shops-modal-title" class="font-display text-2xl font-bold">Boutiques suivies</h2>
               <button id="shops-close-btn" type="button" class="ed-btn w-8 h-8 inline-flex items-center justify-center text-sm" aria-label="Fermer">✕</button>
             </div>
             <p class="text-sm ed-muted mt-3 mb-4">
